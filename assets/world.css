@@ -230,10 +230,9 @@ button{font:inherit}
    pill showing the current flag or season; on hover, keyboard focus or a tap the pill itself
    widens to the left and its options slide out inside it, in the same style. */
 .lang-wrap,.season-wrap{display:flex;flex-direction:row-reverse;align-items:center;gap:0;height:44px;padding:0 3px;border-radius:var(--dd-pill,22px);
-  background:color-mix(in srgb,var(--sky1) 86%,#000);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:0 1px 6px rgba(0,0,0,.25)}
+  background:transparent;border:1px solid transparent;box-shadow:none}
 .lang-wrap .lang-btn,.season-wrap .season-btn{display:flex;align-items:center;justify-content:center;gap:0;width:auto;min-width:38px;height:38px;padding:0 8px;
-  border:0;border-radius:var(--dd-pill,19px);background:none;color:var(--ink);cursor:pointer;transition:background-color .15s ease}
-.lang-wrap .lang-btn:hover,.season-wrap .season-btn:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+  border:0;border-radius:var(--dd-pill,19px);background:none;color:var(--ink);cursor:pointer}
 .lang-name,.slabel,.lang-btn .chev{display:none}
 .js .lang-menu,.js .lang-menu[hidden],.js .season-menu,.js .season-menu[hidden]{position:static;display:flex;flex-direction:row;align-items:center;gap:2px;
   min-width:0;max-width:0;opacity:0;overflow:hidden;padding:0;margin:0;border:0;border-radius:0;background:none;box-shadow:none;animation:none;clip-path:none;
@@ -245,8 +244,20 @@ button{font:inherit}
 .lang-menu .lang,.season-menu .sopt{flex:none;display:flex;align-items:center;justify-content:center;gap:0;min-width:38px;min-height:38px;height:38px;padding:0 8px;
   border-radius:var(--dd-pill,19px);text-align:center}
 .lang-menu .lang>span:not(.flag),.season-menu .sname,.season-menu .snote{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* the button already shows the current language, so the fold-out lists only the others */
+.js .lang-wrap .lang[aria-current="page"]{display:none}
+/* bare style: no box, just the icons; a small ember line marks the hovered and the current choice */
+.lang-wrap .lang-btn,.season-wrap .season-btn,.lang-wrap .lang,.season-wrap .sopt{position:relative;opacity:.8;transition:opacity .2s ease}
+.lang-wrap .lang-btn:hover,.season-wrap .season-btn:hover,.lang-wrap .lang:hover,.season-wrap .sopt:hover,
+.lang-wrap .lang[aria-current="page"],.season-wrap .sopt[aria-pressed="true"]{background:transparent;opacity:1}
+.lang-wrap .lang-btn::after,.season-wrap .season-btn::after,.lang-wrap .lang::after,.season-wrap .sopt::after{content:"";position:absolute;left:30%;right:30%;bottom:3px;height:1px;
+  background:var(--acc);box-shadow:0 0 6px var(--acc);transform:scaleX(0);transition:transform .22s ease}
+.lang-wrap .lang-btn:hover::after,.season-wrap .season-btn:hover::after,.lang-wrap .lang:hover::after,.season-wrap .sopt:hover::after,
+.lang-wrap .lang-btn:focus-visible::after,.season-wrap .season-btn:focus-visible::after,.lang-wrap .lang:focus-visible::after,.season-wrap .sopt:focus-visible::after,
+.lang-wrap .lang[aria-current="page"]::after,.season-wrap .sopt[aria-pressed="true"]::after{transform:scaleX(1)}
 @media (prefers-reduced-motion:reduce){
   .lang-menu,.season-menu,.lang-menu[hidden],.season-menu[hidden]{transition:none !important}
+  .lang-wrap .lang-btn::after,.season-wrap .season-btn::after,.lang-wrap .lang::after,.season-wrap .sopt::after{transition:none}
 }
 /* "Back to the circle": quiet words at the top centre, always shown in full, no box; a small
    stone circle in front, brightening on hover */
