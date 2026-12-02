@@ -116,6 +116,10 @@
   function render() {
     renderShared();
     renderers.forEach(function (fn) { fn(); });
+    if (seasonMenu) $$('.sopt', seasonMenu).forEach(function (b) {
+      var n = b.querySelector('.sname .lt'), note = b.querySelector('.snote .lt');
+      if (n && n.textContent) b.title = n.textContent + (note && note.textContent ? ' · ' + note.textContent : '');
+    });
     applySky();
   }
 
