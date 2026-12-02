@@ -125,9 +125,6 @@
     {% endfor %}
   </main>
 
-  <footer class="world-foot chrome">
-    <a class="back-link" href="{{ entry_href }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>{{ rv('back', ui.back) }}</a>
-  </footer>
 {% endblock %}
 {% block scripts %}
 <script id="cv-data" type="application/json">{{ data | tojson }}</script>

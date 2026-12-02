@@ -109,11 +109,17 @@
       if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       var flag = a.querySelector('.flag');
       if (cur && langCur && flag) { langCur.innerHTML = ''; langCur.appendChild(flag.cloneNode(true)); }
+      var nameEl = doc.querySelector('.lang-name'), label = a.querySelector('span:last-child');
+      if (cur && nameEl && label) { nameEl.textContent = label.textContent; nameEl.className = 'lang-name' + (m === 'runes' ? ' is-runes' : ''); }
     });
   }
   function render() {
     renderShared();
     renderers.forEach(function (fn) { fn(); });
+    if (seasonMenu) $$('.sopt', seasonMenu).forEach(function (b) {
+      var n = b.querySelector('.sname .lt'), note = b.querySelector('.snote .lt');
+      if (n && n.textContent) b.title = n.textContent + (note && note.textContent ? ' · ' + note.textContent : '');
+    });
     applySky();
   }
 
@@ -313,6 +319,8 @@
     var names = u.seasons || {}, tods = u.tod || {};
     var label = (names[s.season] || s.season) + ' ' + (tods[s.tod] || s.tod);
     say('season', label);
+    say('ret', u.ret || '');
+    say('retMore', u.retMore || '');
     if (seasonBtn) seasonBtn.setAttribute('aria-label', fmt(u.seasonAria, { s: label + (pick ? '' : ' ' + (u.todayHint || '')) }).replace(/\s+\./, '.'));
     ORDER.forEach(function (k) {
       say('opt-' + k, names[k] || k);
@@ -404,6 +412,26 @@
       if (e.relatedTarget && !langMenu.parentNode.contains(e.relatedTarget)) closeLang(false);
     });
   }
+
+  /* with a mouse or pen the dropdowns open while the pointer is over them (not only through CSS
+     :hover, which some embedded views don't pass on); a click on a hover-opened button keeps it open */
+  function hoverOpen(btn, menu) {
+    var wrap = btn && menu && btn.parentNode, timer = 0, byHover = false;
+    if (!wrap) return;
+    wrap.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(timer);
+      if (menu.hidden) { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); byHover = true; }
+    });
+    wrap.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'touch' || !byHover) return;
+      timer = setTimeout(function () { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); byHover = false; }, 160);
+    });
+    btn.addEventListener('click', function (e) { if (byHover) e.stopImmediatePropagation(); }, true);
+    menu.addEventListener('click', function () { byHover = false; });
+  }
+  hoverOpen(langBtn, langMenu);
+  hoverOpen(seasonBtn, seasonMenu);
 
   var revealTimer = null;
   function reveal(on) {
