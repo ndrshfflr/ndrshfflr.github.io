@@ -131,16 +131,16 @@ Every change becomes a real commit to your GitHub repo once published — so not
 
 ## Step 6 — Turn on visitor analytics (optional but recommended)
 
-Every page built on the stone circle's world (`src/templates/world.html.j2`) already has a Cloudflare Web Analytics tag in it — it just needs your own tracking token. This is free, doesn't use cookies, and doesn't need a cookie-consent banner.
+The Cloudflare Web Analytics tag has been taken out of the pages until you have a real token, so the site doesn't load outside code that collects nothing. It's free, doesn't use cookies, and doesn't need a cookie-consent banner. To turn it on:
 
 1. In the [Cloudflare dashboard](https://dash.cloudflare.com), go to **Analytics & Logs → Web Analytics** in the left sidebar.
-2. Click **Add a site**, enter `ndrshfflr.github.io`, and follow the prompt to add it as a **JavaScript snippet** (not a DNS-based site, since GitHub Pages doesn't run through Cloudflare's DNS).
+2. Click **Add a site**, enter `me.alkemisten.dk`, and follow the prompt to add it as a **JavaScript snippet** (not a DNS-based site, since GitHub Pages doesn't run through Cloudflare's DNS).
 3. Cloudflare will show you a snippet that includes a `data-cf-beacon='{"token": "..."}'` value — copy just that token (a long string of letters and numbers).
-4. Back in your repo (same web-editor approach as Step 4), open `src/templates/world.html.j2`, find this line near the bottom:
+4. Back in your repo (same web-editor approach as Step 4), open `src/templates/world.html.j2` and add this line just above `</head>`, with your real token in place of `YOUR-TOKEN`:
    ```html
-   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE-WITH-YOUR-CF-ANALYTICS-TOKEN"}'></script>
+   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR-TOKEN"}'></script>
    ```
-   Replace `REPLACE-WITH-YOUR-CF-ANALYTICS-TOKEN` with your real token, keeping the quotes. Commit; the "Build site" workflow puts it into every page.
+   Commit; the "Build site" workflow puts it into every page.
 
 After that, visits show up in the Cloudflare dashboard within a few minutes — a simple way to see how many people are landing on the site after scanning your QR code.
 

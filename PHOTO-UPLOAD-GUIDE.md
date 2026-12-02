@@ -21,8 +21,9 @@ The key lets the Shortcut add files to this one repository and nothing else.
    (The menu path is: your picture → **Settings** → **Developer settings** →
    **Personal access tokens** → **Fine-grained tokens** → **Generate new token**.)
 2. **Token name:** `iPhone photos`.
-3. **Expiration:** choose the longest it offers. GitHub emails you before it
-   runs out; then make a new one and paste it into the Shortcut (step 2.3).
+3. **Expiration:** **90 days**. A short life limits the harm if the key ever
+   leaks. GitHub emails you before it runs out; then make a new one and paste
+   it into the Shortcut (step 2.3) and the upload page.
 4. **Repository access:** **Only select repositories** → `ndrshfflr/ndrshfflr.github.io`.
 5. **Permissions → Repository permissions → Contents:** **Read and write**.
    Leave everything else as it is.
