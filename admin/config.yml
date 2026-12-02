@@ -293,7 +293,7 @@ collections:
             hint: "Drag to change the order. Tools you're still building show as \"Coming\"."
             fields:
               - { label: "Name", name: "name", widget: "string" }
-              - { label: "Genre", name: "genre", widget: "select", default: "identification", hint: "The section of the Workshop page it shows under.", options: [{ label: "Identification", value: "identification" }, { label: "Quizzes", value: "quiz" }, { label: "Games", value: "game" }, { label: "Other", value: "other" }] }
+              - { label: "Genre", name: "genre", widget: "select", default: "identification", hint: "The section of the Workshop page it shows under.", options: [{ label: "Identification", value: "identification" }, { label: "Learning tools", value: "quiz" }, { label: "Games", value: "game" }, { label: "Other", value: "other" }] }
               - { label: "Status", name: "status", widget: "select", default: "live", options: [{ label: "Live — can be opened", value: "live" }, { label: "Coming — still being built", value: "coming" }] }
               - { label: "Link", name: "link", widget: "string", required: false, hint: "e.g. sporexplore or a full https:// link. Leave empty for a tool that's coming." }
               - { label: "Model number", name: "model", widget: "string", required: false, hint: "Shown on the instrument panel, e.g. SPX-116. Make one up." }
