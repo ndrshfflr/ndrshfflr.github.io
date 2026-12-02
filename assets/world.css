@@ -133,8 +133,7 @@ button{font:inherit}
 .lang-runes{font-family:'Skurd',sans-serif;letter-spacing:.06em}
 .no-js .lang-runes{display:none}
 .season-wrap{position:relative}
-.slabel{display:none}
-.season-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;padding:0;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-size:15px;font-weight:500}
+.season-btn{display:flex;align-items:center;justify-content:center;gap:0;min-width:44px;height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-size:15px;font-weight:500}
 .no-js .season-wrap{display:none}
 .si{display:none}
 .s-winter .si-winter,.s-spring .si-spring,.s-summer .si-summer,.s-autumn .si-autumn{display:inline}
@@ -221,7 +220,7 @@ button{font:inherit}
   .top{padding:12px 12px 0}
   .nm{font-size:32px}
   .title{font-size:16px}
-  .slabel{display:none}
+  .slabel,.lang-name{display:none}
   .season-btn{padding:0;justify-content:center;width:44px}
   .disc{--disc-s:.62;top:76px}
 }
@@ -240,4 +239,23 @@ button{font:inherit}
 }
 @media (prefers-reduced-motion:reduce){
   .lang-menu,.season-menu,.lang-menu[hidden],.season-menu[hidden]{animation:none !important;transform:none !important;transition:none !important}
+}
+
+/* the buttons themselves grow first: the pill widens to show the current language or season,
+   then the menu unfolds beneath it */
+.lang-name,.slabel{display:inline-block;max-width:0;margin-left:0;opacity:0;overflow:hidden;white-space:nowrap;font-size:15px;font-weight:500;
+  transition:max-width .32s cubic-bezier(.2,.7,.3,1),margin-left .32s cubic-bezier(.2,.7,.3,1),opacity .2s ease}
+.lang-name.is-runes{font-family:'Skurd',sans-serif;letter-spacing:.06em}
+.lang-btn,.season-btn{transition:background-color .25s ease,border-color .25s ease}
+.lang-wrap:hover .lang-btn,.season-wrap:hover .season-btn,.lang-btn[aria-expanded="true"],.season-btn[aria-expanded="true"]{
+  background:color-mix(in srgb,var(--ink) 8%,transparent);border-color:color-mix(in srgb,var(--ink) 38%,transparent)}
+.lang-wrap:hover .lang-name,.season-wrap:hover .slabel,.lang-btn[aria-expanded="true"] .lang-name,.season-btn[aria-expanded="true"] .slabel{
+  max-width:180px;margin-left:9px;opacity:1;transition-delay:0s,0s,.08s}
+.chev{transition:transform .3s ease}
+.lang-wrap:hover .chev,.lang-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+@media (hover:hover){
+  .js .lang-wrap:hover .lang-menu,.js .season-wrap:hover .season-menu{transition-delay:.16s,.16s,0s}
+}
+@media (prefers-reduced-motion:reduce){
+  .lang-name,.slabel,.chev{transition:none !important}
 }

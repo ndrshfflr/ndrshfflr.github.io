@@ -109,6 +109,8 @@
       if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       var flag = a.querySelector('.flag');
       if (cur && langCur && flag) { langCur.innerHTML = ''; langCur.appendChild(flag.cloneNode(true)); }
+      var nameEl = doc.querySelector('.lang-name'), label = a.querySelector('span:last-child');
+      if (cur && nameEl && label) { nameEl.textContent = label.textContent; nameEl.className = 'lang-name' + (m === 'runes' ? ' is-runes' : ''); }
     });
   }
   function render() {
