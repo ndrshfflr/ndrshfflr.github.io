@@ -320,6 +320,7 @@
     var label = (names[s.season] || s.season) + ' ' + (tods[s.tod] || s.tod);
     say('season', label);
     say('ret', u.ret || '');
+    say('retMore', u.retMore || '');
     if (seasonBtn) seasonBtn.setAttribute('aria-label', fmt(u.seasonAria, { s: label + (pick ? '' : ' ' + (u.todayHint || '')) }).replace(/\s+\./, '.'));
     ORDER.forEach(function (k) {
       say('opt-' + k, names[k] || k);
