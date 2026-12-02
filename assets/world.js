@@ -44,7 +44,7 @@
   } catch (e) { autoDa = false; }
 
   var stored = local.get('entryLang');
-  var runeMode = !(stored === 'en' || stored === 'da');
+  var runeMode = stored === 'runes'; // English/Danish by default; runes only when chosen
   if (!runeMode && stored !== PAGE) local.set('entryLang', PAGE);
 
   /* The language behind the runes: the page's own language when Latin letters are
@@ -92,6 +92,7 @@
   var seasonBtn = $('season-btn'), seasonMenu = $('season-menu');
   var aa = $('aa');
   var langLinks = $$('.lang[data-mode]');
+  var langBtn = $('lang-btn'), langMenu = $('lang-menu'), langCur = doc.querySelector('.lang-cur');
   var renderers = [];
 
   function renderShared() {
@@ -106,6 +107,8 @@
       var m = a.getAttribute('data-mode');
       var cur = runeMode ? m === 'runes' : m === PAGE;
       if (cur) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      var flag = a.querySelector('.flag');
+      if (cur && langCur && flag) { langCur.innerHTML = ''; langCur.appendChild(flag.cloneNode(true)); }
     });
   }
   function render() {
@@ -377,6 +380,30 @@
       local.set('entryLang', m); // follow the link to the other language
     });
   });
+
+  /* the language dropdown: a flag button that opens English / Dansk / runes */
+  if (langBtn && langMenu) {
+    var closeLang = function (focus) { langMenu.hidden = true; langBtn.setAttribute('aria-expanded', 'false'); if (focus) langBtn.focus(); };
+    langBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = langMenu.hidden;
+      langMenu.hidden = !open;
+      langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) { var c = langMenu.querySelector('[aria-current]') || langMenu.querySelector('a'); if (c) c.focus(); }
+    });
+    langMenu.addEventListener('keydown', function (e) {
+      var opts = $$('#lang-menu a'), at = opts.indexOf(doc.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); closeLang(true); return; }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      opts[(at + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length].focus();
+    });
+    langMenu.addEventListener('click', function () { closeLang(false); });
+    doc.addEventListener('click', function (e) { if (!langMenu.hidden && !langMenu.parentNode.contains(e.target)) closeLang(false); });
+    langMenu.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !langMenu.parentNode.contains(e.relatedTarget)) closeLang(false);
+    });
+  }
 
   var revealTimer = null;
   function reveal(on) {

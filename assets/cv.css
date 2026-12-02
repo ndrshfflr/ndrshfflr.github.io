@@ -24,7 +24,7 @@
 .cv-road .rd-edge{fill:none;stroke:var(--line);stroke-opacity:.16;stroke-width:1}
 
 /* ---------------------------------------------------------------- square buttons */
-.cv-world .back-link,.cv-world .season-btn,.cv-world .aa,.cv-world .season-menu,.cv-world .sopt{border-radius:0}
+.cv-world .back-link,.cv-world .season-btn,.cv-world .aa,.cv-world .season-menu,.cv-world .sopt,.cv-world .lang-btn,.cv-world .lang-menu,.cv-world .lang{border-radius:0}
 
 /* ---------------------------------------------------------------- hero */
 .cv-hero{padding-top:56px}

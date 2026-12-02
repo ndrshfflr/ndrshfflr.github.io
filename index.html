@@ -32,8 +32,8 @@ window.addEventListener('pagereveal', function (e) {
   if (kind && e.viewTransition.types) e.viewTransition.types.add(kind);
 });
 (function () {
-  var d = document.documentElement, mode = 'runes';
-  try { var m = localStorage.getItem('entryLang'); if (m === 'en' || m === 'da') mode = 'latin'; } catch (e) {}
+  var d = document.documentElement, mode = 'latin';
+  try { if (localStorage.getItem('entryLang') === 'runes') mode = 'runes'; } catch (e) {}
   d.className = 'js mode-' + mode;
   /* coming back from a world (its link to the circle left a note, or it's the page we came
      from): the circle opens zoomed into that world's portal and pulls back out (assets/entry.js) */
@@ -90,7 +90,7 @@ window.addEventListener('pagereveal', function (e) {
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/skurd.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/world.css?v=633618d4">
+<link rel="stylesheet" href="assets/world.css?v=9425d92d">
 <link rel="stylesheet" href="assets/entry.css?v=89346817">
 </head>
 <body>
@@ -107,15 +107,19 @@ window.addEventListener('pagereveal', function (e) {
 
   <header class="top chrome" id="top">
     <a class="logo" href="./" aria-label="Pieter Shiffler Carpentier">
-      <svg class="eye" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><defs><clipPath id="eye-clip"><path d="M6 50Q50 6 94 50Q50 94 6 50Z"/></clipPath></defs><g class="eye-lid"><g clip-path="url(#eye-clip)"><g class="eye-look" id="eye-look"><circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><circle cx="50" cy="50" r="10" class="eye-pupil"/><circle cx="46.5" cy="46.5" r="2.6" fill="#fff5e8" opacity=".85"/></g></g><path d="M6 50Q50 6 94 50Q50 94 6 50Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/></g></svg>
+      <svg class="eye" viewBox="0 0 100 100" width="46" height="46" aria-hidden="true"><defs><clipPath id="eye-clip"><path d="M6 50Q50 6 94 50Q50 94 6 50Z"/></clipPath></defs><g transform="translate(50 50) scale(0.74) translate(-50 -50)"><g class="eye-lid"><g class="eye-rays"><g stroke="currentColor" stroke-width="5.5" stroke-linecap="butt"><line x1="24.4" y1="37.2" x2="15.0" y2="21.5"/><line x1="37.2" y1="31.4" x2="29.9" y2="7.0"/><line x1="50.0" y1="29.5" x2="50.0" y2="-3.2"/><line x1="62.8" y1="31.4" x2="70.1" y2="7.0"/><line x1="75.6" y1="37.2" x2="85.0" y2="21.5"/></g><g stroke="currentColor" stroke-width="5.5" stroke-linecap="butt"><line x1="24.4" y1="62.8" x2="15.0" y2="78.5"/><line x1="37.2" y1="68.6" x2="29.9" y2="93.0"/><line x1="50.0" y1="70.5" x2="50.0" y2="103.2"/><line x1="62.8" y1="68.6" x2="70.1" y2="93.0"/><line x1="75.6" y1="62.8" x2="85.0" y2="78.5"/></g></g><g clip-path="url(#eye-clip)"><g class="eye-look" id="eye-look"><circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><circle cx="50" cy="50" r="10" class="eye-pupil"/><g stroke="#0b1322" stroke-width="1.6" stroke-linecap="round" opacity=".55"><path d="M45 42.5v15M50 40.5v19M55 42.5v15"/></g><circle cx="46.5" cy="46.5" r="2.6" fill="#fff5e8" opacity=".85"/></g></g><path d="M6 50Q50 6 94 50Q50 94 6 50Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/></g></g></svg>
     </a>
     <div class="top-right">
-      <nav class="langs" aria-label="Language">
-        <a class="lang lang-runes" href="#" data-mode="runes" lang="en-Runr" aria-label="Runes (long-branch Younger Futhark)">ᚱᚢᚾᛅᛦ</a>
-        <span class="sep" aria-hidden="true">/</span>
-        <a class="lang" href="./" data-mode="en" lang="en" hreflang="en">EN</a>
-        <span class="sep" aria-hidden="true">/</span>
-        <a class="lang" href="da" data-mode="da" lang="da" hreflang="da">DA</a>
+      <nav class="langs lang-wrap" aria-label="Language">
+        <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+          <span class="lang-cur"><svg class="flag" viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><clipPath id="fl-uk-b"><path d="M0 0v30h60V0z"/></clipPath><g clip-path="url(#fl-uk-b)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></span>
+          <svg class="chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu" hidden>
+          <a class="lang" href="./" data-mode="en" lang="en" hreflang="en"><svg class="flag" viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><clipPath id="fl-uk-m"><path d="M0 0v30h60V0z"/></clipPath><g clip-path="url(#fl-uk-m)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a>
+          <a class="lang" href="da" data-mode="da" lang="da" hreflang="da"><svg class="flag" viewBox="0 0 37 28" width="22" height="16" aria-hidden="true"><path fill="#C8102E" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg><span>Dansk</span></a>
+          <a class="lang lang-runes" href="#" data-mode="runes" lang="en-Runr" aria-label="Runes (long-branch Younger Futhark)"><span class="flag flag-rune" aria-hidden="true">ᚱ</span><span class="rune-word">ᚱᚢᚾᛅᛦ</span></a>
+        </div>
       </nav>
       <div class="season-wrap">
         <button class="season-btn" id="season-btn" type="button" aria-label="Choose a season" aria-haspopup="true" aria-expanded="false" aria-controls="season-menu">
@@ -350,7 +354,7 @@ window.addEventListener('pagereveal', function (e) {
 </div>
 
 <script id="world-data" type="application/json">{"page": "en", "ui": {"da": {"aa": "Vis teksten med latinske bogstaver", "back": "Tilbage til cirklen", "choosePortal": "V\u00e6lg en verden", "chooseSeason": "V\u00e6lg en \u00e5rstid", "comingSoon": "Denne verden er stadig under opbygning", "flyBack": "Flyv tilbage", "language": "Sprog", "next": "Drej til n\u00e6ste verden", "notesTools": "Noter og v\u00e6rkt\u00f8jer", "ofN": "{i} af {n}", "prev": "Drej til forrige verden", "runesName": "Runer (yngre futhark, langkvist)", "seasonAria": "\u00c5rstid: {s}. Skift \u00e5rstid", "seasons": {"autumn": "Efter\u00e5r", "spring": "For\u00e5r", "summer": "Sommer", "winter": "Vinter"}, "toEarth": "Flyv tilbage til cirklen", "toMoon": "Flyv til m\u00e5nen", "toSun": "Flyv til solen", "tod": {"dawn": "daggry", "day": "dag", "dusk": "skumring", "night": "nat"}, "today": "i dag", "todayHint": "(i dag)", "todaySeason": "Dagens \u00e5rstid", "worlds": "Verdener"}, "en": {"aa": "Show the text in Latin letters", "back": "Back to the circle", "choosePortal": "Choose a world", "chooseSeason": "Choose a season", "comingSoon": "This world is still being built", "flyBack": "Fly back", "language": "Language", "next": "Turn to the next world", "notesTools": "Notes and tools", "ofN": "{i} of {n}", "prev": "Turn to the previous world", "runesName": "Runes (long-branch Younger Futhark)", "seasonAria": "Season: {s}. Change season", "seasons": {"autumn": "Autumn", "spring": "Spring", "summer": "Summer", "winter": "Winter"}, "toEarth": "Fly back to the circle", "toMoon": "Fly to the moon", "toSun": "Fly to the sun", "tod": {"dawn": "dawn", "day": "day", "dusk": "dusk", "night": "night"}, "today": "today", "todayHint": "(today)", "todaySeason": "Today\u0027s season", "worlds": "Worlds"}}}</script>
-<script src="assets/world.js?v=00737172"></script>
+<script src="assets/world.js?v=f02f519e"></script>
 
 <script id="entry-data" type="application/json">{"content": {"da": {"inscription": "\u16cf\u16a2\u16ec\u16a6\u16c5\u16ec\u16d8\u16c5\u16c1\u16cf\u16ec\u16a6\u16c5\u16cf\u16ec\u16c1\u16cb\u16ec\u16cb\u16cf\u16c1\u16da\u16ec\u16a6\u16c5\u16ec\u16c1\u16a2\u16be\u16c1\u16a0\u16c1\u16b1\u16cb\u16ec\u16cb\u16c5\u16b1\u16c1\u16cf\u16c5\u16cb", "inscriptionMeaning": "To the mind that is still, the universe surrenders.", "menu": [{"link": "cv.da", "name": "CV", "rune": "\u16d8"}, {"link": "fieldlog.da", "name": "Feltlog", "rune": "\u16b1"}, {"link": "blog.da", "name": "Labdagbog", "rune": "\u16ac"}], "name": "Pieter Shiffler Carpentier", "portals": [{"key": "microbiology", "link": "", "name": "Indend\u00f8rs mikrobiologi", "rune": "\u16b4"}, {"key": "fungiculture", "link": "", "name": "Svampedyrkning", "rune": "\u16c5"}, {"key": "foraging", "link": "", "name": "Sankning", "rune": "\u16a0"}, {"key": "conservation", "link": "", "name": "Naturbevarelse", "rune": "\u16e6"}, {"key": "smallworlds", "link": "", "name": "Sm\u00e5 verdener", "rune": "\u16a6"}, {"key": "photography", "link": "photography.da", "name": "Fotografi", "rune": "\u16cb"}, {"key": "bioinformatics", "link": "bioinformatics.da", "name": "Bioinformatik", "rune": "\u16bc"}], "title": "Biolog \u00b7 Mykolog \u00b7 Animist"}, "en": {"inscription": "\u16cf\u16a2\u16ec\u16a6\u16c5\u16ec\u16d8\u16c5\u16c1\u16cf\u16ec\u16a6\u16c5\u16cf\u16ec\u16c1\u16cb\u16ec\u16cb\u16cf\u16c1\u16da\u16ec\u16a6\u16c5\u16ec\u16c1\u16a2\u16be\u16c1\u16a0\u16c1\u16b1\u16cb\u16ec\u16cb\u16c5\u16b1\u16c1\u16cf\u16c5\u16cb", "inscriptionMeaning": "To the mind that is still, the universe surrenders.", "menu": [{"link": "cv", "name": "CV", "rune": "\u16d8"}, {"link": "fieldlog", "name": "Field log", "rune": "\u16b1"}, {"link": "blog", "name": "Labdiary", "rune": "\u16ac"}], "name": "Pieter Shiffler Carpentier", "portals": [{"key": "microbiology", "link": "", "name": "Indoor microbiology", "rune": "\u16b4"}, {"key": "fungiculture", "link": "", "name": "Fungiculture", "rune": "\u16c5"}, {"key": "foraging", "link": "", "name": "Foraging", "rune": "\u16a0"}, {"key": "conservation", "link": "", "name": "Conservation", "rune": "\u16e6"}, {"key": "smallworlds", "link": "", "name": "Small worlds", "rune": "\u16a6"}, {"key": "photography", "link": "photography", "name": "Photography", "rune": "\u16cb"}, {"key": "bioinformatics", "link": "bioinformatics", "name": "Bioinformatics", "rune": "\u16bc"}], "title": "Biologist \u00b7 Mycologist \u00b7 Animist"}}}</script>
 <script src="assets/entry.js?v=3906cdd1"></script>

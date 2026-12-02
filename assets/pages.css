@@ -6,7 +6,7 @@
    ========================================================================== */
 
 /* square corners, like the field log (the moon and stars stay round) */
-.pg-world .season-btn,.pg-world .season-menu,.pg-world .sopt,.pg-world .aa,.pg-world .back-link{border-radius:0}
+.pg-world .season-btn,.pg-world .season-menu,.pg-world .sopt,.pg-world .aa,.pg-world .back-link,.pg-world .lang-btn,.pg-world .lang-menu,.pg-world .lang{border-radius:0}
 
 .pg-world{--paper:rgba(6,9,14,.8);--paper-line:rgba(214,226,238,.13);--txt:#e6ebf0;--txt2:#a9b7c4;--link:#f0b27f}
 
