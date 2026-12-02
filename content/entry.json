@@ -8,7 +8,7 @@
     { "key": "conservation", "name": "Conservation", "rune": "ᛦ", "link": "" },
     { "key": "smallworlds", "name": "Small worlds", "rune": "ᚦ", "link": "" },
     { "key": "photography", "name": "Photography", "rune": "ᛋ", "link": "photography" },
-    { "key": "bioinformatics", "name": "Bioinformatics", "rune": "ᚼ", "link": "bioinformatics" }
+    { "key": "bioinformatics", "name": "Workshop", "rune": "ᚼ", "link": "workshop" }
   ],
   "menu": [
     { "name": "CV", "rune": "ᛘ", "link": "cv" },

@@ -11,7 +11,8 @@
       "description": {
         "en": "An interactive identifier for Nordic Boletales based on spore characteristics, drawing on Funga Nordica and live GBIF occurrence records.",
         "da": "Et interaktivt bestemmelsesværktøj til nordiske rørhatte (Boletales) baseret på sporekarakterer, med data fra Funga Nordica og GBIF-fund i realtid."
-      }
+      },
+      "genre": "identification"
     },
     {
       "name": "Mouldbuster",
@@ -20,7 +21,8 @@
       "description": {
         "en": "Microscopy-assisted identification of indoor moulds: sort the culture, fill in what you see under the microscope, and get ranked matches.",
         "da": "Mikroskopi-assisteret bestemmelse af indendørs skimmelsvampe: sortér kulturen, udfyld det du ser i mikroskopet, og få de bedste bud rangeret."
-      }
+      },
+      "genre": "identification"
     },
     {
       "name": "NaturQuiz",
@@ -29,7 +31,8 @@
       "description": {
         "en": "Four quizzes on Danish nature — native trees, birds of prey, wild mammals and bats (114 species) — with species lists, field guides and three difficulty levels.",
         "da": "Fire quizzer om dansk natur — hjemmehørende træer, dagrovfugle, vilde pattedyr og flagermus (114 arter) — med artslister, guides og tre sværhedsgrader."
-      }
+      },
+      "genre": "quiz"
     }
   ]
 }

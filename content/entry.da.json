@@ -8,7 +8,7 @@
     { "key": "conservation", "name": "Naturbevarelse", "rune": "ᛦ", "link": "" },
     { "key": "smallworlds", "name": "Små verdener", "rune": "ᚦ", "link": "" },
     { "key": "photography", "name": "Fotografi", "rune": "ᛋ", "link": "photography.da" },
-    { "key": "bioinformatics", "name": "Bioinformatik", "rune": "ᚼ", "link": "bioinformatics.da" }
+    { "key": "bioinformatics", "name": "Værksted", "rune": "ᚼ", "link": "workshop.da" }
   ],
   "menu": [
     { "name": "CV", "rune": "ᛘ", "link": "cv.da" },
