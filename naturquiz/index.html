@@ -78,7 +78,7 @@ footer { padding: 1.5rem clamp(1rem, 4vw, 2.5rem); border-top: 1px solid var(--d
 <body>
 
 <header class="topbar">
-  <a class="site-back" href="../bioinformatics" id="siteBack">
+  <a class="site-back" href="../workshop" id="siteBack">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     <span data-t="back">Bioinformatik</span>
   </a>
@@ -141,7 +141,7 @@ footer { padding: 1.5rem clamp(1rem, 4vw, 2.5rem); border-top: 1px solid var(--d
 <script>
 const T = {
   da: {
-    back: 'Bioinformatik', kicker: 'Dansk natur · 4 quizzer · 114 arter', title: 'NaturQuiz',
+    back: 'Værksted', kicker: 'Dansk natur · 4 quizzer · 114 arter', title: 'NaturQuiz',
     lede: 'Øv dig i at kende Danmarks træer, rovfugle, pattedyr og flagermus. Vælg en quiz — hver har en artsliste, en guide og tre sværhedsgrader.',
     tree: 'Danmarks hjemmehørende træer — kend dem på blade, bark, blomster og frugter.', treeN: '33 arter',
     raptor: 'Danmarks dagrovfugle — våger, høge, kærhøge, glenter, ørne og falke, siddende og i flugt.', raptorN: '18 arter',
@@ -151,7 +151,7 @@ const T = {
     btn: 'EN', btnAria: 'Switch to English'
   },
   en: {
-    back: 'Bioinformatics', kicker: 'Danish nature · 4 quizzes · 114 species', title: 'NatureQuiz',
+    back: 'Workshop', kicker: 'Danish nature · 4 quizzes · 114 species', title: 'NatureQuiz',
     lede: 'Learn to recognise Denmark’s trees, birds of prey, mammals and bats. Pick a quiz — each has a species list, a guide and three difficulty levels.',
     tree: 'Denmark’s native trees — know them by leaves, bark, flowers and fruit.', treeN: '33 species',
     raptor: 'Denmark’s diurnal birds of prey — buzzards, hawks, harriers, kites, eagles and falcons, perched and in flight.', raptorN: '18 species',
@@ -170,7 +170,7 @@ function apply() {
   document.querySelectorAll('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (v) el.textContent = v; });
   const b = document.getElementById('langBtn');
   b.textContent = t.btn; b.setAttribute('aria-label', t.btnAria);
-  document.getElementById('siteBack').href = lang === 'da' ? '../bioinformatics.da' : '../bioinformatics';
+  document.getElementById('siteBack').href = lang === 'da' ? '../workshop.da' : '../workshop';
 }
 document.getElementById('langBtn').addEventListener('click', () => {
   lang = lang === 'da' ? 'en' : 'da';

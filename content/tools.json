@@ -1,38 +1,227 @@
 {
   "intro": {
-    "en": "",
-    "da": ""
+    "en": "Small apps for naturalists, free and in the browser.",
+    "da": "Små apps til naturfolk, gratis og i browseren."
   },
   "tools": [
     {
       "name": "Spore×plore",
+      "genre": "identification",
       "status": "live",
       "link": "sporexplore",
+      "icon": "spore",
+      "tagline": {
+        "en": "Name a bolete from its spores",
+        "da": "Bestem en rørhat ud fra sporerne"
+      },
       "description": {
         "en": "An interactive identifier for Nordic Boletales based on spore characteristics, drawing on Funga Nordica and live GBIF occurrence records.",
         "da": "Et interaktivt bestemmelsesværktøj til nordiske rørhatte (Boletales) baseret på sporekarakterer, med data fra Funga Nordica og GBIF-fund i realtid."
       },
-      "genre": "identification"
+      "cover": "images/workshop/sporexplore.jpg",
+      "languages": "EN",
+      "model": "SPX-116",
+      "specs": [
+        {
+          "label": {
+            "en": "Input",
+            "da": "Input"
+          },
+          "value": {
+            "en": "spore size, shape and print",
+            "da": "sporestørrelse, form og sporefarve"
+          }
+        },
+        {
+          "label": {
+            "en": "Reference",
+            "da": "Reference"
+          },
+          "value": {
+            "en": "Funga Nordica · GBIF live",
+            "da": "Funga Nordica · GBIF live"
+          }
+        },
+        {
+          "label": {
+            "en": "Range",
+            "da": "Omfang"
+          },
+          "value": {
+            "en": "116 Nordic Boletales",
+            "da": "116 nordiske rørhatte"
+          }
+        }
+      ]
     },
     {
       "name": "Mouldbuster",
+      "genre": "identification",
       "status": "live",
       "link": "mouldbuster/",
+      "icon": "mould",
+      "tagline": {
+        "en": "Identify indoor moulds under the microscope",
+        "da": "Bestem skimmelsvampe under mikroskopet"
+      },
       "description": {
         "en": "Microscopy-assisted identification of indoor moulds: sort the culture, fill in what you see under the microscope, and get ranked matches.",
         "da": "Mikroskopi-assisteret bestemmelse af indendørs skimmelsvampe: sortér kulturen, udfyld det du ser i mikroskopet, og få de bedste bud rangeret."
       },
-      "genre": "identification"
+      "cover": "",
+      "languages": "",
+      "model": "MB-02",
+      "specs": [
+        {
+          "label": {
+            "en": "Input",
+            "da": "Input"
+          },
+          "value": {
+            "en": "culture and microscope traits",
+            "da": "kultur- og mikroskopkarakterer"
+          }
+        },
+        {
+          "label": {
+            "en": "Output",
+            "da": "Output"
+          },
+          "value": {
+            "en": "ranked genus matches",
+            "da": "rangerede slægtsbud"
+          }
+        },
+        {
+          "label": {
+            "en": "Field",
+            "da": "Felt"
+          },
+          "value": {
+            "en": "indoor air and surfaces",
+            "da": "indeluft og overflader"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Colony Catcher",
+      "genre": "identification",
+      "status": "live",
+      "link": "https://ndrshfflr.github.io/colonycatcher-web/",
+      "icon": "dish",
+      "model": "CC-01",
+      "tagline": {
+        "en": "Count the colonies on a plate photo",
+        "da": "Tæl kolonierne på et foto af en plade"
+      },
+      "description": {
+        "en": "Counts fungal colonies on photos of agar plates and suggests a genus for each colony. The photo never leaves your browser.",
+        "da": "Tæller svampekolonier på fotos af agarplader og foreslår en slægt for hver koloni. Billedet forlader aldrig din browser."
+      },
+      "cover": "",
+      "languages": "EN",
+      "specs": [
+        {
+          "label": {
+            "en": "Input",
+            "da": "Input"
+          },
+          "value": {
+            "en": "photo of an agar plate",
+            "da": "foto af en agarplade"
+          }
+        },
+        {
+          "label": {
+            "en": "Output",
+            "da": "Output"
+          },
+          "value": {
+            "en": "colony count · genus hint",
+            "da": "kolonital · slægtsbud"
+          }
+        },
+        {
+          "label": {
+            "en": "Privacy",
+            "da": "Privatliv"
+          },
+          "value": {
+            "en": "the photo stays on your device",
+            "da": "billedet bliver på din enhed"
+          }
+        }
+      ]
     },
     {
       "name": "NaturQuiz",
+      "genre": "quiz",
       "status": "live",
       "link": "naturquiz/",
+      "icon": "leaf",
+      "tagline": {
+        "en": "Four quizzes on Danish nature",
+        "da": "Fire quizzer om dansk natur"
+      },
       "description": {
         "en": "Four quizzes on Danish nature — native trees, birds of prey, wild mammals and bats (114 species) — with species lists, field guides and three difficulty levels.",
         "da": "Fire quizzer om dansk natur — hjemmehørende træer, dagrovfugle, vilde pattedyr og flagermus (114 arter) — med artslister, guides og tre sværhedsgrader."
       },
-      "genre": "quiz"
+      "cover": "images/workshop/naturquiz.jpg",
+      "languages": "DA · EN",
+      "model": "NQ-114",
+      "specs": [
+        {
+          "label": {
+            "en": "Modes",
+            "da": "Quizzer"
+          },
+          "value": {
+            "en": "trees · raptors · mammals · bats",
+            "da": "træer · rovfugle · pattedyr · flagermus"
+          }
+        },
+        {
+          "label": {
+            "en": "Species",
+            "da": "Arter"
+          },
+          "value": {
+            "en": "114",
+            "da": "114"
+          }
+        },
+        {
+          "label": {
+            "en": "Levels",
+            "da": "Niveauer"
+          },
+          "value": {
+            "en": "3",
+            "da": "3"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sydhavn Artsdex",
+      "genre": "game",
+      "status": "coming",
+      "link": "",
+      "icon": "pixel",
+      "model": "SAD-8",
+      "tagline": {
+        "en": "An 8-bit wander through old Sydhavn",
+        "da": "En 8-bit tur gennem det gamle Sydhavn"
+      },
+      "description": {
+        "en": "An 8-bit game: wander old Sydhavn and log the species you meet.",
+        "da": "Et 8-bit spil: gå rundt i det gamle Sydhavn og notér de arter, du møder."
+      },
+      "cover": "",
+      "languages": "",
+      "specs": []
     }
   ]
 }

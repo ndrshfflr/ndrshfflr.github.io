@@ -1,30 +1,78 @@
 {% extends "world.html.j2" %}
-{#- The Workshop (workshop.html / .da.html; once Bioinformatics): the tools, quizzes and games
-    from content/tools.json (/admin → Workshop), one section per genre. -#}
+{#- The Workshop (workshop.html / .da.html; once Bioinformatics): the apps, quizzes and games from
+    content/tools.json (/admin → Workshop), laid out as a lab bench: a status readout, genre
+    channels, and one rack of instrument modules per genre. A module with a screenshot is drawn
+    wide, with the screenshot on its screen. -#}
+{% from "_app_icons.j2" import icon %}
 {% block styles %}<link rel="stylesheet" href="assets/pages.css?v={{ v.pagescss }}">{% endblock %}
 {% block content %}
-  <div class="hero chrome pg-hero">
+  <div class="hero chrome pg-hero ws-hero">
     <span class="pg-rune" aria-hidden="true">{{ rune }}</span>
     <h1 class="nm"><span class="rv" data-k="heading"><span class="rn" aria-hidden="true"></span><span class="lt">{{ heading }}</span></span></h1>
     {% if intro %}<p class="title"><span class="rv" data-k="intro"><span class="rn" aria-hidden="true"></span><span class="lt">{{ intro }}</span></span></p>{% endif %}
     <button class="aa" id="aa" type="button" aria-pressed="false" aria-label="{{ ui.aa }}">Aa</button>
   </div>
 
-  <main class="pg-wrap" id="main" data-page="tools">
-    {% for g in groups %}<section class="pg-genre" aria-labelledby="genre-{{ g.key }}">
-      <h2 class="pg-genre-name" id="genre-{{ g.key }}">{{ g.name }}</h2>
-      <ul class="pg-tools">
-        {% for t in g.tools %}<li class="pg-tool{% if t.status == 'coming' %} is-coming{% endif %}">
-          <div class="pg-tool-head">
-            <h3 class="pg-tool-name">{{ t.name }}</h3>
-            {% if t.status == 'coming' %}<span class="pg-status">{{ ui.coming }}</span>{% endif %}
+  <main class="pg-wrap ws-wrap" id="main" data-page="tools">
+    {%- if tools %}
+    <div class="ws-bench">
+      <p class="ws-bench-name">{{ ui.bench }}</p>
+      <dl class="ws-readout" aria-label="{{ ui.benchStatus }}">
+        <div><dt>{{ ui.online }}</dt><dd class="is-on">{{ '%02d' % n_live }}</dd></div>
+        {%- if n_coming %}<div><dt>{{ ui.inPrep }}</dt><dd class="is-prep">{{ '%02d' % n_coming }}</dd></div>{% endif %}
+      </dl>
+    </div>
+    {%- endif %}
+
+    {%- if groups|length > 1 %}
+    <nav class="ws-tabs" id="ws-tabs" aria-label="{{ ui.genresLabel }}">
+      <button type="button" class="ws-tab" data-genre="" aria-pressed="true"><span class="ws-ch" aria-hidden="true">CH·0</span>{{ ui.all }} <span class="ws-count">{{ tools|length }}</span></button>
+      {%- for g in groups %}
+      <button type="button" class="ws-tab" data-genre="{{ g.key }}" aria-pressed="false"><span class="ws-ch" aria-hidden="true">CH·{{ loop.index }}</span>{{ g.name }} <span class="ws-count">{{ g.tools|length }}</span></button>
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+
+    {% for g in groups %}<section class="ws-shelf" data-genre="{{ g.key }}" aria-labelledby="genre-{{ g.key }}">
+      <h2 class="ws-rack-name" id="genre-{{ g.key }}"><span aria-hidden="true">{{ ui.rack }} {{ g.rack }} · </span>{{ g.name }}</h2>
+      <div class="ws-rack">
+        {% for t in g.tools %}{% set wide = t.cover and t.status != 'coming' %}<article class="ws-mod{% if wide %} is-wide{% endif %}{% if t.status == 'coming' %} is-coming{% endif %}">
+          <div class="ws-mod-top">
+            <span>{% if t.model %}{{ ui.model }} {{ t.model }}{% else %}{{ g.name }}{% endif %}</span>
+            <span class="ws-led{% if t.status == 'coming' %} is-prep{% endif %}">{% if t.status == 'coming' %}{{ ui.inPrep }}{% else %}{{ ui.live }}{% endif %}</span>
           </div>
-          {% if t.text %}<p class="pg-tool-text">{{ t.text }}</p>{% endif %}
-          {% if t.status != 'coming' %}<a class="pg-btn" href="{{ t.link }}">{{ ui.openTool }} {{ t.name }} <span aria-hidden="true">&rarr;</span></a>{% endif %}
-        </li>{% endfor %}
-      </ul>
+          <div class="ws-mod-body">
+            {%- if wide %}
+            <a class="ws-screen" href="{{ t.link }}" tabindex="-1" aria-hidden="true"><img src="{{ t.cover }}" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+            {%- endif %}
+            <div class="ws-mod-main">
+              <div class="ws-head">
+                <span class="ws-icon">{{ icon(t.icon) }}</span>
+                <div class="ws-id">
+                  <h3 class="ws-name">{{ t.name }}</h3>
+                  {% if t.tagline %}<p class="ws-tag">{{ t.tagline }}</p>{% endif %}
+                </div>
+              </div>
+              {% if t.text %}<p class="ws-text">{{ t.text }}</p>{% endif %}
+              {%- if t.specs or t.languages %}
+              <dl class="ws-specs" aria-label="{{ ui.factsLabel }}">
+                {%- for sp in t.specs %}<dt>{{ sp.label }}</dt><dd>{{ sp.value }}</dd>{% endfor %}
+                {%- if t.languages %}<dt>{{ ui.lang }}</dt><dd>{{ t.languages }}</dd>{% endif %}
+              </dl>
+              {%- endif %}
+            </div>
+          </div>
+          <div class="ws-mod-foot">
+            {%- if t.status == 'coming' %}
+            <span class="ws-calib">&gt; {{ ui.calibrating }}<span class="ws-cursor" aria-hidden="true">_</span></span>
+            {%- else %}
+            <a class="ws-power" href="{{ t.link }}" aria-label="{{ ui.powerOn }}: {{ t.name }}"><svg class="ws-pw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>{{ ui.powerOn }}</a>
+            {%- endif %}
+          </div>
+        </article>{% endfor %}
+      </div>
     </section>{% endfor %}
-    {% if not tools %}<p class="pg-empty">{{ ui.noTools }}</p>{% endif %}
+    {% if not tools %}<p class="pg-empty">{{ ui.noTools }}</p>{% else %}<p class="ws-note">{{ ui.decisionAid }}</p>{% endif %}
   </main>
 
 {% endblock %}

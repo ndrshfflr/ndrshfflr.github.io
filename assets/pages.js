@@ -47,6 +47,18 @@
     });
     return;
   }
+  /* ------------------------------------------------------------------ Workshop */
+  if (kind === 'tools') {
+    var tabs = $('ws-tabs');
+    if (tabs) tabs.addEventListener('click', function (e) {
+      var b = e.target.closest('.ws-tab');
+      if (!b) return;
+      var g = b.getAttribute('data-genre');
+      W.$$('.ws-tab', tabs).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      W.$$('.ws-shelf').forEach(function (s) { s.hidden = !!g && s.getAttribute('data-genre') !== g; });
+    });
+    return;
+  }
   if (kind !== 'post') return;
 
   /* ------------------------------------------------------------------ post */
