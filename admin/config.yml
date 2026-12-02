@@ -36,7 +36,7 @@ collections:
               - { label: "Key", name: "key", widget: "hidden" }
               - { label: "Name", name: "name", widget: "string" }
               - { label: "Rune", name: "rune", widget: "string", hint: "One long-branch Younger Futhark rune: ᚠ ᚢ ᚦ ᚬ ᚱ ᚴ ᚼ ᚾ ᛁ ᛅ ᛋ ᛏ ᛒ ᛘ ᛚ ᛦ" }
-              - { label: "Link", name: "link", widget: "string", required: false, hint: "Where the portal leads, e.g. photography.html. Leave empty to show \"This world is still being built\"." }
+              - { label: "Link", name: "link", widget: "string", required: false, hint: "Where the portal leads, e.g. photography (no .html needed). Leave empty to show \"This world is still being built\"." }
           - label: "Small menu under the circle"
             name: "menu"
             widget: "list"
@@ -274,7 +274,7 @@ collections:
     label: "Bioinformatics tools"
     files:
       - file: "content/tools.json"
-        label: "Tools (bioinformatics.html)"
+        label: "Tools (bioinformatics page)"
         name: "tools"
         format: "json"
         fields:
@@ -294,7 +294,7 @@ collections:
             fields:
               - { label: "Name", name: "name", widget: "string" }
               - { label: "Status", name: "status", widget: "select", default: "live", options: [{ label: "Live — can be opened", value: "live" }, { label: "Coming — still being built", value: "coming" }] }
-              - { label: "Link", name: "link", widget: "string", required: false, hint: "e.g. sporexplore.html or a full https:// link. Leave empty for a tool that's coming." }
+              - { label: "Link", name: "link", widget: "string", required: false, hint: "e.g. sporexplore or a full https:// link. Leave empty for a tool that's coming." }
               - label: "What it does"
                 name: "description"
                 widget: "object"
@@ -304,7 +304,7 @@ collections:
 
   - name: "cv"
     label: "CV"
-    description: "The CV page (cv.html): the mountain, the road and every entry on it. The page's own words (headings, buttons) follow EN/DA by themselves; the entries are shown as written here on both pages."
+    description: "The CV page (/cv): the mountain, the road and every entry on it. The page's own words (headings, buttons) follow EN/DA by themselves; the entries are shown as written here on both pages."
     files:
       - file: "content/cv.json"
         label: "CV"

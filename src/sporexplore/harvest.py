@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..")
 REQ = os.path.join(ROOT, "data", "sporexplore", "requests")
 RAW = os.path.join(ROOT, "data", "sporexplore", "raw")
-UA = "Sporexplore data harvest (+https://ndrshfflr.github.io/sporexplore.html)"
+UA = "Sporexplore data harvest (+https://me.alkemisten.dk/sporexplore)"
 COUNTRIES = ["DK", "NO", "SE", "FI", "IS", "FO", "GL"]
 NOW = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 

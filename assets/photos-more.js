@@ -382,7 +382,7 @@
     info.appendChild(facts);
     if (t.species && t.species.length) info.appendChild(el('p', 'trip-species', t.species.join(' · ') + (t.finds > t.species.length ? ' …' : '')));
     if (t.post) {
-      var a = el('a', 'trip-post'); a.href = 'post.html?slug=' + encodeURIComponent(t.post);
+      var a = el('a', 'trip-post'); a.href = 'post?slug=' + encodeURIComponent(t.post);
       var pr = el('span', 'lr', 'ᚬ'); pr.setAttribute('aria-hidden', 'true'); a.appendChild(pr);
       a.appendChild(W.rv(t.postTitle ? fmt(U().readPostTitle, { t: t.postTitle }) : U().readPost));
       var ar = el('span', 'v-arrow', '→'); ar.setAttribute('aria-hidden', 'true'); a.appendChild(ar);

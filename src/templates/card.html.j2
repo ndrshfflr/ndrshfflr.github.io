@@ -17,6 +17,10 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Opened by an old address ending in .html (a bookmark, a search result): show the clean one (cv, not cv.html). */
+try { if (/\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') + location.search + location.hash); } catch (e) {}
+</script>
 {% if lang == 'en' %}<script>
 /* Danish phones get the Danish card, unless they chose English (?en). */
 try { if (!/[?&]en\b/.test(location.search) && /^da\b/i.test(navigator.language || '')) location.replace('{{ other_href }}' + location.hash); } catch (e) {}

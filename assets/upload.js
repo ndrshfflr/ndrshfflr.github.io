@@ -19,6 +19,9 @@
    New pictures are shrunk to 2000 px and re-drawn on this device (no location
    or other metadata) before they're sent to images/gallery/.
    ========================================================================== */
+/* Opened by its old address (upload.html): show the clean one (upload). */
+try { if (/\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') + location.search + location.hash); } catch (e) {}
+
 (function () {
   'use strict';
 
@@ -194,31 +197,31 @@
       if (!g || !g.image) return;
       var p = pic(g.image); if (!p) return;
       p.g = g; p.caption = g.caption || '';
-      if (g.onPhotoPage !== false) use(g.image, 'portfolio', 'On the photography page', 'photography.html#photo=' + encodeURIComponent(g.image.replace(/^.*\//, '').replace(/\.[a-z]+$/i, '')));
+      if (g.onPhotoPage !== false) use(g.image, 'portfolio', 'On the photography page', 'photography#photo=' + encodeURIComponent(g.image.replace(/^.*\//, '').replace(/\.[a-z]+$/i, '')));
       var named = {};
       arr(g.sightings).forEach(function (id) {
         var s = sightingById(id);
-        if (s) { named[norm(s.name)] = 1; use(g.image, 'find', s.name + ' · ' + sightingLabel(s), 'fieldlog.html#sp=' + encodeURIComponent(s.name)); }
+        if (s) { named[norm(s.name)] = 1; use(g.image, 'find', s.name + ' · ' + sightingLabel(s), 'fieldlog#sp=' + encodeURIComponent(s.name)); }
       });
       (Array.isArray(g.species) ? g.species : g.species ? [g.species] : []).forEach(function (n) {
-        if (n && !named[norm(n)]) use(g.image, 'find', n, 'fieldlog.html#sp=' + encodeURIComponent(n));
+        if (n && !named[norm(n)]) use(g.image, 'find', n, 'fieldlog#sp=' + encodeURIComponent(n));
       });
-      if (g.post) { var pp = postBySlug(g.post); use(g.image, 'post', 'Blog: ' + (pp ? pp.title : g.post), 'post.html?slug=' + encodeURIComponent(g.post)); }
+      if (g.post) { var pp = postBySlug(g.post); use(g.image, 'post', 'Blog: ' + (pp ? pp.title : g.post), 'post?slug=' + encodeURIComponent(g.post)); }
     });
     arr(S.cfg.manual).forEach(function (m) {
       if (!m) return;
       arr(m.photos).concat(m.photo ? [m.photo] : []).forEach(function (ph) {
-        use(typeof ph === 'string' ? ph : ph && ph.src, 'find', m.name + ' · ' + sightingLabel({ date: String(m.date || '').slice(0, 10), place: m.place, source: 'manual' }), 'fieldlog.html#sp=' + encodeURIComponent(m.name));
+        use(typeof ph === 'string' ? ph : ph && ph.src, 'find', m.name + ' · ' + sightingLabel({ date: String(m.date || '').slice(0, 10), place: m.place, source: 'manual' }), 'fieldlog#sp=' + encodeURIComponent(m.name));
       });
     });
     arr(S.cfg.finds).forEach(function (f) {
       if (!f || !f.species) return;
-      arr(f.photos).forEach(function (ph) { use(typeof ph === 'string' ? ph : ph && ph.src, 'find', f.species, 'fieldlog.html#sp=' + encodeURIComponent(f.species)); });
-      if (f.cover) use(f.cover, 'find', 'Cover of ' + f.species, 'fieldlog.html#sp=' + encodeURIComponent(f.species));
+      arr(f.photos).forEach(function (ph) { use(typeof ph === 'string' ? ph : ph && ph.src, 'find', f.species, 'fieldlog#sp=' + encodeURIComponent(f.species)); });
+      if (f.cover) use(f.cover, 'find', 'Cover of ' + f.species, 'fieldlog#sp=' + encodeURIComponent(f.species));
     });
     var IMG = /(?:https?:\/\/ndrshfflr\.github\.io)?\/?images\/[^\s"')\]]+\.(?:jpe?g|png|webp|gif|avif)/gi;
     S.posts.forEach(function (p) {
-      (p.text.match(IMG) || []).forEach(function (path) { use(path, 'post', 'Blog: ' + p.title, 'post.html?slug=' + encodeURIComponent(p.slug)); });
+      (p.text.match(IMG) || []).forEach(function (path) { use(path, 'post', 'Blog: ' + p.title, 'post?slug=' + encodeURIComponent(p.slug)); });
     });
     S.texts.forEach(function (t) {
       (String(t.text || '').match(IMG) || []).forEach(function (path) { use(path, 'page', t.label, t.href || ''); });
@@ -357,7 +360,7 @@
     $('pic-caption').value = g.caption || '';
     $('pic-portfolio').checked = !!p.g && g.onPhotoPage !== false;
     $('pic-pf').hidden = !$('pic-portfolio').checked;
-    $('pic-arrange').href = (D.photography || 'photography.html') + '#edit';
+    $('pic-arrange').href = (D.photography || 'photography') + '#edit';
     $('pic-post').value = g.post || '';
     syncInPost();
     $('pic-add').open = false;
@@ -730,7 +733,7 @@
     if (!touched.text) {
       var t = '';
       if (s) {
-        var link = (lang === 'da' ? 'fieldlog.da.html' : 'fieldlog.html') + '#sp=' + encodeURIComponent(s.name);
+        var link = (lang === 'da' ? 'fieldlog.da' : 'fieldlog') + '#sp=' + encodeURIComponent(s.name);
         var common2 = lang === 'da' ? s.da : s.en;
         t = lang === 'da'
           ? '*' + s.name + '*' + (common2 ? ' (' + common2 + ')' : '') + ' — fra min [feltlog](' + link + ')' + (s.date ? ', set ' + longDate(s.date, 'da') : '') + (s.place ? ' i ' + s.place : '') + '.'
@@ -873,9 +876,9 @@
       return commit('New: ' + what.join(', '), { files: files, edits: edits });
     }).then(function () {
       var links = [];
-      if (wantPost) links.push({ text: 'Open the post', href: 'post.html?slug=' + encodeURIComponent(slug) });
-      if (wantFind) links.push({ text: 'Open the field log', href: 'fieldlog.html#sp=' + encodeURIComponent(speciesName) });
-      if (batch.some(function (it) { return it.portfolio; })) links.push({ text: 'Open the photography page', href: D.photography || 'photography.html' });
+      if (wantPost) links.push({ text: 'Open the post', href: 'post?slug=' + encodeURIComponent(slug) });
+      if (wantFind) links.push({ text: 'Open the field log', href: 'fieldlog#sp=' + encodeURIComponent(speciesName) });
+      if (batch.some(function (it) { return it.portfolio; })) links.push({ text: 'Open the photography page', href: D.photography || 'photography' });
       batch.forEach(function (it) { if (it.isNew) S.temp[it.path] = it.preview; });
       // a fresh form for the next one
       items.forEach(function (it) { if (it.file) URL.revokeObjectURL(it.url); });

@@ -5,6 +5,10 @@
 <html lang="da" class="no-js">
 <head>
 <script>
+/* Opened by an old address ending in .html (a bookmark, a search result): show the clean one (cv, not cv.html). */
+try { if (/\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') + location.search + location.hash); } catch (e) {}
+</script>
+<script>
 /* Moving between world pages, browsers that can (Chrome, Edge, Safari) blend the two pages
    instead of showing a blank moment (@view-transition in assets/world.css). Into a world, it
    opens out of a ripple; back to the circle, it shrinks into its portal while the circle pulls
@@ -12,13 +16,14 @@
    assets/entry.js), or worked out from where you came from (the browser's back button). */
 window.addEventListener('pagereveal', function (e) {
   if (!e.viewTransition) return;
-  var kind = null, here = location.pathname.split('/').pop();
-  var isCircle = function (f) { return f === '' || f === 'index.html' || f === 'da.html'; };
+  var name = function (path) { return path.split('/').pop().replace(/\.html$/, ''); }; // cv.da.html and cv.da are the same page
+  var kind = null, here = name(location.pathname);
+  var isCircle = function (f) { return f === '' || f === 'index' || f === 'da'; };
   var MENU_PAGE = /^(blog|post|page|fieldlog|cv)\b/; // pages of the small menu under the circle (Labdiary, CV, field log)
   try { kind = sessionStorage.getItem('vtKind'); sessionStorage.removeItem('vtKind'); } catch (err) {}
   if (!kind) {
     try {
-      var from = navigation.activation.from.url, f = new URL(from).pathname.split('/').pop();
+      var from = navigation.activation.from.url, f = name(new URL(from).pathname);
       if (/^(moon|sun)\b/.test(here)) kind = 'to-sky';
       else if (isCircle(here) && !isCircle(f)) kind = 'to-circle';
       else if (!isCircle(here) && isCircle(f)) kind = MENU_PAGE.test(here) ? 'from-menu' : 'into-world';
@@ -38,8 +43,8 @@ window.addEventListener('pagereveal', function (e) {
     var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
     if (!from && document.referrer && !(nav && nav.type === 'reload')) {
       var u = new URL(document.referrer);
-      var f = u.pathname.split('/').pop();
-      if (u.origin === location.origin && f && f !== 'index.html' && f !== 'da.html') from = f;
+      var f = u.pathname.split('/').pop().replace(/\.html$/, '');
+      if (u.origin === location.origin && f && f !== 'index' && f !== 'da') from = f;
     }
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (from && !still) {
@@ -57,9 +62,9 @@ window.addEventListener('pagereveal', function (e) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pieter Shiffler Carpentier — Biolog · Mykolog · Animist</title>
 <meta name="description" content="Pieter Shiffler Carpentier, MSc Biologi — indeklimamikrobiologi, svampedyrkning, sankning, naturbevarelse, små verdener, naturfotografi og bioinformatik.">
-<link rel="canonical" href="https://me.alkemisten.dk/da.html">
+<link rel="canonical" href="https://me.alkemisten.dk/da">
 <link rel="alternate" hreflang="en" href="https://me.alkemisten.dk/">
-<link rel="alternate" hreflang="da" href="https://me.alkemisten.dk/da.html">
+<link rel="alternate" hreflang="da" href="https://me.alkemisten.dk/da">
 <link rel="alternate" hreflang="x-default" href="https://me.alkemisten.dk/">
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -70,7 +75,7 @@ window.addEventListener('pagereveal', function (e) {
 <meta property="og:site_name" content="Pieter Shiffler Carpentier">
 <meta property="og:title" content="Pieter Shiffler Carpentier — Biolog · Mykolog · Animist">
 <meta property="og:description" content="Biolog, mykolog og animist. Træd gennem en portal: indeklimamikrobiologi, svampedyrkning, sankning, naturbevarelse, små verdener, fotografi og bioinformatik.">
-<meta property="og:url" content="https://me.alkemisten.dk/da.html">
+<meta property="og:url" content="https://me.alkemisten.dk/da">
 <meta property="og:locale" content="da_DK">
 <meta property="og:image" content="https://me.alkemisten.dk/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -80,7 +85,7 @@ window.addEventListener('pagereveal', function (e) {
 <meta name="twitter:title" content="Pieter Shiffler Carpentier — Biolog · Mykolog · Animist">
 <meta name="twitter:description" content="Biolog, mykolog og animist. Træd gennem en portal: indeklimamikrobiologi, svampedyrkning, sankning, naturbevarelse, små verdener, fotografi og bioinformatik.">
 <meta name="twitter:image" content="https://me.alkemisten.dk/og-image.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Copenhagen"}, "description": "MSc Biologi \u2014 specialist i indeklimamikrobiologi, mykolog og guide til svampenes verden.", "email": "mailto:pietershiffler@proton.me", "jobTitle": "Specialist i indeklimamikrobiologi \u0026 mykolog", "knowsAbout": ["Mycology", "Indoor microbiology", "Mould", "Building moisture damage", "Fungal identification", "Mushroom cultivation"], "knowsLanguage": ["da", "en"], "name": "Pieter Shiffler Carpentier", "sameAs": ["https://www.linkedin.com/in/pietershiffler/"], "url": "https://me.alkemisten.dk/da.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Copenhagen"}, "description": "MSc Biologi \u2014 specialist i indeklimamikrobiologi, mykolog og guide til svampenes verden.", "email": "mailto:pietershiffler@proton.me", "jobTitle": "Specialist i indeklimamikrobiologi \u0026 mykolog", "knowsAbout": ["Mycology", "Indoor microbiology", "Mould", "Building moisture damage", "Fungal identification", "Mushroom cultivation"], "knowsLanguage": ["da", "en"], "name": "Pieter Shiffler Carpentier", "sameAs": ["https://www.linkedin.com/in/pietershiffler/"], "url": "https://me.alkemisten.dk/da"}</script>
 <!-- Fonts are self-hosted (no requests to Google — simpler under GDPR) -->
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
@@ -94,23 +99,23 @@ window.addEventListener('pagereveal', function (e) {
   <div class="stars" id="stars" aria-hidden="true">
     <span class="star" style="left:13%;top:11%;opacity:.45"></span><span class="star" style="left:24%;top:23%;opacity:.35"></span><span class="star" style="left:7%;top:34%;opacity:.3"></span><span class="star" style="left:71%;top:19%;opacity:.35"></span><span class="star" style="left:80%;top:31%;opacity:.3"></span><span class="star" style="left:36%;top:6%;opacity:.4"></span>
   </div>
-  <a class="disc" id="disc" href="moon.da.html" aria-label="Flyv til månen" data-moon="moon.da.html" data-sun="sun.da.html" data-moon-label="Flyv til månen" data-sun-label="Flyv til solen"><span class="craters" id="craters"></span><svg class="shade" id="shade" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><path id="shade-path" d=""/></svg></a>
+  <a class="disc" id="disc" href="moon.da" aria-label="Flyv til månen" data-moon="moon.da" data-sun="sun.da" data-moon-label="Flyv til månen" data-sun-label="Flyv til solen"><span class="craters" id="craters"></span><svg class="shade" id="shade" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><path id="shade-path" d=""/></svg></a>
   <div class="fx" id="fx-winter" aria-hidden="true"></div>
   <div class="fx" id="fx-spring" aria-hidden="true"></div>
   <div class="fx" id="fx-summer" aria-hidden="true"></div>
   <div class="fx" id="fx-autumn" aria-hidden="true"></div>
 
   <header class="top chrome" id="top">
-    <a class="logo" href="da.html" aria-label="Pieter Shiffler Carpentier">
+    <a class="logo" href="da" aria-label="Pieter Shiffler Carpentier">
       <svg class="eye" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><defs><clipPath id="eye-clip"><path d="M6 50Q50 6 94 50Q50 94 6 50Z"/></clipPath></defs><g class="eye-lid"><g clip-path="url(#eye-clip)"><g class="eye-look" id="eye-look"><circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><circle cx="50" cy="50" r="10" class="eye-pupil"/><circle cx="46.5" cy="46.5" r="2.6" fill="#fff5e8" opacity=".85"/></g></g><path d="M6 50Q50 6 94 50Q50 94 6 50Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/></g></svg>
     </a>
     <div class="top-right">
       <nav class="langs" aria-label="Sprog">
         <a class="lang lang-runes" href="#" data-mode="runes" lang="da-Runr" aria-label="Runer (yngre futhark, langkvist)">ᚱᚢᚾᛅᛦ</a>
         <span class="sep" aria-hidden="true">/</span>
-        <a class="lang" href="index.html" data-mode="en" lang="en" hreflang="en">EN</a>
+        <a class="lang" href="./" data-mode="en" lang="en" hreflang="en">EN</a>
         <span class="sep" aria-hidden="true">/</span>
-        <a class="lang" href="da.html" data-mode="da" lang="da" hreflang="da">DA</a>
+        <a class="lang" href="da" data-mode="da" lang="da" hreflang="da">DA</a>
       </nav>
       <div class="season-wrap">
         <button class="season-btn" id="season-btn" type="button" aria-label="Vælg en årstid" aria-haspopup="true" aria-expanded="false" aria-controls="season-menu">
@@ -288,7 +293,7 @@ window.addEventListener('pagereveal', function (e) {
           </div>
           
           <div class="item it6" data-i="5" style="transform:rotateY(257.143deg) translateZ(var(--r)) rotateY(-257.143deg);--ri:4">
-            <a class="pd" href="photography.da.html" data-i="5" data-key="photography" aria-label="Fotografi" style="opacity:0.572">
+            <a class="pd" href="photography.da" data-i="5" data-key="photography" aria-label="Fotografi" style="opacity:0.572">
               <span class="pa">
                 <span class="core" aria-hidden="true"></span>
                 <span class="lens" aria-hidden="true"><svg class="grid" viewBox="-100 -100 200 200"><g class="flow"><circle r="126"/><circle r="92"/><circle r="67"/><circle r="49"/><circle r="36"/><circle r="26"/><circle r="19"/><circle r="14"/><circle r="10"/><circle r="7.4"/></g><g class="spokes"><path d="M0-100V100M-100 0H100M-71-71L71 71M71-71L-71 71M-38-92L38 92M38-92L-38 92M-92-38L92 38M92-38L-92 38"/></g></svg><svg class="ph" viewBox="0 20 200 200" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="114" r="46"/><circle cx="100" cy="114" r="56" stroke-dasharray="2 6"/><path d="M126 114L113 136.5 87 136.5 74 114 87 91.5 113 91.5Z"/><path d="M126 114L137 87M113 136.5L142 133M87 136.5L105 160M74 114L63 141M87 91.5L58 95M113 91.5L95 68"/><path d="M8 236l38-30 24 18 38-46 32 34 22-14 30 24"/></g></svg></span>
@@ -302,7 +307,7 @@ window.addEventListener('pagereveal', function (e) {
           </div>
           
           <div class="item it7" data-i="6" style="transform:rotateY(308.571deg) translateZ(var(--r)) rotateY(-308.571deg);--ri:2">
-            <a class="pd" href="bioinformatics.da.html" data-i="6" data-key="bioinformatics" aria-label="Bioinformatik" style="opacity:0.868">
+            <a class="pd" href="bioinformatics.da" data-i="6" data-key="bioinformatics" aria-label="Bioinformatik" style="opacity:0.868">
               <span class="pa">
                 <span class="core" aria-hidden="true"></span>
                 <span class="lens" aria-hidden="true"><svg class="grid" viewBox="-100 -100 200 200"><g class="flow"><circle r="126"/><circle r="92"/><circle r="67"/><circle r="49"/><circle r="36"/><circle r="26"/><circle r="19"/><circle r="14"/><circle r="10"/><circle r="7.4"/></g><g class="spokes"><path d="M0-100V100M-100 0H100M-71-71L71 71M71-71L-71 71M-38-92L38 92M38-92L-38 92M-92-38L92 38M92-38L-92 38"/></g></svg><svg class="ph" viewBox="0 0 200 200" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path pathLength="240" d="M100 176V148M58 148H142M58 148V118M36 118H80M36 118V82M80 118V96M142 148V108M122 108H162M122 108V74M162 108V90"/><path pathLength="240" d="M36 76a6 6 0 1 1 0-0.1M80 90a6 6 0 1 1 0-0.1M122 68a6 6 0 1 1 0-0.1M162 84a6 6 0 1 1 0-0.1"/><path pathLength="240" d="M24 54h7M35 54h4M43 54h9M68 66h5M77 66h8M89 66h4M110 46h9M123 46h4M131 46h6M150 60h4M158 60h9M171 60h5"/></g></svg></span>
@@ -331,7 +336,7 @@ window.addEventListener('pagereveal', function (e) {
   <nav class="small-menu chrome" aria-label="Noter og værktøjer">
     <svg class="chip" aria-hidden="true" width="100%" height="14"><defs><pattern id="chip" width="20" height="14" patternUnits="userSpaceOnUse"><path d="M0 13L10 1L20 13" fill="none" stroke="currentColor" stroke-width="1"/><path d="M6 13L10 8L14 13" fill="none" stroke="currentColor" stroke-width="1"/></pattern></defs><rect width="100%" height="14" fill="url(#chip)"/></svg>
     <ul>
-      <li><a class="sm" href="cv.da.html" data-m="0" aria-label="CV"><span class="mr" aria-hidden="true">ᛘ</span><span class="rv" data-k="menu-0"><span class="rn" aria-hidden="true"></span><span class="lt">CV</span></span></a></li><li class="dia" aria-hidden="true">◆</li><li><a class="sm" href="fieldlog.da.html" data-m="1" aria-label="Feltlog"><span class="mr" aria-hidden="true">ᚱ</span><span class="rv" data-k="menu-1"><span class="rn" aria-hidden="true"></span><span class="lt">Feltlog</span></span></a></li><li class="dia" aria-hidden="true">◆</li><li><a class="sm" href="blog.da.html" data-m="2" aria-label="Labdagbog"><span class="mr" aria-hidden="true">ᚬ</span><span class="rv" data-k="menu-2"><span class="rn" aria-hidden="true"></span><span class="lt">Labdagbog</span></span></a></li>
+      <li><a class="sm" href="cv.da" data-m="0" aria-label="CV"><span class="mr" aria-hidden="true">ᛘ</span><span class="rv" data-k="menu-0"><span class="rn" aria-hidden="true"></span><span class="lt">CV</span></span></a></li><li class="dia" aria-hidden="true">◆</li><li><a class="sm" href="fieldlog.da" data-m="1" aria-label="Feltlog"><span class="mr" aria-hidden="true">ᚱ</span><span class="rv" data-k="menu-1"><span class="rn" aria-hidden="true"></span><span class="lt">Feltlog</span></span></a></li><li class="dia" aria-hidden="true">◆</li><li><a class="sm" href="blog.da" data-m="2" aria-label="Labdagbog"><span class="mr" aria-hidden="true">ᚬ</span><span class="rv" data-k="menu-2"><span class="rn" aria-hidden="true"></span><span class="lt">Labdagbog</span></span></a></li>
     </ul>
   </nav>
 
@@ -345,9 +350,9 @@ window.addEventListener('pagereveal', function (e) {
 </div>
 
 <script id="world-data" type="application/json">{"page": "da", "ui": {"da": {"aa": "Vis teksten med latinske bogstaver", "back": "Tilbage til cirklen", "choosePortal": "V\u00e6lg en verden", "chooseSeason": "V\u00e6lg en \u00e5rstid", "comingSoon": "Denne verden er stadig under opbygning", "flyBack": "Flyv tilbage", "language": "Sprog", "next": "Drej til n\u00e6ste verden", "notesTools": "Noter og v\u00e6rkt\u00f8jer", "ofN": "{i} af {n}", "prev": "Drej til forrige verden", "runesName": "Runer (yngre futhark, langkvist)", "seasonAria": "\u00c5rstid: {s}. Skift \u00e5rstid", "seasons": {"autumn": "Efter\u00e5r", "spring": "For\u00e5r", "summer": "Sommer", "winter": "Vinter"}, "toEarth": "Flyv tilbage til cirklen", "toMoon": "Flyv til m\u00e5nen", "toSun": "Flyv til solen", "tod": {"dawn": "daggry", "day": "dag", "dusk": "skumring", "night": "nat"}, "today": "i dag", "todayHint": "(i dag)", "todaySeason": "Dagens \u00e5rstid", "worlds": "Verdener"}, "en": {"aa": "Show the text in Latin letters", "back": "Back to the circle", "choosePortal": "Choose a world", "chooseSeason": "Choose a season", "comingSoon": "This world is still being built", "flyBack": "Fly back", "language": "Language", "next": "Turn to the next world", "notesTools": "Notes and tools", "ofN": "{i} of {n}", "prev": "Turn to the previous world", "runesName": "Runes (long-branch Younger Futhark)", "seasonAria": "Season: {s}. Change season", "seasons": {"autumn": "Autumn", "spring": "Spring", "summer": "Summer", "winter": "Winter"}, "toEarth": "Fly back to the circle", "toMoon": "Fly to the moon", "toSun": "Fly to the sun", "tod": {"dawn": "dawn", "day": "day", "dusk": "dusk", "night": "night"}, "today": "today", "todayHint": "(today)", "todaySeason": "Today\u0027s season", "worlds": "Worlds"}}}</script>
-<script src="assets/world.js?v=b679d1d8"></script>
+<script src="assets/world.js?v=00737172"></script>
 
-<script id="entry-data" type="application/json">{"content": {"da": {"inscription": "\u16cf\u16a2\u16ec\u16a6\u16c5\u16ec\u16d8\u16c5\u16c1\u16cf\u16ec\u16a6\u16c5\u16cf\u16ec\u16c1\u16cb\u16ec\u16cb\u16cf\u16c1\u16da\u16ec\u16a6\u16c5\u16ec\u16c1\u16a2\u16be\u16c1\u16a0\u16c1\u16b1\u16cb\u16ec\u16cb\u16c5\u16b1\u16c1\u16cf\u16c5\u16cb", "inscriptionMeaning": "To the mind that is still, the universe surrenders.", "menu": [{"link": "cv.da.html", "name": "CV", "rune": "\u16d8"}, {"link": "fieldlog.da.html", "name": "Feltlog", "rune": "\u16b1"}, {"link": "blog.da.html", "name": "Labdagbog", "rune": "\u16ac"}], "name": "Pieter Shiffler Carpentier", "portals": [{"key": "microbiology", "link": "", "name": "Indend\u00f8rs mikrobiologi", "rune": "\u16b4"}, {"key": "fungiculture", "link": "", "name": "Svampedyrkning", "rune": "\u16c5"}, {"key": "foraging", "link": "", "name": "Sankning", "rune": "\u16a0"}, {"key": "conservation", "link": "", "name": "Naturbevarelse", "rune": "\u16e6"}, {"key": "smallworlds", "link": "", "name": "Sm\u00e5 verdener", "rune": "\u16a6"}, {"key": "photography", "link": "photography.da.html", "name": "Fotografi", "rune": "\u16cb"}, {"key": "bioinformatics", "link": "bioinformatics.da.html", "name": "Bioinformatik", "rune": "\u16bc"}], "title": "Biolog \u00b7 Mykolog \u00b7 Animist"}, "en": {"inscription": "\u16cf\u16a2\u16ec\u16a6\u16c5\u16ec\u16d8\u16c5\u16c1\u16cf\u16ec\u16a6\u16c5\u16cf\u16ec\u16c1\u16cb\u16ec\u16cb\u16cf\u16c1\u16da\u16ec\u16a6\u16c5\u16ec\u16c1\u16a2\u16be\u16c1\u16a0\u16c1\u16b1\u16cb\u16ec\u16cb\u16c5\u16b1\u16c1\u16cf\u16c5\u16cb", "inscriptionMeaning": "To the mind that is still, the universe surrenders.", "menu": [{"link": "cv.html", "name": "CV", "rune": "\u16d8"}, {"link": "fieldlog.html", "name": "Field log", "rune": "\u16b1"}, {"link": "blog.html", "name": "Labdiary", "rune": "\u16ac"}], "name": "Pieter Shiffler Carpentier", "portals": [{"key": "microbiology", "link": "", "name": "Indoor microbiology", "rune": "\u16b4"}, {"key": "fungiculture", "link": "", "name": "Fungiculture", "rune": "\u16c5"}, {"key": "foraging", "link": "", "name": "Foraging", "rune": "\u16a0"}, {"key": "conservation", "link": "", "name": "Conservation", "rune": "\u16e6"}, {"key": "smallworlds", "link": "", "name": "Small worlds", "rune": "\u16a6"}, {"key": "photography", "link": "photography.html", "name": "Photography", "rune": "\u16cb"}, {"key": "bioinformatics", "link": "bioinformatics.html", "name": "Bioinformatics", "rune": "\u16bc"}], "title": "Biologist \u00b7 Mycologist \u00b7 Animist"}}}</script>
+<script id="entry-data" type="application/json">{"content": {"da": {"inscription": "\u16cf\u16a2\u16ec\u16a6\u16c5\u16ec\u16d8\u16c5\u16c1\u16cf\u16ec\u16a6\u16c5\u16cf\u16ec\u16c1\u16cb\u16ec\u16cb\u16cf\u16c1\u16da\u16ec\u16a6\u16c5\u16ec\u16c1\u16a2\u16be\u16c1\u16a0\u16c1\u16b1\u16cb\u16ec\u16cb\u16c5\u16b1\u16c1\u16cf\u16c5\u16cb", "inscriptionMeaning": "To the mind that is still, the universe surrenders.", "menu": [{"link": "cv.da", "name": "CV", "rune": "\u16d8"}, {"link": "fieldlog.da", "name": "Feltlog", "rune": "\u16b1"}, {"link": "blog.da", "name": "Labdagbog", "rune": "\u16ac"}], "name": "Pieter Shiffler Carpentier", "portals": [{"key": "microbiology", "link": "", "name": "Indend\u00f8rs mikrobiologi", "rune": "\u16b4"}, {"key": "fungiculture", "link": "", "name": "Svampedyrkning", "rune": "\u16c5"}, {"key": "foraging", "link": "", "name": "Sankning", "rune": "\u16a0"}, {"key": "conservation", "link": "", "name": "Naturbevarelse", "rune": "\u16e6"}, {"key": "smallworlds", "link": "", "name": "Sm\u00e5 verdener", "rune": "\u16a6"}, {"key": "photography", "link": "photography.da", "name": "Fotografi", "rune": "\u16cb"}, {"key": "bioinformatics", "link": "bioinformatics.da", "name": "Bioinformatik", "rune": "\u16bc"}], "title": "Biolog \u00b7 Mykolog \u00b7 Animist"}, "en": {"inscription": "\u16cf\u16a2\u16ec\u16a6\u16c5\u16ec\u16d8\u16c5\u16c1\u16cf\u16ec\u16a6\u16c5\u16cf\u16ec\u16c1\u16cb\u16ec\u16cb\u16cf\u16c1\u16da\u16ec\u16a6\u16c5\u16ec\u16c1\u16a2\u16be\u16c1\u16a0\u16c1\u16b1\u16cb\u16ec\u16cb\u16c5\u16b1\u16c1\u16cf\u16c5\u16cb", "inscriptionMeaning": "To the mind that is still, the universe surrenders.", "menu": [{"link": "cv", "name": "CV", "rune": "\u16d8"}, {"link": "fieldlog", "name": "Field log", "rune": "\u16b1"}, {"link": "blog", "name": "Labdiary", "rune": "\u16ac"}], "name": "Pieter Shiffler Carpentier", "portals": [{"key": "microbiology", "link": "", "name": "Indoor microbiology", "rune": "\u16b4"}, {"key": "fungiculture", "link": "", "name": "Fungiculture", "rune": "\u16c5"}, {"key": "foraging", "link": "", "name": "Foraging", "rune": "\u16a0"}, {"key": "conservation", "link": "", "name": "Conservation", "rune": "\u16e6"}, {"key": "smallworlds", "link": "", "name": "Small worlds", "rune": "\u16a6"}, {"key": "photography", "link": "photography", "name": "Photography", "rune": "\u16cb"}, {"key": "bioinformatics", "link": "bioinformatics", "name": "Bioinformatics", "rune": "\u16bc"}], "title": "Biologist \u00b7 Mycologist \u00b7 Animist"}}}</script>
 <script src="assets/entry.js?v=3906cdd1"></script>
 
 </body>

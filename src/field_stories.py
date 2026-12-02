@@ -120,7 +120,7 @@ def write_post(sp, extra, today):
     while (POSTS / f"{slug}.md").exists():
         slug, n = f"{base}-{n}", n + 1
 
-    log_link = "fieldlog.html#sp=" + quote(name)
+    log_link = "fieldlog#sp=" + quote(name)
     front = ["---", f"title: {json.dumps(title, ensure_ascii=False)}", f"date: {today}", "language: en",
              f"summary: {json.dumps(summary, ensure_ascii=False)}"]
     if photos:

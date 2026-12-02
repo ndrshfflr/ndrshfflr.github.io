@@ -5,6 +5,10 @@
 <html lang="en" class="no-js">
 <head>
 <script>
+/* Opened by an old address ending in .html (a bookmark, a search result): show the clean one (cv, not cv.html). */
+try { if (/\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') + location.search + location.hash); } catch (e) {}
+</script>
+<script>
 /* Moving between world pages, browsers that can (Chrome, Edge, Safari) blend the two pages
    instead of showing a blank moment (@view-transition in assets/world.css). Into a world, it
    opens out of a ripple; back to the circle, it shrinks into its portal while the circle pulls
@@ -12,13 +16,14 @@
    assets/entry.js), or worked out from where you came from (the browser's back button). */
 window.addEventListener('pagereveal', function (e) {
   if (!e.viewTransition) return;
-  var kind = null, here = location.pathname.split('/').pop();
-  var isCircle = function (f) { return f === '' || f === 'index.html' || f === 'da.html'; };
+  var name = function (path) { return path.split('/').pop().replace(/\.html$/, ''); }; // cv.da.html and cv.da are the same page
+  var kind = null, here = name(location.pathname);
+  var isCircle = function (f) { return f === '' || f === 'index' || f === 'da'; };
   var MENU_PAGE = /^(blog|post|page|fieldlog|cv)\b/; // pages of the small menu under the circle (Labdiary, CV, field log)
   try { kind = sessionStorage.getItem('vtKind'); sessionStorage.removeItem('vtKind'); } catch (err) {}
   if (!kind) {
     try {
-      var from = navigation.activation.from.url, f = new URL(from).pathname.split('/').pop();
+      var from = navigation.activation.from.url, f = name(new URL(from).pathname);
       if (/^(moon|sun)\b/.test(here)) kind = 'to-sky';
       else if (isCircle(here) && !isCircle(f)) kind = 'to-circle';
       else if (!isCircle(here) && isCircle(f)) kind = MENU_PAGE.test(here) ? 'from-menu' : 'into-world';
@@ -41,9 +46,9 @@ window.addEventListener('pagereveal', function (e) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Moon — Pieter Shiffler Carpentier</title>
 <meta name="description" content="This world is still being built">
-<link rel="canonical" href="https://me.alkemisten.dk/moon.html">
-<link rel="alternate" hreflang="en" href="https://me.alkemisten.dk/moon.html">
-<link rel="alternate" hreflang="da" href="https://me.alkemisten.dk/moon.da.html">
+<link rel="canonical" href="https://me.alkemisten.dk/moon">
+<link rel="alternate" hreflang="en" href="https://me.alkemisten.dk/moon">
+<link rel="alternate" hreflang="da" href="https://me.alkemisten.dk/moon.da">
 
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -53,7 +58,7 @@ window.addEventListener('pagereveal', function (e) {
 <meta property="og:site_name" content="Pieter Shiffler Carpentier">
 <meta property="og:title" content="The Moon — Pieter Shiffler Carpentier">
 <meta property="og:description" content="This world is still being built">
-<meta property="og:url" content="https://me.alkemisten.dk/moon.html">
+<meta property="og:url" content="https://me.alkemisten.dk/moon">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://me.alkemisten.dk/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -78,23 +83,23 @@ window.addEventListener('pagereveal', function (e) {
   <div class="stars" id="stars" aria-hidden="true">
     <span class="star" style="left:13%;top:11%;opacity:.45"></span><span class="star" style="left:24%;top:23%;opacity:.35"></span><span class="star" style="left:7%;top:34%;opacity:.3"></span><span class="star" style="left:71%;top:19%;opacity:.35"></span><span class="star" style="left:80%;top:31%;opacity:.3"></span><span class="star" style="left:36%;top:6%;opacity:.4"></span>
   </div>
-  <a class="disc" id="disc" href="index.html" aria-label="Fly back to the circle"><span class="craters" id="craters"></span><svg class="shade" id="shade" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><path id="shade-path" d=""/></svg></a>
+  <a class="disc" id="disc" href="./" aria-label="Fly back to the circle"><span class="craters" id="craters"></span><svg class="shade" id="shade" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><path id="shade-path" d=""/></svg></a>
   <div class="fx" id="fx-winter" aria-hidden="true"></div>
   <div class="fx" id="fx-spring" aria-hidden="true"></div>
   <div class="fx" id="fx-summer" aria-hidden="true"></div>
   <div class="fx" id="fx-autumn" aria-hidden="true"></div>
 
   <header class="top chrome" id="top">
-    <a class="logo" href="index.html" aria-label="Pieter Shiffler Carpentier">
+    <a class="logo" href="./" aria-label="Pieter Shiffler Carpentier">
       <svg class="eye" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true"><defs><clipPath id="eye-clip"><path d="M6 50Q50 6 94 50Q50 94 6 50Z"/></clipPath></defs><g class="eye-lid"><g clip-path="url(#eye-clip)"><g class="eye-look" id="eye-look"><circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><circle cx="50" cy="50" r="10" class="eye-pupil"/><circle cx="46.5" cy="46.5" r="2.6" fill="#fff5e8" opacity=".85"/></g></g><path d="M6 50Q50 6 94 50Q50 94 6 50Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/></g></svg>
     </a>
     <div class="top-right">
       <nav class="langs" aria-label="Language">
         <a class="lang lang-runes" href="#" data-mode="runes" lang="en-Runr" aria-label="Runes (long-branch Younger Futhark)">ᚱᚢᚾᛅᛦ</a>
         <span class="sep" aria-hidden="true">/</span>
-        <a class="lang" href="moon.html" data-mode="en" lang="en" hreflang="en">EN</a>
+        <a class="lang" href="moon" data-mode="en" lang="en" hreflang="en">EN</a>
         <span class="sep" aria-hidden="true">/</span>
-        <a class="lang" href="moon.da.html" data-mode="da" lang="da" hreflang="da">DA</a>
+        <a class="lang" href="moon.da" data-mode="da" lang="da" hreflang="da">DA</a>
       </nav>
       <div class="season-wrap">
         <button class="season-btn" id="season-btn" type="button" aria-label="Choose a season" aria-haspopup="true" aria-expanded="false" aria-controls="season-menu">
@@ -167,13 +172,13 @@ window.addEventListener('pagereveal', function (e) {
   <main class="pg-wrap sky-main" id="main" data-page="moon"></main>
 
   <footer class="world-foot chrome">
-    <a class="back-link" href="index.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="rv" data-k="back"><span class="rn" aria-hidden="true"></span><span class="lt">Back to the circle</span></span></a>
+    <a class="back-link" href="./"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="rv" data-k="back"><span class="rn" aria-hidden="true"></span><span class="lt">Back to the circle</span></span></a>
   </footer>
 
 </div>
 
 <script id="world-data" type="application/json">{"page": "en", "ui": {"da": {"aa": "Vis teksten med latinske bogstaver", "back": "Tilbage til cirklen", "chooseSeason": "V\u00e6lg en \u00e5rstid", "comingSoon": "Denne verden er stadig under opbygning", "flyBack": "Flyv tilbage", "heading": "M\u00e5nen", "language": "Sprog", "runesName": "Runer (yngre futhark, langkvist)", "seasonAria": "\u00c5rstid: {s}. Skift \u00e5rstid", "seasons": {"autumn": "Efter\u00e5r", "spring": "For\u00e5r", "summer": "Sommer", "winter": "Vinter"}, "toEarth": "Flyv tilbage til cirklen", "toMoon": "Flyv til m\u00e5nen", "toSun": "Flyv til solen", "tod": {"dawn": "daggry", "day": "dag", "dusk": "skumring", "night": "nat"}, "today": "i dag", "todayHint": "(i dag)", "todaySeason": "Dagens \u00e5rstid"}, "en": {"aa": "Show the text in Latin letters", "back": "Back to the circle", "chooseSeason": "Choose a season", "comingSoon": "This world is still being built", "flyBack": "Fly back", "heading": "The Moon", "language": "Language", "runesName": "Runes (long-branch Younger Futhark)", "seasonAria": "Season: {s}. Change season", "seasons": {"autumn": "Autumn", "spring": "Spring", "summer": "Summer", "winter": "Winter"}, "toEarth": "Fly back to the circle", "toMoon": "Fly to the moon", "toSun": "Fly to the sun", "tod": {"dawn": "dawn", "day": "day", "dusk": "dusk", "night": "night"}, "today": "today", "todayHint": "(today)", "todaySeason": "Today\u0027s season"}}}</script>
-<script src="assets/world.js?v=b679d1d8"></script>
-<script src="assets/pages.js?v=515771fa"></script>
+<script src="assets/world.js?v=00737172"></script>
+<script src="assets/pages.js?v=7531b3e4"></script>
 </body>
 </html>

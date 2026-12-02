@@ -26,7 +26,7 @@
   </footer>
 {% endblock %}
 {% block scripts %}
-<script id="pg-data" type="application/json">{{ {"fieldlog": "fieldlog.da.html" if lang == "da" else "fieldlog.html"} | tojson }}</script>
+<script id="pg-data" type="application/json">{{ {"fieldlog": "fieldlog.da" if lang == "da" else "fieldlog"} | tojson }}</script>
 <script src="assets/markdown.js?v={{ v.md }}"></script>
 <script src="assets/pages.js?v={{ v.pagesjs }}"></script>
 {% endblock %}

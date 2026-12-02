@@ -116,7 +116,7 @@
           if (p.caption) cap.appendChild(doc.createTextNode(p.caption));
           tagged.forEach(function (name) {
             var a = doc.createElement('a');
-            a.href = (data.fieldlog || 'fieldlog.html') + '#sp=' + encodeURIComponent(name);
+            a.href = (data.fieldlog || 'fieldlog') + '#sp=' + encodeURIComponent(name);
             a.textContent = tagged.length > 1 ? name : (U().photoFieldlog || 'In the field log');
             cap.appendChild(a);
           });

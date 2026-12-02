@@ -273,7 +273,7 @@
   var menu = h('div', 'pe-menu');
   menu.setAttribute('role', 'menu'); menu.hidden = true;
   var mDevice = btn('pe-mi', 'From this device…'), mLib = btn('pe-mi', 'From the library…');
-  var mPage = h('a', 'pe-mi', 'Finds and blog posts: the Photos page ↗'); mPage.href = 'upload.html'; mPage.target = '_blank'; mPage.rel = 'noopener';
+  var mPage = h('a', 'pe-mi', 'Finds and blog posts: the Photos page ↗'); mPage.href = 'upload'; mPage.target = '_blank'; mPage.rel = 'noopener';
   [mDevice, mLib, mPage].forEach(function (n) { n.setAttribute('role', 'menuitem'); menu.appendChild(n); });
   var fileIn = h('input', 'pe-file'); fileIn.type = 'file'; fileIn.accept = 'image/*'; fileIn.multiple = true; fileIn.hidden = true; fileIn.setAttribute('aria-hidden', 'true');
 
