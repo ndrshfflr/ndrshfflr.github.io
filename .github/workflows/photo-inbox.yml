@@ -43,7 +43,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install image tools
-        run: pip install pillow pillow-heif piexif
+        run: pip install "pillow>=11,<14" "pillow-heif>=1,<2" "piexif==1.1.3"
 
       - name: File new photos, remove location data
         env:
