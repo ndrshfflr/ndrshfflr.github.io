@@ -126,7 +126,7 @@ button{font:inherit}
 .flag{display:block;border-radius:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)}
 .flag-rune{width:22px;height:16px;line-height:16px;text-align:center;font-family:'Skurd',sans-serif;font-size:17px;color:var(--acc);box-shadow:none;border-radius:0}
 /* language codes (EN, DA) in Work Sans, beside the rune ᚱ for rune mode */
-.lang-code{width:auto;height:auto;font-family:'Work Sans',system-ui,sans-serif;font-size:13.5px;font-weight:500;letter-spacing:.1em;line-height:1;color:var(--ink);box-shadow:none;border-radius:0;padding-left:.1em}
+.lang-code{width:auto;height:auto;font-family:'Work Sans',system-ui,sans-serif;font-size:13.5px;font-weight:400;letter-spacing:.1em;line-height:1;color:var(--ink);box-shadow:none;border-radius:0;padding-left:.1em}
 .lang-wrap .flag-rune{color:var(--ink)}
 .lang-menu{position:absolute;right:0;top:52px;z-index:10;min-width:170px;padding:6px;display:flex;flex-direction:column;gap:2px;border-radius:14px;
   border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:color-mix(in srgb,var(--sky1) 86%,#000);box-shadow:0 14px 40px rgba(0,0,0,.45)}
