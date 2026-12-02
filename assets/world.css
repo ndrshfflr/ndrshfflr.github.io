@@ -254,5 +254,5 @@ header.top .back-link{position:absolute;left:50%;top:16px;transform:translateX(-
 header.top .back-link svg{flex:none;width:16px;height:16px}
 header.top .back-link:hover,header.top .back-link:focus-visible{opacity:1;color:var(--ink);background:none}
 @media (max-width:760px){ header.top .back-link{top:12px;font-size:14px;gap:6px} }
-@media (max-width:420px){ header.top .back-link{left:calc(50% - 32px);font-size:13.5px;padding:0 2px} header.top .back-link svg{display:none} }
+@media (max-width:420px){ header.top .back-link{font-size:14px;padding:0 2px} }
 @media (prefers-reduced-motion:reduce){ header.top .back-link{transition:none} }
