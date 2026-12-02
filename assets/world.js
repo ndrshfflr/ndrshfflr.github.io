@@ -411,13 +411,13 @@
   /* A link to the circle (the eye, "Back to the circle") folds this world shut into a
      ripple, then leaves a note so the circle opens out of this world's portal. */
   if (!world.classList.contains('circle')) {
-    var page = location.pathname.split('/').pop() || '';
+    var page = location.pathname.split('/').pop().replace(/\.html$/, ''); // cv.da.html and cv.da are the same page
     var toCircle = function (a) {
       if (!a || !a.href || a.target) return false;
       try {
         var u = new URL(a.href, location.href);
-        var f = u.pathname.split('/').pop();
-        return u.origin === location.origin && (f === '' || f === 'index.html' || f === 'da.html') && !a.hasAttribute('data-mode');
+        var f = u.pathname.split('/').pop().replace(/\.html$/, '');
+        return u.origin === location.origin && (f === '' || f === 'index' || f === 'da') && !a.hasAttribute('data-mode');
       } catch (e) { return false; }
     };
     doc.addEventListener('click', function (e) {
@@ -456,9 +456,9 @@
   if (onSky) {
     var from = session.get('skyFrom') || '';
     var fromFile = from.split(/[?#]/)[0];
-    if (from && !/^(moon|sun)\b/.test(fromFile) && fromFile !== 'index.html' && fromFile !== 'da.html') {
-      var rest = from.slice(fromFile.length), stem = fromFile.replace(/(\.da)?\.html$/, '');
-      var back = stem + (PAGE === 'da' ? '.da' : '') + '.html' + rest;
+    if (from && !/^(moon|sun)\b/.test(fromFile) && fromFile !== 'index' && fromFile !== 'da') {
+      var rest = from.slice(fromFile.length), stem = fromFile.replace(/(\.da)?$/, '');
+      var back = stem + (PAGE === 'da' ? '.da' : '') + rest;
       [disc, doc.querySelector('.back-link')].forEach(function (a) {
         if (!a) return;
         a.setAttribute('href', back);
@@ -505,7 +505,7 @@
   if (disc && !onSky) {
     disc.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      session.set('skyFrom', (location.pathname.split('/').pop() || 'index.html') + location.search + location.hash);
+      session.set('skyFrom', (location.pathname.split('/').pop().replace(/\.html$/, '') || 'index') + location.search + location.hash);
       session.set('skyScroll', String(Math.round(window.scrollY || 0)));
       if (reduced) return;
       e.preventDefault();

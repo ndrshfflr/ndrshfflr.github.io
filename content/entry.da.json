@@ -7,13 +7,13 @@
     { "key": "foraging", "name": "Sankning", "rune": "ᚠ", "link": "" },
     { "key": "conservation", "name": "Naturbevarelse", "rune": "ᛦ", "link": "" },
     { "key": "smallworlds", "name": "Små verdener", "rune": "ᚦ", "link": "" },
-    { "key": "photography", "name": "Fotografi", "rune": "ᛋ", "link": "photography.da.html" },
-    { "key": "bioinformatics", "name": "Bioinformatik", "rune": "ᚼ", "link": "bioinformatics.da.html" }
+    { "key": "photography", "name": "Fotografi", "rune": "ᛋ", "link": "photography.da" },
+    { "key": "bioinformatics", "name": "Bioinformatik", "rune": "ᚼ", "link": "bioinformatics.da" }
   ],
   "menu": [
-    { "name": "CV", "rune": "ᛘ", "link": "cv.da.html" },
-    { "name": "Feltlog", "rune": "ᚱ", "link": "fieldlog.da.html" },
-    { "name": "Labdagbog", "rune": "ᚬ", "link": "blog.da.html" }
+    { "name": "CV", "rune": "ᛘ", "link": "cv.da" },
+    { "name": "Feltlog", "rune": "ᚱ", "link": "fieldlog.da" },
+    { "name": "Labdagbog", "rune": "ᚬ", "link": "blog.da" }
   ],
   "inscription": "ᛏᚢ᛬ᚦᛅ᛬ᛘᛅᛁᛏ᛬ᚦᛅᛏ᛬ᛁᛋ᛬ᛋᛏᛁᛚ᛬ᚦᛅ᛬ᛁᚢᚾᛁᚠᛁᚱᛋ᛬ᛋᛅᚱᛁᛏᛅᛋ",
   "inscriptionMeaning": "To the mind that is still, the universe surrenders."

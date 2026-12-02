@@ -253,14 +253,39 @@ META = {
     },
 }
 
-ENTRY = {"en": "index.html", "da": "da.html"}
-PHOTOGRAPHY = {"en": "photography.html", "da": "photography.da.html"}
-BLOG = {"en": "blog.html", "da": "blog.da.html"}
-FIELDLOG = {"en": "fieldlog.html", "da": "fieldlog.da.html"}
-POST = {"en": "post.html", "da": "post.da.html"}
-BIOINFO = {"en": "bioinformatics.html", "da": "bioinformatics.da.html"}
-MOON = {"en": "moon.html", "da": "moon.da.html"}
-SUN = {"en": "sun.html", "da": "sun.da.html"}
+# Pages are linked by clean addresses (cv, not cv.html): GitHub Pages serves cv.html for /cv,
+# and old .html links keep working because the files keep their names. page_file() gives the
+# file a clean address is written to; clean_link() tidies a link typed in the CMS.
+ENTRY = {"en": "./", "da": "da"}
+PHOTOGRAPHY = {"en": "photography", "da": "photography.da"}
+BLOG = {"en": "blog", "da": "blog.da"}
+FIELDLOG = {"en": "fieldlog", "da": "fieldlog.da"}
+POST = {"en": "post", "da": "post.da"}
+BIOINFO = {"en": "bioinformatics", "da": "bioinformatics.da"}
+MOON = {"en": "moon", "da": "moon.da"}
+SUN = {"en": "sun", "da": "sun.da"}
+
+
+def page_file(href):
+    """The file a clean address is served from: ./ → index.html, cv.da → cv.da.html."""
+    return "index.html" if href in ("", "./", "/") else href + ".html"
+
+
+def site_url(href):
+    """The full address of a page, for canonical links and the sitemap."""
+    return SITE_URL + ("" if href in ("", "./", "/") else href.lstrip("/"))
+
+
+def clean_link(link):
+    """A site-internal link without .html (and index.html → the folder); other links unchanged."""
+    link = str(link or "")
+    if not link or re.match(r"^[a-z][a-z0-9+.-]*:|^//|^#", link, re.I):
+        return link
+    m = re.match(r"^([^?#]*?)(?:(^|/)index)?\.html([?#].*)?$", link)
+    if not m:
+        return link
+    path = m.group(1) + (m.group(2) or "")
+    return (path or "./") + (m.group(3) or "")
 
 # The moon and the sun (moon.html, sun.html + .da.html): the disc in the sky is a link that
 # lands you there — the moon at dusk and night, the sun by day.
@@ -270,7 +295,7 @@ SKY_UI = {
     "sun": {"en": {"heading": "The Sun", "comingSoon": "This world is still being built"},
             "da": {"heading": "Solen", "comingSoon": "Denne verden er stadig under opbygning"}},
 }
-CV = {"en": "cv.html", "da": "cv.da.html"}
+CV = {"en": "cv", "da": "cv.da"}
 
 
 def load(name):
@@ -326,7 +351,7 @@ def jsonld(d, lang):
         "name": "Pieter Shiffler Carpentier",
         "jobTitle": "Indoor Microbiology Specialist & Mycologist" if lang == "en" else "Specialist i indeklimamikrobiologi & mykolog",
         "description": META[lang]["ogDescription"],
-        "url": SITE_URL + ("" if lang == "en" else ENTRY["da"]),
+        "url": site_url(ENTRY[lang]),
         "email": "mailto:" + d["contact"]["email"],
         "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Copenhagen"},
         "knowsAbout": ["Mycology", "Indoor microbiology", "Mould", "Building moisture damage", "Fungal identification", "Mushroom cultivation"],
@@ -353,8 +378,8 @@ def render_world_page(env, tpl, files, lang, **ctx):
     and rune language). files = {"en": "x.html", "da": "x.da.html"}."""
     html = env.get_template(tpl).render(
         template_name=tpl, lang=lang, site_url=SITE_URL, entry_href=ENTRY[lang], lang_hrefs=files, **ctx)
-    (ROOT / files[lang]).write_text(html, encoding="utf-8")
-    print("wrote", files[lang])
+    (ROOT / page_file(files[lang])).write_text(html, encoding="utf-8")
+    print("wrote", page_file(files[lang]))
 
 
 WEIGHT_CELLS = {1: (1, 1), 2: (2, 1), 3: (2, 2), 4: (3, 2), 5: (3, 3)}
@@ -534,10 +559,10 @@ def render_photography(env, entry, gallery_doc, posts, versions):
     extras = photo_extras(gallery_doc, photos, titles)
     ui = world_ui(PHOTO_UI)
     for lang in ("en", "da"):
-        alternates = [{"hreflang": l, "href": SITE_URL + PHOTOGRAPHY[l]} for l in ("en", "da")]
+        alternates = [{"hreflang": l, "href": site_url(PHOTOGRAPHY[l])} for l in ("en", "da")]
         meta = {"title": text[lang]["heading"] + " — Pieter Shiffler Carpentier",
                 "description": text[lang]["intro"] or PHOTO_META[lang]["description"],
-                "canonical": SITE_URL + PHOTOGRAPHY[lang], "alternates": alternates,
+                "canonical": site_url(PHOTOGRAPHY[lang]), "alternates": alternates,
                 "image": (SITE_URL + cover["image"].lstrip("/")) if cover else ""}
         meta["ogDescription"] = meta["description"]
         render_world_page(
@@ -565,7 +590,7 @@ def render_upload(env, posts, versions):
     """upload.html: the Photos page — every picture on the site, and one New form (not linked, not indexed)."""
     data = {
         **edit_backend(),
-        "photography": PHOTOGRAPHY["en"], "fieldlog": "fieldlog.html",
+        "photography": PHOTOGRAPHY["en"], "fieldlog": FIELDLOG["en"], "post": POST["en"],
         "posts": [{"slug": p["slug"], "title": p["title"], "date": p["date_iso"]} for p in posts],
     }
     html = env.get_template("upload.html.j2").render(data=data, v=versions, photography_href=PHOTOGRAPHY["en"])
@@ -582,10 +607,10 @@ def render_fieldlog(env, content, posts, versions):
     cms = yaml.safe_load((ROOT / "admin" / "config.yml").read_text(encoding="utf-8"))["backend"]
     for lang in ("en", "da"):
         fl = text[lang]
-        alternates = [{"hreflang": l, "href": SITE_URL + FIELDLOG[l]} for l in ("en", "da")]
+        alternates = [{"hreflang": l, "href": site_url(FIELDLOG[l])} for l in ("en", "da")]
         description = fl["intro"][:155].rsplit(" ", 1)[0] + ("…" if len(fl["intro"]) > 155 else "")
         meta = {"title": fl["heading"] + " — Pieter Shiffler Carpentier", "description": description, "ogDescription": description,
-                "canonical": SITE_URL + FIELDLOG[lang], "alternates": alternates}
+                "canonical": site_url(FIELDLOG[lang]), "alternates": alternates}
         render_world_page(
             env, "fieldlog.html.j2", FIELDLOG, lang,
             t=fl, ui=ui[lang], meta=meta, jsonld=None, v=versions, world_class="scrolls fl-world",
@@ -623,7 +648,7 @@ def render_pages(env, content, entry, posts, versions):
         render_world_page(
             env, "blog.html.j2", BLOG, lang,
             meta={"title": lab["name"] + " — Pieter Shiffler Carpentier", "description": description, "ogDescription": description,
-                  "canonical": SITE_URL + BLOG[lang], "alternates": [{"hreflang": l, "href": SITE_URL + BLOG[l]} for l in ("en", "da")]},
+                  "canonical": site_url(BLOG[lang]), "alternates": [{"hreflang": l, "href": site_url(BLOG[l])} for l in ("en", "da")]},
             heading=lab["name"], rune=lab["rune"] or "ᚬ", b=b, posts=posts, tags=tags, **common)
         render_world_page(
             env, "post.html.j2", POST, lang,
@@ -636,14 +661,14 @@ def render_pages(env, content, entry, posts, versions):
         tools = []
         for t in tools_doc.get("tools", []):
             desc = t.get("description") or {}
-            tools.append({"name": str(t.get("name") or ""), "link": str(t.get("link") or ""),
+            tools.append({"name": str(t.get("name") or ""), "link": clean_link(t.get("link")),
                           "status": "coming" if t.get("status") == "coming" or not t.get("link") else "live",
                           "text": str(desc.get(lang) or desc.get(other) or "")})
         bdesc = intro or ", ".join(t["name"] for t in tools)
         render_world_page(
             env, "bioinformatics.html.j2", BIOINFO, lang,
             meta={"title": heading + " — Pieter Shiffler Carpentier", "description": bdesc, "ogDescription": bdesc,
-                  "canonical": SITE_URL + BIOINFO[lang], "alternates": [{"hreflang": l, "href": SITE_URL + BIOINFO[l]} for l in ("en", "da")]},
+                  "canonical": site_url(BIOINFO[lang]), "alternates": [{"hreflang": l, "href": site_url(BIOINFO[l])} for l in ("en", "da")]},
             heading=heading, rune=bio.get("rune") or "ᚼ", intro=intro, tools=tools, **common)
 
 
@@ -656,8 +681,8 @@ def render_sky(env, versions):
             render_world_page(
                 env, "sky.html.j2", files, lang, body=body,
                 meta={"title": t["heading"] + " — Pieter Shiffler Carpentier", "description": t["comingSoon"],
-                      "ogDescription": t["comingSoon"], "canonical": SITE_URL + files[lang],
-                      "alternates": [{"hreflang": l, "href": SITE_URL + files[l]} for l in ("en", "da")]},
+                      "ogDescription": t["comingSoon"], "canonical": site_url(files[lang]),
+                      "alternates": [{"hreflang": l, "href": site_url(files[l])} for l in ("en", "da")]},
                 ui=ui[lang], jsonld=None, v=versions, world_class="sky-world " + body + "-world", world_data={"page": lang, "ui": ui})
 
 
@@ -677,7 +702,7 @@ def render_cv(env, content, entry, posts, versions):
         cv = cv_page.build(doc, posts, observations, lang, POST[lang], lab["name"])
         description = (doc.get("tagline") or "") + (" — " + doc["intro"][:120].rsplit(" ", 1)[0] + "…" if doc.get("intro") else "")
         meta = {"title": "CV — Pieter Shiffler Carpentier", "description": description, "ogDescription": description,
-                "canonical": SITE_URL + CV[lang], "alternates": [{"hreflang": l, "href": SITE_URL + CV[l]} for l in ("en", "da")]}
+                "canonical": site_url(CV[lang]), "alternates": [{"hreflang": l, "href": site_url(CV[l])} for l in ("en", "da")]}
         render_world_page(
             env, "cv.html.j2", CV, lang,
             ui=ui[lang], meta=meta, jsonld=None, v=versions, world_class="scrolls cv-world",
@@ -687,7 +712,7 @@ def render_cv(env, content, entry, posts, versions):
         )
 
 
-CARD = {"en": "card.html", "da": "card.da.html"}
+CARD = {"en": "card", "da": "card.da"}
 CARD_UI = {
     "en": {"lead": "Indoor microbiology · mould · mycology", "save": "Save contact", "email": "Email",
            "site": "The website",
@@ -803,8 +828,8 @@ def render_card(env, content, entry, versions):
                 "photo": "assets/card/photo.jpg" if photo else ""}, site_url=SITE_URL, site_host=SITE_HOST, self_href=CARD[lang], other_href=CARD[other],
             entry_href=ENTRY[lang], pages=card_pages(entry, lang),
             year=datetime.date.today().year)
-        (ROOT / CARD[lang]).write_text(html, encoding="utf-8")
-        print("wrote", CARD[lang])
+        (ROOT / page_file(CARD[lang])).write_text(html, encoding="utf-8")
+        print("wrote", page_file(CARD[lang]))
 
 
 def render_entry(env, content, entry, versions):
@@ -822,10 +847,10 @@ def render_entry(env, content, entry, versions):
     for lang in ("en", "da"):
         alternates = [
             {"hreflang": "en", "href": SITE_URL},
-            {"hreflang": "da", "href": SITE_URL + ENTRY["da"]},
+            {"hreflang": "da", "href": site_url(ENTRY["da"])},
             {"hreflang": "x-default", "href": SITE_URL},
         ]
-        meta = dict(ENTRY_META[lang], canonical=SITE_URL + ("" if lang == "en" else ENTRY["da"]), alternates=alternates)
+        meta = dict(ENTRY_META[lang], canonical=site_url(ENTRY[lang]), alternates=alternates)
         ui = world_ui(ENTRY_UI)
         render_world_page(
             env, "entry.html.j2", ENTRY, lang,
@@ -856,7 +881,7 @@ def render_redirects():
 <meta charset="utf-8">
 <title>Pieter Shiffler Carpentier</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="{SITE_URL}{to}">
+<link rel="canonical" href="{site_url(to)}">
 <meta http-equiv="refresh" content="0; url={to}">
 <script>location.replace(/[?&]slug=cv(&|$)/.test(location.search) ? "{cv}" : "{to}");</script>
 </head>
@@ -884,6 +909,10 @@ def main():
                 "cvcss": asset_version("assets/cv.css"), "cvjs": asset_version("assets/cv.js")}
     posts = load_posts()
     entry = {"en": load("entry.json"), "da": load("entry.da.json")}
+    for doc in entry.values():  # portal and menu links as clean addresses, whatever the CMS holds
+        for item in doc.get("portals", []) + doc.get("menu", []):
+            if item.get("link"):
+                item["link"] = clean_link(item["link"])
     render_entry(env, content, entry, versions)
     render_photography(env, entry, load("gallery.json"), posts, versions)
     render_upload(env, posts, versions)
@@ -896,19 +925,18 @@ def main():
     render_redirects()
 
     # sitemap
-    urls = ["", "da.html", "photography.html", "photography.da.html", "bioinformatics.html", "bioinformatics.da.html",
-            "blog.html", "blog.da.html", "fieldlog.html", "fieldlog.da.html", "cv.html", "cv.da.html"]
+    urls = [h[l] for h in (ENTRY, PHOTOGRAPHY, BIOINFO, BLOG, FIELDLOG, CV) for l in ("en", "da")]
     today = datetime.date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    urls += ["post.html?slug=" + p["slug"] for p in posts]
+    urls += [POST["en"] + "?slug=" + p["slug"] for p in posts]
     for u in urls:
-        sm.append(f"  <url>\n    <loc>{SITE_URL}{u.replace('&', '&amp;')}</loc>\n    <lastmod>{today}</lastmod>\n  </url>")
+        sm.append(f"  <url>\n    <loc>{site_url(u).replace('&', '&amp;')}</loc>\n    <lastmod>{today}</lastmod>\n  </url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
     print("wrote sitemap.xml")
     (ROOT / "robots.txt").write_text(
-        "User-agent: *\nAllow: /\nDisallow: /upload.html\n\nSitemap: " + SITE_URL + "sitemap.xml\n", encoding="utf-8")
+        "User-agent: *\nAllow: /\nDisallow: /upload\n\nSitemap: " + SITE_URL + "sitemap.xml\n", encoding="utf-8")
     print("wrote robots.txt")
 
 

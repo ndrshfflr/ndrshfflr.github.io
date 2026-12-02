@@ -150,7 +150,7 @@
     if (p.caption) vCap.appendChild(W.rv(p.caption));
     while (vLinks.firstChild) vLinks.removeChild(vLinks.firstChild);
     if (p.post) {
-      var pl = link('ᚬ', postTitle(p.post) ? fmt(u.readPostTitle, { t: postTitle(p.post) }) : u.readPost, 'post.html?slug=' + encodeURIComponent(p.post), 'v-post');
+      var pl = link('ᚬ', postTitle(p.post) ? fmt(u.readPostTitle, { t: postTitle(p.post) }) : u.readPost, 'post?slug=' + encodeURIComponent(p.post), 'v-post');
       var arrow = el('span', 'v-arrow'); arrow.setAttribute('aria-hidden', 'true'); arrow.textContent = '\u2192'; pl.appendChild(arrow);
       vLinks.appendChild(pl);
     }
@@ -281,7 +281,7 @@
 
   /* ------------------------------------------------------------------ start */
   PAGE_TEXT.en = PAGE_TEXT.en || {}; PAGE_TEXT.da = PAGE_TEXT.da || {};
-  DATA.fieldlog = DATA.fieldlog || { en: 'fieldlog.html', da: 'fieldlog.da.html' };
+  DATA.fieldlog = DATA.fieldlog || { en: 'fieldlog', da: 'fieldlog.da' };
   wire();
   W.onRender(renderText);
   openFromHash();

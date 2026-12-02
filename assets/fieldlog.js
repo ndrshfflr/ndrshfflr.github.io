@@ -432,7 +432,7 @@
       (sp.last && sp.last !== sp.first ? ' · ' + (u.flLast || 'Last seen') + ' ' + fmtDate(sp.last) : '');
     var story = $('fl-d-story');
     story.hidden = !sp.post;
-    if (sp.post) story.href = 'post.html?slug=' + encodeURIComponent(sp.post);
+    if (sp.post) story.href = 'post?slug=' + encodeURIComponent(sp.post);
     var editRow = $('fl-d-edit');
     if (editRow) editRow.remove();
     if (edit.on) {
@@ -496,7 +496,7 @@
     slugs.forEach(function (slug) {
       var li = el('li');
       var a = el('a');
-      a.href = 'post.html?slug=' + encodeURIComponent(slug);
+      a.href = 'post?slug=' + encodeURIComponent(slug);
       postTitle(slug, a);
       li.appendChild(a);
       blog.appendChild(li);

@@ -17,6 +17,10 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Opened by an old address ending in .html (a bookmark, a search result): show the clean one (cv, not cv.html). */
+try { if (/\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') + location.search + location.hash); } catch (e) {}
+</script>
 
 <style>
 @font-face{font-family:Cinzel;src:url(assets/fonts/cinzel.woff2) format("woff2");font-weight:400 900;font-display:swap}
@@ -85,7 +89,7 @@ footer a{color:var(--dim)}
 </head>
 <body>
 <main class="card">
-  <a class="lang" href="card.html?en" hreflang="en">EN</a>
+  <a class="lang" href="card?en" hreflang="en">EN</a>
   <svg class="eye" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="eye-clip"><path d="M6 50Q50 6 94 50Q50 94 6 50Z"/></clipPath></defs><g class="eye-lid"><g clip-path="url(#eye-clip)"><g class="eye-look" id="eye-look"><circle cx="50" cy="50" r="18" fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/><circle cx="50" cy="50" r="10" class="eye-pupil"/><circle cx="46.5" cy="46.5" r="2.6" fill="#fff5e8" opacity=".85"/></g></g><path d="M6 50Q50 6 94 50Q50 94 6 50Z" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/></g></svg>
   <h1>Pieter Shiffler Carpentier</h1>
   <p class="title">Biolog · Mykolog · Animist</p>
@@ -103,11 +107,11 @@ footer a{color:var(--dim)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z"/></svg>WhatsApp</a>
     </div>
     <div class="grid">
-      <a class="btn" href="photography.da.html"><span class="rune" aria-hidden="true">ᛋ</span>Fotografi</a>
-      <a class="btn" href="bioinformatics.da.html"><span class="rune" aria-hidden="true">ᚼ</span>Bioinformatik</a>
-      <a class="btn" href="fieldlog.da.html"><span class="rune" aria-hidden="true">ᚱ</span>Feltlog</a>
-      <a class="btn" href="blog.da.html"><span class="rune" aria-hidden="true">ᚬ</span>Labdagbog</a>
-      <a class="btn" href="cv.da.html"><span class="rune" aria-hidden="true">ᛘ</span>CV</a>
+      <a class="btn" href="photography.da"><span class="rune" aria-hidden="true">ᛋ</span>Fotografi</a>
+      <a class="btn" href="bioinformatics.da"><span class="rune" aria-hidden="true">ᚼ</span>Bioinformatik</a>
+      <a class="btn" href="fieldlog.da"><span class="rune" aria-hidden="true">ᚱ</span>Feltlog</a>
+      <a class="btn" href="blog.da"><span class="rune" aria-hidden="true">ᚬ</span>Labdagbog</a>
+      <a class="btn" href="cv.da"><span class="rune" aria-hidden="true">ᛘ</span>CV</a>
       
       <a class="btn" data-share="l" href="https://www.linkedin.com/in/pietershiffler/" rel="noopener">LinkedIn</a>
     </div>
@@ -129,7 +133,7 @@ footer a{color:var(--dim)}
     <output id="owner-status" role="status"></output>
   </form>
 
-  <footer><a href="da.html">Hjemmesiden</a> · me.alkemisten.dk</footer>
+  <footer><a href="da">Hjemmesiden</a> · me.alkemisten.dk</footer>
 </main>
 
 <section class="qr" id="qr" aria-label="QR">

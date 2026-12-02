@@ -13,6 +13,10 @@
 <html lang="{{ lang }}" class="no-js">
 <head>
 <script>
+/* Opened by an old address ending in .html (a bookmark, a search result): show the clean one (cv, not cv.html). */
+try { if (/\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '') + location.search + location.hash); } catch (e) {}
+</script>
+<script>
 /* Moving between world pages, browsers that can (Chrome, Edge, Safari) blend the two pages
    instead of showing a blank moment (@view-transition in assets/world.css). Into a world, it
    opens out of a ripple; back to the circle, it shrinks into its portal while the circle pulls
@@ -20,13 +24,14 @@
    assets/entry.js), or worked out from where you came from (the browser's back button). */
 window.addEventListener('pagereveal', function (e) {
   if (!e.viewTransition) return;
-  var kind = null, here = location.pathname.split('/').pop();
-  var isCircle = function (f) { return f === '' || f === 'index.html' || f === 'da.html'; };
+  var name = function (path) { return path.split('/').pop().replace(/\.html$/, ''); }; // cv.da.html and cv.da are the same page
+  var kind = null, here = name(location.pathname);
+  var isCircle = function (f) { return f === '' || f === 'index' || f === 'da'; };
   var MENU_PAGE = /^(blog|post|page|fieldlog|cv)\b/; // pages of the small menu under the circle (Labdiary, CV, field log)
   try { kind = sessionStorage.getItem('vtKind'); sessionStorage.removeItem('vtKind'); } catch (err) {}
   if (!kind) {
     try {
-      var from = navigation.activation.from.url, f = new URL(from).pathname.split('/').pop();
+      var from = navigation.activation.from.url, f = name(new URL(from).pathname);
       if (/^(moon|sun)\b/.test(here)) kind = 'to-sky';
       else if (isCircle(here) && !isCircle(f)) kind = 'to-circle';
       else if (!isCircle(here) && isCircle(f)) kind = MENU_PAGE.test(here) ? 'from-menu' : 'into-world';
@@ -47,8 +52,8 @@ window.addEventListener('pagereveal', function (e) {
     var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
     if (!from && document.referrer && !(nav && nav.type === 'reload')) {
       var u = new URL(document.referrer);
-      var f = u.pathname.split('/').pop();
-      if (u.origin === location.origin && f && f !== 'index.html' && f !== 'da.html') from = f;
+      var f = u.pathname.split('/').pop().replace(/\.html$/, '');
+      if (u.origin === location.origin && f && f !== 'index' && f !== 'da') from = f;
     }
     var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (from && !still) {
@@ -113,7 +118,7 @@ window.addEventListener('pagereveal', function (e) {
       the link with the light); on the moon or the sun the disc is the Earth, the way back -#}
   {%- set on_sky = template_name == 'sky.html.j2' %}
   {%- set dl = '.da' if lang == 'da' else '' %}
-  <a class="disc" id="disc" href="{{ entry_href if on_sky else 'moon' ~ dl ~ '.html' }}" aria-label="{{ ui.toEarth if on_sky else ui.toMoon }}"{% if not on_sky %} data-moon="moon{{ dl }}.html" data-sun="sun{{ dl }}.html" data-moon-label="{{ ui.toMoon }}" data-sun-label="{{ ui.toSun }}"{% endif %}><span class="craters" id="craters"></span><svg class="shade" id="shade" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><path id="shade-path" d=""/></svg></a>
+  <a class="disc" id="disc" href="{{ entry_href if on_sky else 'moon' ~ dl }}" aria-label="{{ ui.toEarth if on_sky else ui.toMoon }}"{% if not on_sky %} data-moon="moon{{ dl }}" data-sun="sun{{ dl }}" data-moon-label="{{ ui.toMoon }}" data-sun-label="{{ ui.toSun }}"{% endif %}><span class="craters" id="craters"></span><svg class="shade" id="shade" viewBox="0 0 100 100" focusable="false" aria-hidden="true"><path id="shade-path" d=""/></svg></a>
   <div class="fx" id="fx-winter" aria-hidden="true"></div>
   <div class="fx" id="fx-spring" aria-hidden="true"></div>
   <div class="fx" id="fx-summer" aria-hidden="true"></div>

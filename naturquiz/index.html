@@ -78,7 +78,7 @@ footer { padding: 1.5rem clamp(1rem, 4vw, 2.5rem); border-top: 1px solid var(--d
 <body>
 
 <header class="topbar">
-  <a class="site-back" href="../bioinformatics.html" id="siteBack">
+  <a class="site-back" href="../bioinformatics" id="siteBack">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     <span data-t="back">Bioinformatik</span>
   </a>
@@ -170,7 +170,7 @@ function apply() {
   document.querySelectorAll('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (v) el.textContent = v; });
   const b = document.getElementById('langBtn');
   b.textContent = t.btn; b.setAttribute('aria-label', t.btnAria);
-  document.getElementById('siteBack').href = lang === 'da' ? '../bioinformatics.da.html' : '../bioinformatics.html';
+  document.getElementById('siteBack').href = lang === 'da' ? '../bioinformatics.da' : '../bioinformatics';
 }
 document.getElementById('langBtn').addEventListener('click', () => {
   lang = lang === 'da' ? 'en' : 'da';

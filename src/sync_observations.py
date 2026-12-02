@@ -41,7 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SETTINGS = ROOT / "content" / "fieldlog.json"
 OUT = ROOT / "content" / "observations.json"
 TAXA = ROOT / "content" / "taxa.json"   # cache of reference photos / Danish names
-UA = "ndrshfflr.github.io field-log sync (+https://ndrshfflr.github.io/fieldlog.html)"
+UA = "ndrshfflr.github.io field-log sync (+https://me.alkemisten.dk/fieldlog)"
 CPH = ZoneInfo("Europe/Copenhagen")
 
 GBIF_ARTER = "963a6b96-4d22-4428-86e4-afee52cf4a8e"   # Species recordings from Arter.dk
