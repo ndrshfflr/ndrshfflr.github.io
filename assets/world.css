@@ -246,3 +246,16 @@ button{font:inherit}
 @media (prefers-reduced-motion:reduce){
   .lang-menu,.season-menu,.lang-menu[hidden],.season-menu[hidden]{transition:none !important}
 }
+/* "Back to the circle": a quiet pill at the top centre, in the same style as the header pills;
+   it shows a small stone circle and its words slide out on hover or keyboard focus */
+header.top .back-link{position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;align-items:center;gap:0;min-height:0;height:44px;padding:0 13px;
+  border-radius:var(--dd-pill,22px);background:color-mix(in srgb,var(--sky1) 86%,#000);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);
+  box-shadow:0 1px 6px rgba(0,0,0,.25);color:var(--ink2);font-size:15px;font-weight:500;text-decoration:none;opacity:.78;transition:opacity .2s ease,color .2s ease}
+header.top .back-link svg{flex:none}
+header.top .back-link .rv{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;vertical-align:middle;
+  transition:max-width .2s ease,opacity .15s ease,margin .2s ease}
+header.top .back-link:hover,header.top .back-link:focus-visible{opacity:1;color:var(--ink)}
+header.top .back-link:focus-visible .rv{max-width:16em;opacity:1;margin-left:8px}
+@media (hover:hover){ header.top .back-link:hover .rv{max-width:16em;opacity:1;margin-left:8px} }
+@media (max-width:760px){ header.top .back-link{top:12px} }
+@media (prefers-reduced-motion:reduce){ header.top .back-link,header.top .back-link .rv{transition:none} }
