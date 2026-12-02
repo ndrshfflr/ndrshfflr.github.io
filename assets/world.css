@@ -226,3 +226,18 @@ button{font:inherit}
   .disc{--disc-s:.62;top:76px}
 }
 
+/* the language and season menus unfold smoothly: on hover where there is a pointer, on tap elsewhere */
+.lang-menu,.season-menu{transform-origin:top right}
+.lang-menu:not([hidden]),.season-menu:not([hidden]){animation:menuIn .22s cubic-bezier(.2,.7,.3,1)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.lang-menu::before,.season-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+@media (hover:hover){
+  .js .lang-menu:not([hidden]),.js .season-menu:not([hidden]){animation:none}
+  .js .lang-menu[hidden],.js .season-menu[hidden]{display:flex;visibility:hidden;opacity:0;transform:translateY(-6px) scale(.97);pointer-events:none;
+    transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+  .js .lang-wrap:hover .lang-menu,.js .season-wrap:hover .season-menu{visibility:visible;opacity:1;transform:none;pointer-events:auto;
+    transition:opacity .22s cubic-bezier(.2,.7,.3,1),transform .22s cubic-bezier(.2,.7,.3,1),visibility 0s}
+}
+@media (prefers-reduced-motion:reduce){
+  .lang-menu,.season-menu,.lang-menu[hidden],.season-menu[hidden]{animation:none !important;transform:none !important;transition:none !important}
+}
