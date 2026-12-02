@@ -254,7 +254,8 @@ button{font:inherit}
   .js .lang-wrap:hover .lang-name,.js .season-wrap:hover .slabel{max-width:180px;margin-left:10px;opacity:1}
   .js .lang-wrap:hover .chev{margin-left:auto;transform:rotate(180deg)}
   /* with a pointer the menu is always laid out and unfolds by transition, so hover-out folds it back */
-  .js .lang-menu:not([hidden]),.js .season-menu:not([hidden]){animation:none}
+  .js .lang-menu:not([hidden]),.js .season-menu:not([hidden]){animation:none;visibility:visible;opacity:1;clip-path:inset(0 -40px -60px -40px);pointer-events:auto;
+    transition:opacity .2s ease .12s,clip-path .28s cubic-bezier(.2,.7,.3,1) .12s,visibility 0s}
   .js .lang-menu[hidden],.js .season-menu[hidden]{display:flex;visibility:hidden;opacity:0;clip-path:inset(0 0 100% 0);pointer-events:none;
     transition:opacity .15s ease,clip-path .18s ease,visibility 0s linear .18s}
   .js .lang-wrap:hover .lang-menu,.js .season-wrap:hover .season-menu{visibility:visible;opacity:1;clip-path:inset(0 -40px -60px -40px);pointer-events:auto;

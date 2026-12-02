@@ -407,6 +407,26 @@
     });
   }
 
+  /* with a mouse or pen the dropdowns open while the pointer is over them (not only through CSS
+     :hover, which some embedded views don't pass on); a click on a hover-opened button keeps it open */
+  function hoverOpen(btn, menu) {
+    var wrap = btn && menu && btn.parentNode, timer = 0, byHover = false;
+    if (!wrap) return;
+    wrap.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(timer);
+      if (menu.hidden) { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); byHover = true; }
+    });
+    wrap.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'touch' || !byHover) return;
+      timer = setTimeout(function () { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); byHover = false; }, 160);
+    });
+    btn.addEventListener('click', function (e) { if (byHover) e.stopImmediatePropagation(); }, true);
+    menu.addEventListener('click', function () { byHover = false; });
+  }
+  hoverOpen(langBtn, langMenu);
+  hoverOpen(seasonBtn, seasonMenu);
+
   var revealTimer = null;
   function reveal(on) {
     clearTimeout(revealTimer);
