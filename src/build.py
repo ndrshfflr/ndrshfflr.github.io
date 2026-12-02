@@ -216,7 +216,7 @@ PAGES_UI = {
         "genresLabel": "Show apps by genre", "all": "All", "featured": "Featured", "free": "Free", "inBrowser": "In the browser",
         "factsLabel": "About the app",
         "bench": "Bench 01 · instruments for naturalists", "benchStatus": "Bench status", "online": "Online", "inPrep": "In prep",
-        "rack": "Rack", "model": "Model", "live": "Live", "powerOn": "Power on", "lang": "Lang",
+        "rack": "Rack", "model": "Model", "live": "Live", "teaser": "Teaser", "powerOn": "Power on", "lang": "Lang",
         "calibrating": "calibrating", "decisionAid": "Note · The identification instruments are a decision aid. Confirm important results by microscopy or in a lab.",
     },
     "da": {
@@ -229,7 +229,7 @@ PAGES_UI = {
         "genresLabel": "Vis apps efter genre", "all": "Alle", "featured": "Udvalgt", "free": "Gratis", "inBrowser": "I browseren",
         "factsLabel": "Om appen",
         "bench": "Bord 01 · instrumenter til naturfolk", "benchStatus": "Status for bordet", "online": "Online", "inPrep": "På vej",
-        "rack": "Rack", "model": "Model", "live": "Live", "powerOn": "Tænd", "lang": "Sprog",
+        "rack": "Rack", "model": "Model", "live": "Live", "teaser": "Teaser", "powerOn": "Tænd", "lang": "Sprog",
         "calibrating": "kalibrerer", "decisionAid": "Note · Bestemmelsesinstrumenterne er en beslutningsstøtte. Bekræft vigtige resultater ved mikroskopi eller i et laboratorium.",
     },
 }
@@ -675,7 +675,7 @@ def render_pages(env, content, entry, posts, versions):
         for t in tools_doc.get("tools", []):
             desc = t.get("description") or {}
             tools.append({"name": str(t.get("name") or ""), "link": clean_link(t.get("link")),
-                          "status": "coming" if t.get("status") == "coming" or not t.get("link") else "live",
+                          "status": "coming" if t.get("status") == "coming" or not t.get("link") else "teaser" if t.get("status") == "teaser" else "live",
                           "text": str(desc.get(lang) or desc.get(other) or ""),
                           "genre": t.get("genre") if t.get("genre") in GENRES else "other",
                           "tagline": str((t.get("tagline") or {}).get(lang) or (t.get("tagline") or {}).get(other) or ""),
@@ -690,14 +690,15 @@ def render_pages(env, content, entry, posts, versions):
             t["specs"] = [sp for sp in t["specs"] if sp["label"] and sp["value"]]
         groups = [{"key": g, "name": PAGES_UI[lang]["genres"][g], "tools": [t for t in tools if t["genre"] == g]} for g in GENRES]
         groups = [dict(g, rack="ABCDEFGH"[i]) for i, g in enumerate(gr for gr in groups if gr["tools"])]
-        n_live = sum(1 for t in tools if t["status"] == "live")
+        n_live = sum(1 for t in tools if t["status"] != "coming")   # can be opened: live ones and teasers
+        n_coming = sum(1 for t in tools if t["status"] != "live")  # still in prep: coming ones and teasers
         bdesc = intro or ", ".join(t["name"] for t in tools)
         render_world_page(
             env, "bioinformatics.html.j2", BIOINFO, lang,
             meta={"title": heading + " — Pieter Shiffler Carpentier", "description": bdesc, "ogDescription": bdesc,
                   "canonical": site_url(BIOINFO[lang]), "alternates": [{"hreflang": l, "href": site_url(BIOINFO[l])} for l in ("en", "da")]},
             heading=heading, rune=bio.get("rune") or "ᚼ", intro=intro, tools=tools, groups=groups,
-            n_live=n_live, n_coming=len(tools) - n_live, **common)
+            n_live=n_live, n_coming=n_coming, **common)
 
 
 def render_sky(env, versions):
