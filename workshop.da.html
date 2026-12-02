@@ -45,7 +45,7 @@ window.addEventListener('pagereveal', function (e) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Værksted — Pieter Shiffler Carpentier</title>
-<meta name="description" content="Spore×plore, Mouldbuster, NaturQuiz">
+<meta name="description" content="Små apps til naturfolk, gratis og i browseren.">
 <link rel="canonical" href="https://me.alkemisten.dk/workshop.da">
 <link rel="alternate" hreflang="en" href="https://me.alkemisten.dk/workshop">
 <link rel="alternate" hreflang="da" href="https://me.alkemisten.dk/workshop.da">
@@ -57,7 +57,7 @@ window.addEventListener('pagereveal', function (e) {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pieter Shiffler Carpentier">
 <meta property="og:title" content="Værksted — Pieter Shiffler Carpentier">
-<meta property="og:description" content="Spore×plore, Mouldbuster, NaturQuiz">
+<meta property="og:description" content="Små apps til naturfolk, gratis og i browseren.">
 <meta property="og:url" content="https://me.alkemisten.dk/workshop.da">
 <meta property="og:locale" content="da_DK">
 <meta property="og:image" content="https://me.alkemisten.dk/og-image.png">
@@ -66,7 +66,7 @@ window.addEventListener('pagereveal', function (e) {
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Værksted — Pieter Shiffler Carpentier">
-<meta name="twitter:description" content="Spore×plore, Mouldbuster, NaturQuiz">
+<meta name="twitter:description" content="Små apps til naturfolk, gratis og i browseren.">
 <meta name="twitter:image" content="https://me.alkemisten.dk/og-image.png">
 
 <!-- Fonts are self-hosted (no requests to Google — simpler under GDPR) -->
@@ -74,7 +74,7 @@ window.addEventListener('pagereveal', function (e) {
 <link rel="preload" href="assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/skurd.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/world.css?v=455190c2">
-<link rel="stylesheet" href="assets/pages.css?v=a98f4383">
+<link rel="stylesheet" href="assets/pages.css?v=93a45099">
 </head>
 <body>
 <div class="world look-fabric scrolls pg-world" id="world">
@@ -149,45 +149,79 @@ window.addEventListener('pagereveal', function (e) {
   </header>
 
   
-  <div class="hero chrome pg-hero">
+  <div class="hero chrome pg-hero ws-hero">
     <span class="pg-rune" aria-hidden="true">ᚼ</span>
     <h1 class="nm"><span class="rv" data-k="heading"><span class="rn" aria-hidden="true"></span><span class="lt">Værksted</span></span></h1>
-    
+    <p class="title"><span class="rv" data-k="intro"><span class="rn" aria-hidden="true"></span><span class="lt">Små apps til naturfolk, gratis og i browseren.</span></span></p>
     <button class="aa" id="aa" type="button" aria-pressed="false" aria-label="Vis teksten med latinske bogstaver">Aa</button>
   </div>
 
-  <main class="pg-wrap" id="main" data-page="tools">
-    <section class="pg-genre" aria-labelledby="genre-identification">
+  <main class="pg-wrap ws-wrap" id="main" data-page="tools">
+    <nav class="ws-tabs" id="ws-tabs" aria-label="Vis apps efter genre">
+      <button type="button" class="ws-tab" data-genre="" aria-pressed="true">Alle <span class="ws-count">3</span></button>
+      <button type="button" class="ws-tab" data-genre="identification" aria-pressed="false">Artsbestemmelse <span class="ws-count">2</span></button>
+      <button type="button" class="ws-tab" data-genre="quiz" aria-pressed="false">Quizzer <span class="ws-count">1</span></button>
+    </nav>
+    <section class="ws-feature" id="ws-feature" data-genre="identification" aria-labelledby="ws-feature-name">
+      <div class="ws-f-text">
+        <p class="ws-eyebrow">Udvalgt · Artsbestemmelse</p>
+        <div class="ws-f-id">
+          <span class="ws-icon ws-icon-lg"><svg class="ws-glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="27" cy="33" rx="9" ry="20" transform="rotate(-35 27 33)"/><ellipse cx="43" cy="25" rx="5.5" ry="12.5" transform="rotate(-35 43 25)" opacity=".55"/><circle cx="23" cy="38" r="2.6"/><circle cx="30.5" cy="28.5" r="3.4"/><path d="M38.5 49.4l1.8 3.4"/></svg></span>
+          <div>
+            <h2 class="ws-f-name" id="ws-feature-name">Spore×plore</h2>
+            <p class="ws-f-tag">Bestem en rørhat ud fra sporerne</p>
+          </div>
+        </div>
+        <p class="ws-f-desc">Et interaktivt bestemmelsesværktøj til nordiske rørhatte (Boletales) baseret på sporekarakterer, med data fra Funga Nordica og GBIF-fund i realtid.</p>
+        <a class="ws-get ws-get-lg" href="sporexplore">Åbn Spore×plore <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <a class="ws-f-shot" href="sporexplore" tabindex="-1" aria-hidden="true"><img src="images/workshop/sporexplore.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+    </section>
+
+    <section class="ws-shelf" data-genre="identification" aria-labelledby="genre-identification">
       <h2 class="pg-genre-name" id="genre-identification">Artsbestemmelse</h2>
-      <ul class="pg-tools">
-        <li class="pg-tool">
-          <div class="pg-tool-head">
-            <h3 class="pg-tool-name">Spore×plore</h3>
-            
+      <div class="ws-grid">
+        <article class="ws-card">
+          <a class="ws-cover" href="mouldbuster/" tabindex="-1" aria-hidden="true"><span class="ws-art"><svg class="ws-glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 58V31"/><circle cx="32" cy="24" r="6"/><path d="M26.2 22.4L22.3 21.4"/><circle cx="19.4" cy="20.6" r="1.6" fill="currentColor" stroke="none"/><circle cx="16.1" cy="19.7" r="1.4" fill="currentColor" stroke="none"/><circle cx="12.7" cy="18.8" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M27.4 20.1L24.3 17.6"/><circle cx="22" cy="15.6" r="1.6" fill="currentColor" stroke="none"/><circle cx="19.4" cy="13.4" r="1.4" fill="currentColor" stroke="none"/><circle cx="16.7" cy="11.1" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M29.5 18.6L27.8 14.9"/><circle cx="26.5" cy="12.2" r="1.6" fill="currentColor" stroke="none"/><circle cx="25" cy="9" r="1.4" fill="currentColor" stroke="none"/><circle cx="23.5" cy="5.9" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M32 18L32 14"/><circle cx="32" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="32" cy="7.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="32" cy="4" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M34.5 18.6L36.2 14.9"/><circle cx="37.5" cy="12.2" r="1.6" fill="currentColor" stroke="none"/><circle cx="39" cy="9" r="1.4" fill="currentColor" stroke="none"/><circle cx="40.5" cy="5.9" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M36.6 20.1L39.7 17.6"/><circle cx="42" cy="15.6" r="1.6" fill="currentColor" stroke="none"/><circle cx="44.6" cy="13.4" r="1.4" fill="currentColor" stroke="none"/><circle cx="47.3" cy="11.1" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M37.8 22.4L41.7 21.4"/><circle cx="44.6" cy="20.6" r="1.6" fill="currentColor" stroke="none"/><circle cx="47.9" cy="19.7" r="1.4" fill="currentColor" stroke="none"/><circle cx="51.3" cy="18.8" r="1.1" fill="currentColor" stroke="none" opacity=".7"/></svg></span></a>
+          <div class="ws-head">
+            <span class="ws-icon"><svg class="ws-glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 58V31"/><circle cx="32" cy="24" r="6"/><path d="M26.2 22.4L22.3 21.4"/><circle cx="19.4" cy="20.6" r="1.6" fill="currentColor" stroke="none"/><circle cx="16.1" cy="19.7" r="1.4" fill="currentColor" stroke="none"/><circle cx="12.7" cy="18.8" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M27.4 20.1L24.3 17.6"/><circle cx="22" cy="15.6" r="1.6" fill="currentColor" stroke="none"/><circle cx="19.4" cy="13.4" r="1.4" fill="currentColor" stroke="none"/><circle cx="16.7" cy="11.1" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M29.5 18.6L27.8 14.9"/><circle cx="26.5" cy="12.2" r="1.6" fill="currentColor" stroke="none"/><circle cx="25" cy="9" r="1.4" fill="currentColor" stroke="none"/><circle cx="23.5" cy="5.9" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M32 18L32 14"/><circle cx="32" cy="11" r="1.6" fill="currentColor" stroke="none"/><circle cx="32" cy="7.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="32" cy="4" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M34.5 18.6L36.2 14.9"/><circle cx="37.5" cy="12.2" r="1.6" fill="currentColor" stroke="none"/><circle cx="39" cy="9" r="1.4" fill="currentColor" stroke="none"/><circle cx="40.5" cy="5.9" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M36.6 20.1L39.7 17.6"/><circle cx="42" cy="15.6" r="1.6" fill="currentColor" stroke="none"/><circle cx="44.6" cy="13.4" r="1.4" fill="currentColor" stroke="none"/><circle cx="47.3" cy="11.1" r="1.1" fill="currentColor" stroke="none" opacity=".7"/><path d="M37.8 22.4L41.7 21.4"/><circle cx="44.6" cy="20.6" r="1.6" fill="currentColor" stroke="none"/><circle cx="47.9" cy="19.7" r="1.4" fill="currentColor" stroke="none"/><circle cx="51.3" cy="18.8" r="1.1" fill="currentColor" stroke="none" opacity=".7"/></svg></span>
+            <div class="ws-id">
+              <h3 class="ws-name">Mouldbuster</h3>
+              <p class="ws-tag">Bestem skimmelsvampe under mikroskopet</p>
+            </div>
+            <a class="ws-get" href="mouldbuster/" aria-label="Åbn Mouldbuster">Åbn</a>
           </div>
-          <p class="pg-tool-text">Et interaktivt bestemmelsesværktøj til nordiske rørhatte (Boletales) baseret på sporekarakterer, med data fra Funga Nordica og GBIF-fund i realtid.</p>
-          <a class="pg-btn" href="sporexplore">Åbn Spore×plore <span aria-hidden="true">&rarr;</span></a>
-        </li><li class="pg-tool">
-          <div class="pg-tool-head">
-            <h3 class="pg-tool-name">Mouldbuster</h3>
+          <p class="ws-text">Mikroskopi-assisteret bestemmelse af indendørs skimmelsvampe: sortér kulturen, udfyld det du ser i mikroskopet, og få de bedste bud rangeret.</p>
+          <ul class="ws-facts" aria-label="Om appen">
+            <li>Artsbestemmelse</li>
+            <li>Gratis</li>
+            <li>I browseren</li>
             
-          </div>
-          <p class="pg-tool-text">Mikroskopi-assisteret bestemmelse af indendørs skimmelsvampe: sortér kulturen, udfyld det du ser i mikroskopet, og få de bedste bud rangeret.</p>
-          <a class="pg-btn" href="mouldbuster/">Åbn Mouldbuster <span aria-hidden="true">&rarr;</span></a>
-        </li>
-      </ul>
-    </section><section class="pg-genre" aria-labelledby="genre-quiz">
+          </ul>
+        </article>
+      </div>
+    </section><section class="ws-shelf" data-genre="quiz" aria-labelledby="genre-quiz">
       <h2 class="pg-genre-name" id="genre-quiz">Quizzer</h2>
-      <ul class="pg-tools">
-        <li class="pg-tool">
-          <div class="pg-tool-head">
-            <h3 class="pg-tool-name">NaturQuiz</h3>
-            
+      <div class="ws-grid">
+        <article class="ws-card">
+          <a class="ws-cover" href="naturquiz/" tabindex="-1" aria-hidden="true"><img src="images/workshop/naturquiz.jpg" alt="" width="960" height="600" loading="lazy" decoding="async"></a>
+          <div class="ws-head">
+            <span class="ws-icon"><svg class="ws-glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 57C15 46 13 22 32 7c19 15 17 39 0 50z"/><path d="M32 60V15"/><path d="M32 46l-9-7M32 46l9-7M32 35l-8-7M32 35l8-7M32 25l-5-5M32 25l5-5"/></svg></span>
+            <div class="ws-id">
+              <h3 class="ws-name">NaturQuiz</h3>
+              <p class="ws-tag">Fire quizzer om dansk natur</p>
+            </div>
+            <a class="ws-get" href="naturquiz/" aria-label="Åbn NaturQuiz">Åbn</a>
           </div>
-          <p class="pg-tool-text">Fire quizzer om dansk natur — hjemmehørende træer, dagrovfugle, vilde pattedyr og flagermus (114 arter) — med artslister, guides og tre sværhedsgrader.</p>
-          <a class="pg-btn" href="naturquiz/">Åbn NaturQuiz <span aria-hidden="true">&rarr;</span></a>
-        </li>
-      </ul>
+          <p class="ws-text">Fire quizzer om dansk natur — hjemmehørende træer, dagrovfugle, vilde pattedyr og flagermus (114 arter) — med artslister, guides og tre sværhedsgrader.</p>
+          <ul class="ws-facts" aria-label="Om appen">
+            <li>Quizzer</li>
+            <li>Gratis</li>
+            <li>I browseren</li>
+            <li>DA · EN</li>
+          </ul>
+        </article>
+      </div>
     </section>
     
   </main>
@@ -195,8 +229,8 @@ window.addEventListener('pagereveal', function (e) {
 
 </div>
 
-<script id="world-data" type="application/json">{"page": "da", "ui": {"da": {"aa": "Vis teksten med latinske bogstaver", "allPosts": "Alle indl\u00e6g", "back": "Tilbage til cirklen", "chooseSeason": "V\u00e6lg en \u00e5rstid", "coming": "P\u00e5 vej", "downloadPdf": "Download som PDF", "filterTags": "Filtr\u00e9r indl\u00e6g efter emne", "flyBack": "Flyv tilbage", "genres": {"game": "Spil", "identification": "Artsbestemmelse", "other": "Andet", "quiz": "Quizzer"}, "language": "Sprog", "loading": "Indl\u00e6ser\u2026", "noTools": "Ingen v\u00e6rkt\u00f8jer endnu.", "notFound": "Siden blev ikke fundet", "notFoundBody": "Beklager, siden kunne ikke findes.", "openTool": "\u00c5bn", "photoFieldlog": "I fundbogen", "postPhotos": "Fotos", "readMore": "L\u00e6s mere", "ret": "tilbage", "retMore": "til cirklen", "runesName": "Runer (yngre futhark, langkvist)", "seasonAria": "\u00c5rstid: {s}. Skift \u00e5rstid", "seasons": {"autumn": "Efter\u00e5r", "spring": "For\u00e5r", "summer": "Sommer", "winter": "Vinter"}, "toEarth": "Flyv tilbage til cirklen", "toLabdiary": "Tilbage til labdagbogen", "toMoon": "Flyv til m\u00e5nen", "toSun": "Flyv til solen", "tod": {"dawn": "daggry", "day": "dag", "dusk": "skumring", "night": "nat"}, "today": "i dag", "todayHint": "(i dag)", "todaySeason": "Dagens \u00e5rstid", "toolsLabel": "V\u00e6rkt\u00f8jer"}, "en": {"aa": "Show the text in Latin letters", "allPosts": "All posts", "back": "Back to the circle", "chooseSeason": "Choose a season", "coming": "Coming", "downloadPdf": "Download as PDF", "filterTags": "Filter posts by topic", "flyBack": "Fly back", "genres": {"game": "Games", "identification": "Identification", "other": "Other", "quiz": "Quizzes"}, "language": "Language", "loading": "Loading\u2026", "noTools": "No tools yet.", "notFound": "Page not found", "notFoundBody": "Sorry, this page couldn\u0027t be found.", "openTool": "Open", "photoFieldlog": "In the field log", "postPhotos": "Photos", "readMore": "Read more", "ret": "return", "retMore": "to the circle", "runesName": "Runes (long-branch Younger Futhark)", "seasonAria": "Season: {s}. Change season", "seasons": {"autumn": "Autumn", "spring": "Spring", "summer": "Summer", "winter": "Winter"}, "toEarth": "Fly back to the circle", "toLabdiary": "Back to the labdiary", "toMoon": "Fly to the moon", "toSun": "Fly to the sun", "tod": {"dawn": "dawn", "day": "day", "dusk": "dusk", "night": "night"}, "today": "today", "todayHint": "(today)", "todaySeason": "Today\u0027s season", "toolsLabel": "Tools"}}}</script>
+<script id="world-data" type="application/json">{"page": "da", "ui": {"da": {"aa": "Vis teksten med latinske bogstaver", "all": "Alle", "allPosts": "Alle indl\u00e6g", "back": "Tilbage til cirklen", "chooseSeason": "V\u00e6lg en \u00e5rstid", "coming": "P\u00e5 vej", "downloadPdf": "Download som PDF", "factsLabel": "Om appen", "featured": "Udvalgt", "filterTags": "Filtr\u00e9r indl\u00e6g efter emne", "flyBack": "Flyv tilbage", "free": "Gratis", "genres": {"game": "Spil", "identification": "Artsbestemmelse", "other": "Andet", "quiz": "Quizzer"}, "genresLabel": "Vis apps efter genre", "inBrowser": "I browseren", "language": "Sprog", "loading": "Indl\u00e6ser\u2026", "noTools": "Ingen v\u00e6rkt\u00f8jer endnu.", "notFound": "Siden blev ikke fundet", "notFoundBody": "Beklager, siden kunne ikke findes.", "openTool": "\u00c5bn", "photoFieldlog": "I fundbogen", "postPhotos": "Fotos", "readMore": "L\u00e6s mere", "ret": "tilbage", "retMore": "til cirklen", "runesName": "Runer (yngre futhark, langkvist)", "seasonAria": "\u00c5rstid: {s}. Skift \u00e5rstid", "seasons": {"autumn": "Efter\u00e5r", "spring": "For\u00e5r", "summer": "Sommer", "winter": "Vinter"}, "toEarth": "Flyv tilbage til cirklen", "toLabdiary": "Tilbage til labdagbogen", "toMoon": "Flyv til m\u00e5nen", "toSun": "Flyv til solen", "tod": {"dawn": "daggry", "day": "dag", "dusk": "skumring", "night": "nat"}, "today": "i dag", "todayHint": "(i dag)", "todaySeason": "Dagens \u00e5rstid", "toolsLabel": "V\u00e6rkt\u00f8jer"}, "en": {"aa": "Show the text in Latin letters", "all": "All", "allPosts": "All posts", "back": "Back to the circle", "chooseSeason": "Choose a season", "coming": "Coming", "downloadPdf": "Download as PDF", "factsLabel": "About the app", "featured": "Featured", "filterTags": "Filter posts by topic", "flyBack": "Fly back", "free": "Free", "genres": {"game": "Games", "identification": "Identification", "other": "Other", "quiz": "Quizzes"}, "genresLabel": "Show apps by genre", "inBrowser": "In the browser", "language": "Language", "loading": "Loading\u2026", "noTools": "No tools yet.", "notFound": "Page not found", "notFoundBody": "Sorry, this page couldn\u0027t be found.", "openTool": "Open", "photoFieldlog": "In the field log", "postPhotos": "Photos", "readMore": "Read more", "ret": "return", "retMore": "to the circle", "runesName": "Runes (long-branch Younger Futhark)", "seasonAria": "Season: {s}. Change season", "seasons": {"autumn": "Autumn", "spring": "Spring", "summer": "Summer", "winter": "Winter"}, "toEarth": "Fly back to the circle", "toLabdiary": "Back to the labdiary", "toMoon": "Fly to the moon", "toSun": "Fly to the sun", "tod": {"dawn": "dawn", "day": "day", "dusk": "dusk", "night": "night"}, "today": "today", "todayHint": "(today)", "todaySeason": "Today\u0027s season", "toolsLabel": "Tools"}}}</script>
 <script src="assets/world.js?v=20b8c71e"></script>
-<script src="assets/pages.js?v=7531b3e4"></script>
+<script src="assets/pages.js?v=d7cacf05"></script>
 </body>
 </html>

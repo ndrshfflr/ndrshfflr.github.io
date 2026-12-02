@@ -1,38 +1,62 @@
 {
   "intro": {
-    "en": "",
-    "da": ""
+    "en": "Small apps for naturalists, free and in the browser.",
+    "da": "Små apps til naturfolk, gratis og i browseren."
   },
   "tools": [
     {
       "name": "Spore×plore",
+      "genre": "identification",
       "status": "live",
       "link": "sporexplore",
+      "featured": true,
+      "icon": "spore",
+      "tagline": {
+        "en": "Name a bolete from its spores",
+        "da": "Bestem en rørhat ud fra sporerne"
+      },
       "description": {
         "en": "An interactive identifier for Nordic Boletales based on spore characteristics, drawing on Funga Nordica and live GBIF occurrence records.",
         "da": "Et interaktivt bestemmelsesværktøj til nordiske rørhatte (Boletales) baseret på sporekarakterer, med data fra Funga Nordica og GBIF-fund i realtid."
       },
-      "genre": "identification"
+      "cover": "images/workshop/sporexplore.jpg",
+      "languages": "EN"
     },
     {
       "name": "Mouldbuster",
+      "genre": "identification",
       "status": "live",
       "link": "mouldbuster/",
+      "featured": false,
+      "icon": "mould",
+      "tagline": {
+        "en": "Identify indoor moulds under the microscope",
+        "da": "Bestem skimmelsvampe under mikroskopet"
+      },
       "description": {
         "en": "Microscopy-assisted identification of indoor moulds: sort the culture, fill in what you see under the microscope, and get ranked matches.",
         "da": "Mikroskopi-assisteret bestemmelse af indendørs skimmelsvampe: sortér kulturen, udfyld det du ser i mikroskopet, og få de bedste bud rangeret."
       },
-      "genre": "identification"
+      "cover": "",
+      "languages": ""
     },
     {
       "name": "NaturQuiz",
+      "genre": "quiz",
       "status": "live",
       "link": "naturquiz/",
+      "featured": false,
+      "icon": "leaf",
+      "tagline": {
+        "en": "Four quizzes on Danish nature",
+        "da": "Fire quizzer om dansk natur"
+      },
       "description": {
         "en": "Four quizzes on Danish nature — native trees, birds of prey, wild mammals and bats (114 species) — with species lists, field guides and three difficulty levels.",
         "da": "Fire quizzer om dansk natur — hjemmehørende træer, dagrovfugle, vilde pattedyr og flagermus (114 arter) — med artslister, guides og tre sværhedsgrader."
       },
-      "genre": "quiz"
+      "cover": "images/workshop/naturquiz.jpg",
+      "languages": "DA · EN"
     }
   ]
 }

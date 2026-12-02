@@ -1,28 +1,81 @@
 {% extends "world.html.j2" %}
-{#- The Workshop (workshop.html / .da.html; once Bioinformatics): the tools, quizzes and games
-    from content/tools.json (/admin → Workshop), one section per genre. -#}
+{#- The Workshop (workshop.html / .da.html; once Bioinformatics): the apps, quizzes and games from
+    content/tools.json (/admin → Workshop), laid out like a small app store: a featured app,
+    genre tabs, and one shelf of app cards per genre. -#}
+{% from "_app_icons.j2" import icon %}
 {% block styles %}<link rel="stylesheet" href="assets/pages.css?v={{ v.pagescss }}">{% endblock %}
 {% block content %}
-  <div class="hero chrome pg-hero">
+  <div class="hero chrome pg-hero ws-hero">
     <span class="pg-rune" aria-hidden="true">{{ rune }}</span>
     <h1 class="nm"><span class="rv" data-k="heading"><span class="rn" aria-hidden="true"></span><span class="lt">{{ heading }}</span></span></h1>
     {% if intro %}<p class="title"><span class="rv" data-k="intro"><span class="rn" aria-hidden="true"></span><span class="lt">{{ intro }}</span></span></p>{% endif %}
     <button class="aa" id="aa" type="button" aria-pressed="false" aria-label="{{ ui.aa }}">Aa</button>
   </div>
 
-  <main class="pg-wrap" id="main" data-page="tools">
-    {% for g in groups %}<section class="pg-genre" aria-labelledby="genre-{{ g.key }}">
-      <h2 class="pg-genre-name" id="genre-{{ g.key }}">{{ g.name }}</h2>
-      <ul class="pg-tools">
-        {% for t in g.tools %}<li class="pg-tool{% if t.status == 'coming' %} is-coming{% endif %}">
-          <div class="pg-tool-head">
-            <h3 class="pg-tool-name">{{ t.name }}</h3>
-            {% if t.status == 'coming' %}<span class="pg-status">{{ ui.coming }}</span>{% endif %}
+  <main class="pg-wrap ws-wrap" id="main" data-page="tools">
+    {%- if groups|length > 1 %}
+    <nav class="ws-tabs" id="ws-tabs" aria-label="{{ ui.genresLabel }}">
+      <button type="button" class="ws-tab" data-genre="" aria-pressed="true">{{ ui.all }} <span class="ws-count">{{ tools|length }}</span></button>
+      {%- for g in groups %}
+      <button type="button" class="ws-tab" data-genre="{{ g.key }}" aria-pressed="false">{{ g.name }} <span class="ws-count">{{ g.tools|length }}</span></button>
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+
+    {%- if featured %}{% set f = featured %}
+    <section class="ws-feature" id="ws-feature" data-genre="{{ f.genre }}" aria-labelledby="ws-feature-name">
+      <div class="ws-f-text">
+        <p class="ws-eyebrow">{{ ui.featured }} · {{ f.genreName }}</p>
+        <div class="ws-f-id">
+          <span class="ws-icon ws-icon-lg">{{ icon(f.icon) }}</span>
+          <div>
+            <h2 class="ws-f-name" id="ws-feature-name">{{ f.name }}</h2>
+            {% if f.tagline %}<p class="ws-f-tag">{{ f.tagline }}</p>{% endif %}
           </div>
-          {% if t.text %}<p class="pg-tool-text">{{ t.text }}</p>{% endif %}
-          {% if t.status != 'coming' %}<a class="pg-btn" href="{{ t.link }}">{{ ui.openTool }} {{ t.name }} <span aria-hidden="true">&rarr;</span></a>{% endif %}
-        </li>{% endfor %}
-      </ul>
+        </div>
+        {% if f.text %}<p class="ws-f-desc">{{ f.text }}</p>{% endif %}
+        <a class="ws-get ws-get-lg" href="{{ f.link }}">{{ ui.openTool }} {{ f.name }} <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <a class="ws-f-shot" href="{{ f.link }}" tabindex="-1" aria-hidden="true">
+        {%- if f.cover %}<img src="{{ f.cover }}" alt="" width="960" height="600" loading="lazy" decoding="async">
+        {%- else %}<span class="ws-art">{{ icon(f.icon) }}</span>{% endif -%}
+      </a>
+    </section>
+    {%- endif %}
+
+    {% for g in groups if g.shelf %}<section class="ws-shelf" data-genre="{{ g.key }}" aria-labelledby="genre-{{ g.key }}">
+      <h2 class="pg-genre-name" id="genre-{{ g.key }}">{{ g.name }}</h2>
+      <div class="ws-grid">
+        {% for t in g.shelf %}<article class="ws-card{% if t.status == 'coming' %} is-coming{% endif %}">
+          {%- if t.status == 'coming' %}
+          <div class="ws-cover"><span class="ws-art">{{ icon(t.icon) }}</span></div>
+          {%- else %}
+          <a class="ws-cover" href="{{ t.link }}" tabindex="-1" aria-hidden="true">
+            {%- if t.cover %}<img src="{{ t.cover }}" alt="" width="960" height="600" loading="lazy" decoding="async">
+            {%- else %}<span class="ws-art">{{ icon(t.icon) }}</span>{% endif -%}
+          </a>
+          {%- endif %}
+          <div class="ws-head">
+            <span class="ws-icon">{{ icon(t.icon) }}</span>
+            <div class="ws-id">
+              <h3 class="ws-name">{{ t.name }}</h3>
+              {% if t.tagline %}<p class="ws-tag">{{ t.tagline }}</p>{% endif %}
+            </div>
+            {%- if t.status == 'coming' %}
+            <span class="ws-get is-soon">{{ ui.coming }}</span>
+            {%- else %}
+            <a class="ws-get" href="{{ t.link }}" aria-label="{{ ui.openTool }} {{ t.name }}">{{ ui.openTool }}</a>
+            {%- endif %}
+          </div>
+          {% if t.text %}<p class="ws-text">{{ t.text }}</p>{% endif %}
+          <ul class="ws-facts" aria-label="{{ ui.factsLabel }}">
+            <li>{{ g.name }}</li>
+            <li>{{ ui.free }}</li>
+            <li>{{ ui.inBrowser }}</li>
+            {% if t.languages %}<li>{{ t.languages }}</li>{% endif %}
+          </ul>
+        </article>{% endfor %}
+      </div>
     </section>{% endfor %}
     {% if not tools %}<p class="pg-empty">{{ ui.noTools }}</p>{% endif %}
   </main>

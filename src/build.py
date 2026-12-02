@@ -213,6 +213,8 @@ PAGES_UI = {
         "toLabdiary": "Back to the labdiary", "openTool": "Open", "coming": "Coming", "toolsLabel": "Tools",
         "noTools": "No tools yet.",
         "genres": {"identification": "Identification", "quiz": "Quizzes", "game": "Games", "other": "Other"},
+        "genresLabel": "Show apps by genre", "all": "All", "featured": "Featured", "free": "Free", "inBrowser": "In the browser",
+        "factsLabel": "About the app",
     },
     "da": {
         "allPosts": "Alle indlæg", "readMore": "Læs mere", "loading": "Indlæser…", "filterTags": "Filtrér indlæg efter emne",
@@ -221,6 +223,8 @@ PAGES_UI = {
         "toLabdiary": "Tilbage til labdagbogen", "openTool": "Åbn", "coming": "På vej", "toolsLabel": "Værktøjer",
         "noTools": "Ingen værktøjer endnu.",
         "genres": {"identification": "Artsbestemmelse", "quiz": "Quizzer", "game": "Spil", "other": "Andet"},
+        "genresLabel": "Vis apps efter genre", "all": "Alle", "featured": "Udvalgt", "free": "Gratis", "inBrowser": "I browseren",
+        "factsLabel": "Om appen",
     },
 }
 
@@ -667,7 +671,14 @@ def render_pages(env, content, entry, posts, versions):
             tools.append({"name": str(t.get("name") or ""), "link": clean_link(t.get("link")),
                           "status": "coming" if t.get("status") == "coming" or not t.get("link") else "live",
                           "text": str(desc.get(lang) or desc.get(other) or ""),
-                          "genre": t.get("genre") if t.get("genre") in GENRES else "other"})
+                          "genre": t.get("genre") if t.get("genre") in GENRES else "other",
+                          "tagline": str((t.get("tagline") or {}).get(lang) or (t.get("tagline") or {}).get(other) or ""),
+                          "icon": str(t.get("icon") or "flask"), "cover": str(t.get("cover") or "").lstrip("/"),
+                          "featured": bool(t.get("featured")), "languages": str(t.get("languages") or "")})
+        for t in tools:
+            t["genreName"] = PAGES_UI[lang]["genres"][t["genre"]]
+        live = [t for t in tools if t["status"] == "live"]
+        featured = next((t for t in live if t["featured"]), live[0] if live else None)
         groups = [{"key": g, "name": PAGES_UI[lang]["genres"][g], "tools": [t for t in tools if t["genre"] == g]} for g in GENRES]
         groups = [g for g in groups if g["tools"]]
         bdesc = intro or ", ".join(t["name"] for t in tools)
@@ -675,7 +686,7 @@ def render_pages(env, content, entry, posts, versions):
             env, "bioinformatics.html.j2", BIOINFO, lang,
             meta={"title": heading + " — Pieter Shiffler Carpentier", "description": bdesc, "ogDescription": bdesc,
                   "canonical": site_url(BIOINFO[lang]), "alternates": [{"hreflang": l, "href": site_url(BIOINFO[l])} for l in ("en", "da")]},
-            heading=heading, rune=bio.get("rune") or "ᚼ", intro=intro, tools=tools, groups=groups, **common)
+            heading=heading, rune=bio.get("rune") or "ᚼ", intro=intro, tools=tools, groups=[dict(g, shelf=[t for t in g["tools"] if t is not featured]) for g in groups], featured=featured, **common)
 
 
 def render_sky(env, versions):

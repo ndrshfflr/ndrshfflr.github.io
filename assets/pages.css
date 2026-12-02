@@ -84,9 +84,7 @@
 .pg-strip img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin:0}
 .pg-strip figcaption{display:flex;flex-direction:column;gap:2px;padding:6px 0 0;font-size:14px;line-height:1.35;color:var(--txt2)}
 
-/* the Workshop: tools, quizzes and games, one section per genre */
-.pg-genre{margin:0 0 40px}
-.pg-genre:last-of-type{margin-bottom:0}
+/* the Workshop: genre headings over each shelf */
 .pg-genre-name{display:flex;align-items:center;gap:14px;margin:0 0 16px;font-family:'Cinzel',Georgia,serif;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
 .pg-genre-name::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 45%,transparent),transparent)}
 .pg-tools{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
@@ -98,6 +96,93 @@
 .pg-status{padding:2px 9px;border:1px dashed color-mix(in srgb,var(--acc) 70%,transparent);color:var(--acc);font-size:13px;letter-spacing:.04em}
 .is-coming{border-style:dashed}
 .is-coming .pg-tool-name{color:var(--txt2)}
+
+/* the Workshop as a small app store: genre tabs, a featured app and shelves of app cards */
+.ws-wrap{max-width:1080px}
+.ws-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:0 0 30px;font-family:'Work Sans',system-ui,sans-serif}
+.ws-tab{position:relative;display:inline-flex;align-items:baseline;gap:6px;min-height:40px;padding:0 4px;border:0;background:none;color:var(--ink2);
+  font:inherit;font-size:14px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;opacity:.85;transition:color .2s ease,opacity .2s ease}
+.ws-tab .ws-count{font-size:12px;letter-spacing:0;opacity:.6}
+.ws-tab::after{content:"";position:absolute;left:4px;right:4px;bottom:4px;height:1px;background:var(--acc);box-shadow:0 0 6px var(--acc);transform:scaleX(0);transition:transform .25s ease}
+.ws-tab:hover,.ws-tab[aria-pressed="true"]{color:var(--ink);opacity:1}
+.ws-tab:hover::after,.ws-tab[aria-pressed="true"]::after{transform:scaleX(1)}
+.ws-tab:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ws-feature[hidden],.ws-shelf[hidden]{display:none}
+
+/* app icon: a dark rounded tile with the app's drawing in ember */
+.ws-icon{flex:none;display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:15px;color:var(--acc);
+  background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--acc) 16%,#0b0f16),#06080d 72%);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 30%,transparent),0 6px 18px rgba(0,0,0,.35)}
+.ws-icon .ws-glyph{width:66%;height:66%;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--acc) 55%,transparent))}
+.ws-icon-lg{width:84px;height:84px;border-radius:21px}
+
+/* the Open button: a small pill, like an app store's Get */
+.ws-get{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:76px;min-height:36px;padding:0 16px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--acc) 65%,transparent);background:color-mix(in srgb,var(--acc) 14%,transparent);color:#f6efe6;
+  font-family:'Work Sans',system-ui,sans-serif;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  transition:background-color .2s ease,box-shadow .2s ease}
+.ws-get:hover{background:color-mix(in srgb,var(--acc) 30%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--acc) 35%,transparent)}
+.ws-get:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ws-get.is-soon{border-style:dashed;background:none;color:var(--acc)}
+.ws-get-lg{min-height:44px;padding:0 22px;font-size:14px}
+
+/* featured */
+.ws-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:34px;margin:0 0 48px;padding:32px;
+  background:linear-gradient(120deg,var(--paper),color-mix(in srgb,var(--acc) 7%,var(--paper)));border:1px solid var(--paper-line);color:var(--txt);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ws-eyebrow{margin:0 0 16px;font-family:'Work Sans',system-ui,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.ws-f-id{display:flex;align-items:center;gap:18px;margin:0 0 16px}
+.ws-f-name{margin:0;font-family:'Cinzel',Georgia,serif;font-weight:500;font-size:32px;line-height:1.1;color:#f3f6f9}
+.ws-f-tag{margin:6px 0 0;font-size:18px;color:var(--txt2)}
+.ws-f-desc{margin:0 0 22px;font-size:17px;line-height:1.55;color:var(--txt2)}
+.ws-f-shot{display:block;position:relative;border:1px solid var(--paper-line);box-shadow:0 18px 50px rgba(0,0,0,.5);overflow:hidden;aspect-ratio:16/10;background:#06080d}
+.ws-f-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ws-f-shot:hover img{transform:scale(1.025)}
+
+/* shelves and cards */
+.ws-shelf{margin:0 0 44px}
+.ws-grid{display:flex;flex-direction:column;gap:18px}
+.ws-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--paper-line);color:var(--txt);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .3s ease,transform .3s ease}
+.ws-card:hover{border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.ws-cover{display:block;aspect-ratio:16/10;overflow:hidden;background:#06080d;border-bottom:1px solid var(--paper-line)}
+.ws-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ws-card:hover .ws-cover img{transform:scale(1.03)}
+/* no screenshot: the app's drawing large, as if seen down a microscope */
+.ws-art{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--acc);
+  background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--acc) 12%,#0a0e15) 0,#05070b 34%,#05070b 35%,#080b11 36%,#05070b 70%)}
+.ws-art .ws-glyph{width:44%;height:44%;max-height:150px;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 55%,transparent))}
+.ws-head{display:flex;align-items:center;gap:14px;padding:18px 20px 0}
+.ws-id{flex:1;min-width:0}
+.ws-name{margin:0;font-family:'Cinzel',Georgia,serif;font-weight:500;font-size:20px;line-height:1.2;color:#f3f6f9}
+.ws-tag{margin:3px 0 0;font-size:15px;line-height:1.35;color:var(--txt2)}
+.ws-text{margin:14px 20px 0;font-size:16px;line-height:1.55;color:var(--txt2)}
+.ws-facts{display:flex;flex-wrap:wrap;gap:6px;margin:auto 0 0;padding:16px 20px 20px;list-style:none;font-family:'Work Sans',system-ui,sans-serif;font-size:12px;letter-spacing:.04em;color:var(--txt2)}
+.ws-facts li{padding:3px 9px;border:1px solid var(--paper-line)}
+.ws-card.is-coming{border-style:dashed}
+.ws-card.is-coming .ws-name{color:var(--txt2)}
+
+/* on wide screens each app is a listing: screenshot on the left, the rest beside it */
+@media (min-width:861px){
+  .ws-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr}
+  .ws-cover{grid-row:1/4;grid-column:1;border-bottom:0;border-right:1px solid var(--paper-line)}
+  .ws-head{grid-column:2;padding:28px 28px 0}
+  .ws-text{grid-column:2;margin:16px 28px 0}
+  .ws-facts{grid-column:2;align-self:end;padding:18px 28px 26px}
+}
+@media (max-width:860px){
+  .ws-feature{grid-template-columns:1fr;gap:24px;padding:22px}
+  .ws-f-shot{order:-1}
+  .ws-f-name{font-size:27px}
+  .ws-icon-lg{width:68px;height:68px;border-radius:17px}
+}
+@media (max-width:420px){
+  .ws-head{padding:16px 16px 0;gap:12px}
+  .ws-icon{width:52px;height:52px;border-radius:13px}
+  .ws-text{margin:12px 16px 0}
+  .ws-facts{padding:14px 16px 16px}
+}
+@media (prefers-reduced-motion:reduce){ .ws-cover img,.ws-f-shot img,.ws-tab::after{transition:none} }
 
 @media (max-width:760px){
   .pg-wrap{padding:0 14px;margin-top:24px}
