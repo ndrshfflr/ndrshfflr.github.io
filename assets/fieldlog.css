@@ -5,7 +5,7 @@
 
 /* square corners on this page: also for the shared header, "Aa" and back buttons
    (the moon and stars stay round) */
-.fl-world .season-btn,.fl-world .season-menu,.fl-world .sopt,.fl-world .aa,.fl-world .back-link,.fl-controls input,.fl-controls select{border-radius:0}
+.fl-world .season-btn,.fl-world .season-menu,.fl-world .sopt,.fl-world .aa,.fl-world .back-link,.fl-controls input,.fl-controls select,.fl-world .lang-btn,.fl-world .lang-menu,.fl-world .lang{border-radius:0}
 
 /* the head of the page */
 .log-hero{padding-top:6px}

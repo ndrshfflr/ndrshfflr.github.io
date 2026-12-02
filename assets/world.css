@@ -117,13 +117,24 @@ button{font:inherit}
 }
 .top-right{display:flex;align-items:center;gap:8px}
 .langs{display:flex;align-items:center;gap:2px;font-size:16px;font-weight:500}
-.lang{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 4px;color:var(--ink2);text-decoration:none}
-.lang[aria-current="page"]{color:var(--ink)}
+.lang-wrap{position:relative}
+.lang-btn{display:flex;align-items:center;gap:6px;height:44px;padding:0 12px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.lang-cur{display:flex;align-items:center}
+.flag{display:block;border-radius:2px;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent)}
+.flag-rune{width:22px;height:16px;line-height:16px;text-align:center;font-family:'Skurd',sans-serif;font-size:14px;color:var(--acc);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 30%,transparent)}
+.lang-menu{position:absolute;right:0;top:52px;z-index:10;min-width:170px;padding:6px;display:flex;flex-direction:column;gap:2px;border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);background:color-mix(in srgb,var(--sky1) 86%,#000);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.lang-menu[hidden]{display:none}
+.lang{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}
+.lang:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.no-js .lang-btn{display:none}
+.no-js .lang-menu,.no-js .lang-menu[hidden]{display:flex;position:static;flex-direction:row;min-width:0;padding:0;border:0;background:none;box-shadow:none}
+.lang[aria-current="page"]{background:color-mix(in srgb,var(--ink) 12%,transparent)}
 .lang-runes{font-family:'Skurd',sans-serif;letter-spacing:.06em}
-.no-js .lang-runes,.no-js .lang-runes+.sep{display:none}
-.sep{color:var(--ink2);opacity:.6}
+.no-js .lang-runes{display:none}
 .season-wrap{position:relative}
-.season-btn{display:flex;align-items:center;gap:8px;min-width:44px;height:44px;padding:0 14px 0 12px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-size:15px;font-weight:500}
+.slabel{display:none}
+.season-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:44px;height:44px;padding:0;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;font-size:15px;font-weight:500}
 .no-js .season-wrap{display:none}
 .si{display:none}
 .s-winter .si-winter,.s-spring .si-spring,.s-summer .si-summer,.s-autumn .si-autumn{display:inline}
@@ -212,8 +223,6 @@ button{font:inherit}
   .title{font-size:16px}
   .slabel{display:none}
   .season-btn{padding:0;justify-content:center;width:44px}
-  .langs{font-size:15px}
-  .lang{min-width:38px}
   .disc{--disc-s:.62;top:76px}
 }
 
