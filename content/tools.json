@@ -207,8 +207,8 @@
     {
       "name": "Sydhavn Artsdex",
       "genre": "game",
-      "status": "coming",
-      "link": "",
+      "status": "teaser",
+      "link": "sydhavn-artsdex/",
       "icon": "pixel",
       "model": "SAD-8",
       "tagline": {
@@ -216,12 +216,43 @@
         "da": "En 8-bit tur gennem det gamle Sydhavn"
       },
       "description": {
-        "en": "An 8-bit game: wander old Sydhavn and log the species you meet.",
-        "da": "Et 8-bit spil: gå rundt i det gamle Sydhavn og notér de arter, du møder."
+        "en": "An 8-bit game: wander old Sydhavn and log the species you meet. This teaser is the very first prototype, on a made-up map. The full version is in the works.",
+        "da": "Et 8-bit spil: gå rundt i det gamle Sydhavn og notér de arter, du møder. Denne teaser er den allerførste prototype, på et opdigtet kort. Den fulde version er på vej."
       },
-      "cover": "",
-      "languages": "",
-      "specs": []
+      "cover": "images/workshop/sydhavn-artsdex.png",
+      "languages": "DA · EN",
+      "specs": [
+        {
+          "label": {
+            "en": "Species",
+            "da": "Arter"
+          },
+          "value": {
+            "en": "30",
+            "da": "30"
+          }
+        },
+        {
+          "label": {
+            "en": "Controls",
+            "da": "Styring"
+          },
+          "value": {
+            "en": "keyboard · touch",
+            "da": "tastatur · touch"
+          }
+        },
+        {
+          "label": {
+            "en": "Version",
+            "da": "Version"
+          },
+          "value": {
+            "en": "teaser · first prototype",
+            "da": "teaser · første prototype"
+          }
+        }
+      ]
     }
   ]
 }

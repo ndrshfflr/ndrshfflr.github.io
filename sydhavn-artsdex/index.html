@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sydhavn Artsdex (teaser) — an 8-bit species game</title>
+<meta name="description" content="A teaser of Sydhavn Artsdex, an 8-bit game: wander old Sydhavn in Copenhagen and log 30 real species. This is the first prototype, and the full version is in the works.">
+<link rel="canonical" href="https://me.alkemisten.dk/sydhavn-artsdex/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sydhavn Artsdex (teaser)">
+<meta property="og:description" content="An 8-bit game: wander old Sydhavn and log the species you meet. A teaser of the full version.">
+<meta property="og:url" content="https://me.alkemisten.dk/sydhavn-artsdex/">
+<meta property="og:image" content="https://me.alkemisten.dk/images/workshop/sydhavn-artsdex.png">
+<meta name="theme-color" content="#10152b">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/fonts/artsdex-fonts.css">
+<style>
+/* Layout: one game screen centred on a harbour-night ground, controls directly under it. */
+:root{
+  --bg:#10152b; --panel:#1a2145; --line:#2f3a6e; --ink:#f1ead2; --dim:#a9aecb;
+  --moss:#8fc45a; --brick:#d0553b; --sun:#f3c63f;
+  --display:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --body:"VT323","Courier New",ui-monospace,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.15;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;
+  display:flex;justify-content:center;box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0}
+.wrap{width:100%;max-width:720px;display:flex;flex-direction:column;gap:10px;min-width:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:.06em;margin:0;text-transform:uppercase}
+h1 span{color:var(--moss)}
+.opts{display:flex;gap:8px}
+button{font-family:var(--display);font-weight:500;color:var(--ink);background:var(--panel);border:2px solid var(--line);
+  border-radius:4px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opts button{font-size:14px;padding:6px 10px;min-width:44px;min-height:36px}
+.opts button:hover{border-color:var(--moss)}
+.screen{border:4px solid var(--line);border-radius:6px;background:#000;line-height:0}
+canvas{display:block;width:100%;height:auto;aspect-ratio:240/208;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation}
+.pad{display:none;justify-content:space-between;align-items:center;gap:16px;padding-block:6px;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);touch-action:none}
+.dpad button{font-size:20px;border-radius:8px;touch-action:none;pointer-events:none}
+.dpad .u{grid-area:1/2}.dpad .l{grid-area:2/1}.dpad .r{grid-area:2/3}.dpad .d{grid-area:3/2}
+.ab{display:flex;gap:14px;align-items:flex-end;touch-action:none}
+.ab button{width:68px;height:68px;border-radius:50%;font-size:24px;font-weight:700;touch-action:none}
+.ab .a{background:var(--brick);border-color:#f08a70;margin-bottom:22px}
+.ab .b{background:#2d4a8a;border-color:#6d8fd6}
+.pad button.on{filter:brightness(1.35);transform:translateY(1px)}
+.keys{margin:0;color:var(--dim);font-size:18px}
+.keys kbd{font-family:var(--body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:0 5px}
+@media (pointer:coarse){.pad{display:flex}.keys{display:none}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--display);font-size:15px}
+.top a{color:var(--dim);text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 4px;border-radius:4px}
+.top a:hover{color:var(--ink)}
+.top a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.badge{color:var(--bg);background:var(--sun);border-radius:3px;padding:2px 9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.tease{margin:2px 0 0;padding:10px 12px;border:2px dashed var(--line);border-radius:6px;color:var(--dim);font-size:19px}
+.tease b{color:var(--sun);font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.credit{margin:0;color:var(--dim);font-size:17px}
+.credit a{color:var(--moss)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" aria-label="Site">
+    <a id="back" href="../workshop"><span aria-hidden="true">◀</span> <span id="backT">Workshop</span></a>
+    <span class="badge">Teaser</span>
+  </nav>
+  <header>
+    <h1>Sydhavn <span>Artsdex</span></h1>
+    <div class="opts">
+      <button id="btnLang" type="button" aria-label="Language">DA</button>
+      <button id="btnSound" type="button" aria-label="Sound">♪ on</button>
+    </div>
+  </header>
+  <div class="screen"><canvas id="game" width="720" height="624" tabindex="0" aria-label="Sydhavn Artsdex game screen"></canvas></div>
+  <div class="pad" id="pad">
+    <div class="dpad">
+      <button class="u" type="button" data-k="up" aria-label="Up">▲</button>
+      <button class="l" type="button" data-k="left" aria-label="Left">◀</button>
+      <button class="r" type="button" data-k="right" aria-label="Right">▶</button>
+      <button class="d" type="button" data-k="down" aria-label="Down">▼</button>
+    </div>
+    <div class="ab">
+      <button class="b" type="button" data-k="b" aria-label="B, Artsdex or back">B</button>
+      <button class="a" type="button" data-k="a" aria-label="A, action">A</button>
+    </div>
+  </div>
+  <p class="keys" id="keys"></p>
+  <p class="tease" id="tease"></p>
+  <p class="credit" id="credit"></p>
+</div>
+
+<script>
+(() => {
+'use strict';
+const S = 3, VW = 240, VH = 208, TS = 16, MW = 72, MH = 58;
+const cv = document.getElementById('game'), ctx = cv.getContext('2d');
+const buf = document.createElement('canvas'); buf.width = VW; buf.height = VH;
+const bx = buf.getContext('2d');
+const FD = '"Pixelify Sans","Trebuchet MS",sans-serif', FB = '"VT323","Courier New",monospace';
+
+/* ---------- palette and sprites ---------- */
+const PAL = {k:'#16161f',w:'#f6f3e4',g:'#b9b9b0',m:'#85858f',d:'#4f4f5c',r:'#d9432f',e:'#96281f',o:'#e8862c',y:'#f3c63f',
+  b:'#7c4b2a',h:'#4c2e1b',t:'#c99b61',s:'#ead9a8',l:'#93cc4c',G:'#3f8f3a',D:'#235a36',u:'#3b74d4',c:'#84c8ea',n:'#232e58',p:'#e98bab',v:'#7b4aa7'};
+function mk(rows, swap) {
+  const w = Math.max(...rows.map(r => r.length)), h = rows.length;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d');
+  rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) { let ch = r[i]; if (ch === '.') continue;
+    if (swap && swap[ch]) ch = swap[ch]; x.fillStyle = PAL[ch] || '#f0f'; x.fillRect(i, j, 1, 1); } });
+  return c;
+}
+function sil(c) {
+  const o = document.createElement('canvas'); o.width = c.width; o.height = c.height;
+  const x = o.getContext('2d'); x.drawImage(c, 0, 0); x.globalCompositeOperation = 'source-in';
+  x.fillStyle = '#3d4a80'; x.fillRect(0, 0, o.width, o.height); return o;
+}
+const ART = {
+sparrow:["....hhh.....","...hbbbh....","..hbkbggo...","..hbkkgg....",".hbhbtgg....","hbhbhtggg...",".hhbhtgg....","...ttgg.....","....k.k....."],
+blackbird:[".....kkk....","....kkkkk...","....kykkoo..","...kkkkk....","..kkkkkkk...",".kkkdkkkk...","kkkddkkk....","kk.kkkk.....","....o.o....."],
+magpie:[".......kkk..","......kkkkk.","......kwkkdd",".....kkkk...","...ukkwwk...","..uukwwwk...",".uukkwwk....","uuk.kkk.....","uk...k.k...."],
+swan:["..........ww....",".........wwww...",".........wwkoo..",".........ww.....",".........ww.....","..www....ww.....",".wwwwww.www.....","wwwgwwwwwww.....","wwwwggwwwww.....",".wwwwwwwww......","c.cccccccc.c...."],
+coot:[".......kkk..","......kkwww.","......kkkw..","..kkkkkkk...",".kkkkkkkk...","kkkdkkkkk...",".kkkkkkk....","c.cccccc.c.."],
+heron:["......kk....",".....wwwyyy.",".....wkw....","......gw....","......gw....",".....gw.....","....ggw.....","..mmgggw....",".mmmmggw....",".mmmmmgg....","..dmmmg.....","....t.t.....","....t.t.....","....t.t.....","...tt.tt...."],
+cormorant:["......kk........",".....kkyo.......",".....kk.........",".k...kk....k....","kkk.kkkk..kkk...","kkkkkkkkkkkkk...",".kkkkddkkkkk....","..kk.kdk..kk....",".....kkk........",".....kkk........","......bb........","......bb........","......hb........","......bb........"],
+owl:["...bbbbbb...","..bttbbttb..",".btkktbkktb.",".btkktbkktb.",".bbttoottbb.",".bhtbttbthb.",".bhbtbtbthb.",".bhtbtbtbhb.","..bhtbtbhb..","...bbbbbb...","...y....y..."],
+nightingale:["..........v.","....bbb..vv.","...bbbbb.v..","...bkbbtt...","...bbbss....","..bbbtss....",".bbbttss....","ebbbtss.....","ee.bts......","e...p.p....."],
+kestrel:["o..........o","oo........oo",".ooo.mm.ooo.","..oomkmmoo..","...oommyo...","....osso....","....osso....","....osso....",".....mm.....","....mmmm....","....k..k...."],
+squirrel:[".ooo........","ooooo...o.o.","oooooo..ooo.","oottoo.ookoo",".ottoo.oooob",".ootooooow..","..oooooowo..","...ooooowoo.","...oooooo...","...oo..oo..."],
+hedgehog:["....h.h.h...","..hbhbhbhb..",".hbhbhbhbhb.","hbhbhbhbhtt.","bhbhbhbhttkt","hbhbhbhttttk",".bhbhbttttt.","..t.t..t.t.."],
+fox:["..........o.o...",".........ooooo..",".........okook..","..o......ooowwk.",".ooo...oooooww..","oowoooooooooo...","ow.ooooooooo....","....oooooooo....","....ok..o.ok....","....k...k..k...."],
+bat:["h....b..b....h","hh...bbbb...hh","hhh.bbkkbb.hhh","hhhhbbttbbhhhh","hh.hhbttbhh.hh","h...hbbbbh...h",".....b..b....."],
+bumblebee:["...cc.cc....","..cccccc....",".kkyykkww...","kkkyykkwww..","kkkyykkww...",".kkyykkw....","..k.k.k....."],
+admiral:["kkw......wkk","kwkr....rkwk","kkrrk..krrkk",".krrkkkkrrk.","..kkkhhkkk..",".krrkhhkrrk.","krrrk..krrrk",".kkk....kkk."],
+ladybird:["...kkkk...","..kwkkwk..",".rrrkkrrr.","rrkrkkrkrr","rrrrkkrrrr","rkrrkkrrkr",".rrrkkrrr.","..k.kk.k.."],
+dragonfly:[".cc........cc.","cccc..GG..cccc",".ccccGkkGcccc.","...cccuuccc...",".ccccckkccccc.","cccc..uu..cccc",".cc...kk...cc.","......uu......","......kk......","......uu......","......u......."],
+toad:["..sss..sss..",".skys..syks.",".ssssssssss.","sGGssGGssGGs","ssGsssGssGss","sGssGssGssGs",".ssstssstss.","ss.tt..tt.ss"],
+birch:[".....llll.......","...llllllll.....","..llGlllGlll....",".lllllGllllll...",".lGlllllllGll...","lllllGlllllll...","llGllllGllGll...",".lllGlwwlllll...",".l.ll.wk.ll.l...",".l..l.ww..l.l...","......kw........","......ww........","......wk........","......ww........",".....hwwh......."],
+reed:["..b....b....",".bb...bb..b.",".bb...bb.bb.",".b.l..b..bb.",".l.l..l..b..",".l.l.ll..l..",".l.l.l.l.l..",".l.l.l.l.l..",".l.l.l.l.l..","cl.l.l.l.lc.","ccccccccccc."],
+willowherb:[".....p......","....ppp.....","....pvp.....","...ppp......","....ppp.....","...pvpp.....","....ppG.....","..G..G..G...","...G.GGG....","....GG......","..GGGG.G....",".....GGG....",".....G......",".....G......"],
+hogweed:["..www..www..www.",".wwwww.www.wwwww","..www.wwwww.www.","...G...www...G..","....G...G...G...",".....G..G..G....","......G.G.G.....",".......GGG......","..DD....G....DD.",".DDDD...G...DDDD","DDDDDD..G..DDDDD","..DDDDD.G.DDDDD.","....DDDDGDDDD...","......DDGDD.....","........G......."],
+nettle:[".....l......","....GlG.....","...GGGGG....","..D.GGG.D...",".DDD.G.DDD..","DDDDDGDDDDD.","..DD.G.DD...",".GG..G..GG..","GGGG.G.GGGG.",".GGGGGGGGG..","..GG.G.GG...",".....G......",".....G......"],
+flyagaric:["....rrrr....","..rrwrrrrr..",".rrrrrrwrrr.","rwrrrwrrrrrr","rrrrrrrrrwrr",".ssssssssss.","....wwww....","....wwww....","...wwwwww...","....wwww....","....wwww....","...wwwwww..."],
+polypore:["....wwkw....","....wwww....","..ttttww....",".tttttttw...","tsssstttw...","tssssstkw...",".wwwwwwww...","....wkww....","....wwww....","....wwkw...."],
+jellyear:["..hh........hh..",".hbbhhhhhhhhbbh.","..hbbbbbbbbbbh..","...eee...eeee...","..eetee.eeteee..","..eteee.eeetee..","..eeee...eete...","...ee.....ee...."],
+inkcap:["....www.....","...wwtww....","...wwwww....","..wtwwwtw...","..wwwtwww...","..wwwwwww...","..wtwwwtw...","..dwwwwwd...","..kdkdkdk...","...k.w.k....",".....w......",".....w......","....www....."],
+sulphur:[".....hbbh.......",".yyyyhbbh.......","yyoyyybbh.......","yooooyybhyyy....",".yyyyybbyyoyy...","....hbbyoooyy...","..yyyybbyyyy....",".yyoyyybh.......","yyoooyybh.......",".yyyyybbh.......",".....hbbh......."],
+lichen:["...mmmmmm...","..mggggggm..",".mggyyggggm.",".mgyoyygggm.",".mgyyoygygm.",".mggyyggyym.",".mgggggyoym.",".mgyygggyym.",".mgyoyggggm.",".mggyyggggm.",".mmmmmmmmmm."],
+sheep:["..wwwwww....",".wwwwwwwwkk.","wwwwwwwwkskk","wwwwwwwwwkk.","wwwwwwwww...",".wwwwwww....","..k.k.k.k..."]
+};
+const PF = ["...GGGGGG...","..GGGGGGGG..","..DDDDDDDD..","..hssssssh..","..skssssks..","..ssssssss..","...ssssss...",".yyykddkyyy.","yyyykddkyyyy","syyyyyyyyyys","s.yyyyyyyy.s","..nnnnnnnn.."];
+const NF = PF.slice(0, 7).concat([".yyyyyyyyyy.","yyyyyyyyyyyy","syyyyyyyyyys","s.yyyyyyyy.s","..nnnnnnnn.."]);
+const PB = ["...GGGGGG...","..GGGGGGGG..","..GGGGGGGG..","..hhhhhhhh..","..hhhhhhhh..","..shhhhhhs..","...ssssss...",".yybbbbbbyy.","yyybbbbbbyyy","syybtbbtbyys","s.ybbbbbby.s","..nnnnnnnn.."];
+const PS = ["...GGGGGG...","..GGGGGGGG..","..GGGDDDDDD.","..hhsssss...","..hhsssks...","..hsssssss..","...ssssss...","..byyyyy....",".bbyyyykd...",".bbyyysdd...",".bbyyyy.....","...nnnnn...."];
+const LEG = [["..nnn..nnn..","..nnn..nnn..","..hhh..hhh.."],["..nnn..nnn..","..hhh..nnn..",".......hhh.."],["..nnn..nnn..","..nnn..hhh..","..hhh......."]];
+const LEGS = [["...nnnnn....","...nn.nn....","...hh.hhh..."],["...nnnnn....","....nnn.....","....hhh....."]];
+const SP = {};
+for (const k in ART) SP[k] = mk(ART[k]);
+const SIL = {}; for (const k in ART) SIL[k] = sil(SP[k]);
+const PLY = {
+  down: [mk(PF.concat(LEG[0])), mk(PF.concat(LEG[1])), mk(PF.concat(LEG[0])), mk(PF.concat(LEG[2]))],
+  up: [mk(PB.concat(LEG[0])), mk(PB.concat(LEG[1])), mk(PB.concat(LEG[0])), mk(PB.concat(LEG[2]))],
+  side: [mk(PS.concat(LEGS[0])), mk(PS.concat(LEGS[1])), mk(PS.concat(LEGS[0])), mk(PS.concat(LEGS[1]))]
+};
+const npcSpr = sw => mk(NF.concat(LEG[0]), sw);
+
+/* ---------- tiles ---------- */
+function rng32(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const atlas = document.createElement('canvas'); atlas.width = 256; atlas.height = 96;
+const ax = atlas.getContext('2d');
+const TILE = [null]; const T = {};
+function def(name, opts, paint) {
+  const id = TILE.length; TILE.push(Object.assign({solid: false}, opts)); T[name] = id;
+  ax.save(); ax.translate((id % 16) * 16, ((id / 16) | 0) * 16); ax.beginPath(); ax.rect(0, 0, 16, 16); ax.clip();
+  paint(ax, rng32(id * 7919 + 13)); ax.restore(); return id;
+}
+const R = (c, col, x, y, w = 1, h = 1) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+const speck = (c, r, cols, n) => { for (let i = 0; i < n; i++) R(c, cols[(r() * cols.length) | 0], (r() * 16) | 0, (r() * 16) | 0); };
+function blob(c, r, cx, cy, rx, ry, main, hi, sh) {
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    const dx = (x - cx) / rx, dy = (y - cy) / ry; if (dx * dx + dy * dy >= 1) continue;
+    const q = dx + dy + (r() - .5) * .7; R(c, q < -.55 ? hi : q > .55 ? sh : main, x, y);
+  }
+}
+def('GRASS', {}, (c, r) => { R(c, '#5ea548', 0, 0, 16, 16); speck(c, r, ['#6dba55', '#6dba55', '#4c9240'], 16); });
+def('GRASS2', {}, (c, r) => { R(c, '#5ea548', 0, 0, 16, 16); speck(c, r, ['#6dba55', '#4c9240'], 14); R(c, '#f6f3e4', 4, 5); R(c, '#f3c63f', 11, 10); R(c, '#f6f3e4', 12, 3); });
+def('MEADOW', {}, (c, r) => { R(c, '#93b84c', 0, 0, 16, 16); for (let i = 0; i < 9; i++) R(c, r() < .5 ? '#b9d163' : '#6e9a3b', (r() * 16) | 0, (r() * 14) | 0, 1, 2 + ((r() * 2) | 0)); });
+def('MEADOW2', {}, (c, r) => { R(c, '#93b84c', 0, 0, 16, 16); for (let i = 0; i < 9; i++) R(c, r() < .5 ? '#b9d163' : '#6e9a3b', (r() * 16) | 0, (r() * 14) | 0, 1, 3); R(c, '#e98bab', 5, 6); R(c, '#f6f3e4', 12, 11); });
+def('PATH', {}, (c, r) => { R(c, '#d8be88', 0, 0, 16, 16); speck(c, r, ['#c5a870', '#e7d5a6', '#c5a870'], 14); });
+def('ROAD', {}, (c, r) => { R(c, '#6a6a75', 0, 0, 16, 16); speck(c, r, ['#5d5d68', '#777783'], 14); });
+def('PAVE', {}, c => { R(c, '#bdb8a9', 0, 0, 16, 16); R(c, '#a59f91', 0, 7, 16, 1); R(c, '#a59f91', 0, 15, 16, 1); R(c, '#a59f91', 7, 0, 1, 7); R(c, '#a59f91', 15, 8, 1, 7); });
+def('COBBLE', {}, (c, r) => { R(c, '#8f897e', 0, 0, 16, 16); for (let j = 0; j < 4; j++) for (let i = -1; i < 4; i++) R(c, r() < .3 ? '#aaa497' : '#b8b2a5', i * 4 + (j % 2) * 2 + 1, j * 4 + 1, 3, 3); });
+def('WATER', {solid: true}, c => { R(c, '#2e6cb4', 0, 0, 16, 16); R(c, '#5b9bd8', 2, 3, 4, 1); R(c, '#5b9bd8', 10, 9, 4, 1); R(c, '#275c9c', 8, 5, 3, 1); R(c, '#275c9c', 1, 12, 3, 1); });
+def('WATER2', {solid: true}, c => { R(c, '#2e6cb4', 0, 0, 16, 16); R(c, '#5b9bd8', 4, 4, 4, 1); R(c, '#5b9bd8', 8, 10, 4, 1); R(c, '#275c9c', 10, 6, 3, 1); R(c, '#275c9c', 3, 13, 3, 1); });
+def('SAND', {}, (c, r) => { R(c, '#e3d19a', 0, 0, 16, 16); speck(c, r, ['#d2bd82', '#efe2b8'], 12); });
+def('PLANK', {}, c => { R(c, '#a9753f', 0, 0, 16, 16); for (let y = 3; y < 16; y += 4) R(c, '#7d5229', 0, y, 16, 1); R(c, '#7d5229', 0, 0, 1, 16); R(c, '#7d5229', 15, 0, 1, 16); R(c, '#d2a066', 2, 1); R(c, '#d2a066', 13, 9); });
+def('SOIL', {}, (c, r) => { R(c, '#6b4b30', 0, 0, 16, 16); for (let y = 2; y < 16; y += 5) { R(c, '#573a23', 0, y + 2, 16, 1); for (let x = 1; x < 16; x += 4) { R(c, '#93cc4c', x, y, 2, 1); R(c, '#3f8f3a', x, y + 1, 1, 1); if (r() < .25) R(c, '#d9432f', x + 1, y + 1); } } });
+def('DENSE', {solid: true}, (c, r) => { R(c, '#235a36', 0, 0, 16, 16); blob(c, r, 4, 5, 5, 5, '#2e7340', '#3f8f3a', '#1b4a2b'); blob(c, r, 12, 9, 5, 5, '#2e7340', '#3f8f3a', '#1b4a2b'); blob(c, r, 5, 13, 4, 4, '#2e7340', '#3f8f3a', '#1b4a2b'); });
+const treeCols = {oak: ['#3f8f3a', '#6dba55', '#235a36'], birch: ['#7fbf45', '#b4de6a', '#4f9a3c'], yew: ['#22553a', '#2f6f48', '#153a27']};
+for (const k in treeCols) {
+  const [m, hi, sh] = treeCols[k];
+  def('CAN_' + k, {over: true}, (c, r) => blob(c, r, 7.5, 9.5, 8.2, 8.2, m, hi, sh));
+  def('TRK_' + k, {solid: true}, (c, r) => {
+    c.fillStyle = 'rgba(20,40,20,.28)'; c.fillRect(3, 12, 10, 3);
+    if (k === 'birch') { R(c, '#f6f3e4', 6, 0, 4, 14); R(c, '#b9b9b0', 9, 0, 1, 14); R(c, '#16161f', 6, 4, 2, 1); R(c, '#16161f', 8, 8, 2, 1); R(c, '#16161f', 6, 11, 1, 1); }
+    else { R(c, '#7c4b2a', 6, 0, 4, 14); R(c, '#4c2e1b', 9, 0, 1, 14); R(c, '#4c2e1b', 5, 13, 1, 1); R(c, '#7c4b2a', 10, 13, 1, 1); }
+    blob(c, r, 7.5, -6.5, 8.2, 8.2, m, hi, sh);
+  });
+}
+def('BUSH', {solid: true}, (c, r) => { c.fillStyle = 'rgba(20,40,20,.25)'; c.fillRect(2, 13, 12, 2); blob(c, r, 7.5, 8.5, 7.6, 6, '#3f8f3a', '#6dba55', '#235a36'); R(c, '#d9432f', 4, 7); R(c, '#d9432f', 9, 5); R(c, '#d9432f', 11, 10); R(c, '#d9432f', 6, 11); });
+def('HEDGE', {solid: true}, (c, r) => { R(c, '#2f7a3b', 0, 1, 16, 14); R(c, '#4a9a4c', 0, 1, 16, 2); R(c, '#1f5a2c', 0, 13, 16, 2); speck(c, r, ['#4a9a4c', '#1f5a2c'], 22); R(c, '#5ea548', 0, 15, 16, 1); R(c, '#5ea548', 0, 0, 16, 1); });
+def('STONE', {solid: true}, c => { c.fillStyle = 'rgba(20,40,20,.25)'; c.fillRect(2, 13, 12, 2); R(c, '#85858f', 3, 4, 10, 10); R(c, '#85858f', 4, 3, 8, 1); R(c, '#b9b9b0', 4, 4, 8, 9); R(c, '#85858f', 6, 6, 4, 1); R(c, '#85858f', 5, 8, 6, 1); R(c, '#85858f', 6, 10, 4, 1); });
+def('CROSS', {solid: true}, c => { c.fillStyle = 'rgba(20,40,20,.25)'; c.fillRect(4, 13, 8, 2); R(c, '#85858f', 6, 2, 4, 12); R(c, '#85858f', 3, 5, 10, 3); R(c, '#b9b9b0', 7, 3, 2, 10); R(c, '#b9b9b0', 4, 6, 8, 1); R(c, '#85858f', 4, 13, 8, 1); });
+def('WALL', {solid: true}, c => { R(c, '#8d8a84', 0, 2, 16, 13); R(c, '#aaa69e', 0, 2, 16, 2); R(c, '#6f6c67', 0, 8, 16, 1); R(c, '#6f6c67', 0, 14, 16, 1); R(c, '#6f6c67', 5, 4, 1, 4); R(c, '#6f6c67', 12, 4, 1, 4); R(c, '#6f6c67', 2, 9, 1, 5); R(c, '#6f6c67', 9, 9, 1, 5); });
+const brick = c => { R(c, '#a84a32', 0, 0, 16, 16); for (let y = 3; y < 16; y += 4) R(c, '#7e3423', 0, y, 16, 1); for (let y = 0; y < 16; y += 8) { R(c, '#7e3423', 4, y, 1, 3); R(c, '#7e3423', 12, y, 1, 3); R(c, '#7e3423', 0, y + 4, 1, 3); R(c, '#7e3423', 8, y + 4, 1, 3); } };
+const win = c => { R(c, '#f6f3e4', 4, 3, 8, 9); R(c, '#232e58', 5, 4, 6, 7); R(c, '#84c8ea', 5, 4, 2, 3); R(c, '#f6f3e4', 8, 4, 1, 7); R(c, '#f6f3e4', 5, 7, 6, 1); };
+def('BRICK', {solid: true}, brick);
+def('BRICKW', {solid: true}, c => { brick(c); win(c); });
+def('DOOR', {solid: true}, c => { brick(c); R(c, '#f6f3e4', 3, 2, 10, 14); R(c, '#235a36', 4, 3, 8, 13); R(c, '#3f8f3a', 5, 4, 6, 5); R(c, '#f3c63f', 10, 10); });
+def('ROOF', {solid: true}, c => { R(c, '#b5532f', 0, 0, 16, 16); for (let y = 0; y < 16; y += 4) { R(c, '#8f3d22', 0, y + 3, 16, 1); for (let x = (y / 4 % 2) * 2; x < 16; x += 4) R(c, '#8f3d22', x, y, 1, 3); } });
+def('YWALL', {solid: true}, c => { R(c, '#e3c36a', 0, 0, 16, 16); R(c, '#c9a84e', 0, 15, 16, 1); win(c); });
+def('YDOOR', {solid: true}, c => { R(c, '#e3c36a', 0, 0, 16, 16); R(c, '#f6f3e4', 3, 2, 10, 14); R(c, '#7c4b2a', 4, 3, 8, 13); R(c, '#f3c63f', 10, 10); });
+[['#d9432f', '#f6f3e4'], ['#232e58', '#f3c63f'], ['#4c2e1b', '#d9432f'], ['#3b74d4', '#f6f3e4']].forEach((v, i) => def('HUT' + i, {solid: true}, c => {
+  c.fillStyle = 'rgba(20,40,20,.25)'; c.fillRect(1, 14, 14, 2);
+  R(c, v[1], 2, 7, 12, 8); for (let y = 0; y < 6; y++) R(c, v[0], 7 - y - 1, y + 1, 2 * y + 4, 1); R(c, v[0], 0, 7, 16, 1);
+  R(c, '#4c2e1b', 4, 10, 3, 5); R(c, '#232e58', 9, 10, 3, 3); R(c, '#84c8ea', 9, 10, 1, 1);
+}));
+['#d9432f', '#3b74d4', '#f3c63f'].forEach((col, i) => def('SHED' + i, {solid: true}, c => {
+  R(c, '#2a2a33', 1, 4, 14, 12); for (let x = 3; x < 15; x += 3) R(c, '#16161f', x, 5, 1, 11); R(c, '#4f4f5c', 0, 2, 16, 3); R(c, '#16161f', 0, 4, 16, 1);
+  R(c, col, 6, 9, 5, 7); R(c, '#f6f3e4', 9, 12);
+}));
+def('FENCE', {solid: true}, c => { R(c, '#7c4b2a', 2, 4, 2, 11); R(c, '#7c4b2a', 12, 4, 2, 11); R(c, '#c99b61', 0, 6, 16, 2); R(c, '#c99b61', 0, 11, 16, 2); R(c, '#4c2e1b', 0, 8, 16, 1); R(c, '#4c2e1b', 0, 13, 16, 1); });
+def('BENCH', {solid: true}, c => { c.fillStyle = 'rgba(20,20,30,.25)'; c.fillRect(1, 13, 14, 2); R(c, '#4f4f5c', 2, 8, 2, 6); R(c, '#4f4f5c', 12, 8, 2, 6); R(c, '#c99b61', 1, 3, 14, 2); R(c, '#c99b61', 1, 6, 14, 1); R(c, '#7c4b2a', 1, 8, 14, 3); R(c, '#c99b61', 1, 8, 14, 1); });
+def('SIGN', {solid: true}, c => { c.fillStyle = 'rgba(20,20,30,.25)'; c.fillRect(4, 14, 8, 1); R(c, '#4c2e1b', 7, 9, 2, 6); R(c, '#7c4b2a', 1, 2, 14, 8); R(c, '#ead9a8', 2, 3, 12, 6); R(c, '#4c2e1b', 4, 5, 8, 1); R(c, '#4c2e1b', 4, 7, 5, 1); });
+def('LAMP', {solid: true}, c => { c.fillStyle = 'rgba(20,20,30,.25)'; c.fillRect(5, 14, 6, 1); R(c, '#232e58', 7, 5, 2, 10); R(c, '#232e58', 5, 14, 6, 1); R(c, '#232e58', 5, 0, 6, 1); R(c, '#f3c63f', 5, 1, 6, 4); R(c, '#f6f3e4', 6, 2, 2, 2); R(c, '#232e58', 4, 5, 8, 1); });
+def('BOAT', {solid: true}, c => { R(c, '#f6f3e4', 2, 4, 12, 9); R(c, '#f6f3e4', 4, 2, 8, 2); R(c, '#f6f3e4', 4, 13, 8, 1); R(c, '#d9432f', 2, 4, 1, 9); R(c, '#d9432f', 13, 4, 1, 9); R(c, '#c99b61', 4, 4, 8, 8); R(c, '#7c4b2a', 4, 6, 8, 1); R(c, '#7c4b2a', 4, 10, 8, 1); });
+def('POLE', {solid: true}, c => { R(c, '#7c4b2a', 6, 3, 4, 11); R(c, '#4c2e1b', 9, 3, 1, 11); R(c, '#c99b61', 6, 3, 4, 1); R(c, '#5b9bd8', 4, 13, 8, 1); });
+def('REED', {solid: true}, c => { for (let x = 1; x < 16; x += 3) { const h = 3 + (x * 7 % 5); R(c, '#93cc4c', x, h, 1, 16 - h); R(c, '#7c4b2a', x, h - 2, 1, 3); if (x % 2) R(c, '#6e9a3b', x + 1, h + 4, 1, 12 - h); } R(c, '#5b9bd8', 0, 15, 16, 1); });
+def('FLOWERS', {}, (c, r) => { const cols = ['#e98bab', '#f3c63f', '#f6f3e4', '#d9432f', '#7b4aa7']; for (let i = 0; i < 6; i++) { const x = 1 + ((r() * 13) | 0), y = 2 + ((r() * 11) | 0); R(c, '#3f8f3a', x, y + 1, 1, 2); R(c, cols[(r() * 5) | 0], x - 1, y - 1, 3, 2); R(c, '#f3c63f', x, y); } });
+def('ROCK', {solid: true}, c => { c.fillStyle = 'rgba(20,40,20,.25)'; c.fillRect(2, 13, 12, 2); R(c, '#85858f', 3, 7, 10, 7); R(c, '#85858f', 5, 5, 6, 2); R(c, '#b9b9b0', 5, 6, 4, 3); R(c, '#4f4f5c', 3, 13, 10, 1); });
+{ // fountain, 2x2 tiles
+  const f = document.createElement('canvas'); f.width = 32; f.height = 32; const c = f.getContext('2d'); const r = rng32(99);
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) { const d = Math.hypot(x - 15.5, y - 16.5); if (d < 15) R(c, d > 12 ? (y > 20 ? '#6f6c67' : '#aaa69e') : (r() < .12 ? '#5b9bd8' : '#2e6cb4'), x, y); }
+  R(c, '#aaa69e', 13, 12, 6, 8); R(c, '#6f6c67', 13, 19, 6, 1); R(c, '#84c8ea', 15, 5, 2, 8); R(c, '#f6f3e4', 14, 4, 4, 2); R(c, '#84c8ea', 12, 8, 1, 3); R(c, '#84c8ea', 19, 8, 1, 3);
+  for (let i = 0; i < 4; i++) def('FOUNT' + i, {solid: true}, cc => cc.drawImage(f, -(i % 2) * 16, -((i / 2) | 0) * 16));
+}
+
+/* ---------- map ---------- */
+const ground = new Uint8Array(MW * MH), obj = new Uint8Array(MW * MH), over = new Uint8Array(MW * MH);
+const I = (x, y) => y * MW + x;
+const mr = rng32(20261202);
+const fill = (x0, y0, x1, y1, t) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (x >= 0 && y >= 0 && x < MW && y < MH) ground[I(x, y)] = t; };
+const fillO = (x0, y0, x1, y1, t) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) obj[I(x, y)] = t; };
+const tree = (x, y, k = 'oak') => { obj[I(x, y)] = T['TRK_' + k]; if (y > 0) over[I(x, y - 1)] = T['CAN_' + k]; };
+const LAMPS = [], SIGNS = {};
+function buildMap() {
+  for (let i = 0; i < MW * MH; i++) ground[i] = mr() < .14 ? T.GRASS2 : T.GRASS;
+  fill(62, 20, 71, 57, T.WATER); fill(0, 53, 71, 57, T.WATER); fill(0, 40, 1, 57, T.WATER);
+  fillO(0, 0, 71, 1, T.DENSE); fillO(0, 0, 1, 39, T.DENSE); fillO(62, 0, 71, 19, T.DENSE); fillO(61, 0, 61, 15, T.DENSE);
+  // Vestre Kirkegård
+  fill(2, 8, 60, 8, T.PATH); [12, 30, 48].forEach(x => fill(x, 2, x, 15, T.PATH));
+  for (let x = 2; x <= 60; x++) if (![12, 30, 48].includes(x)) obj[I(x, 15)] = T.WALL;
+  fill(52, 3, 57, 6, T.WATER); obj[I(53, 3)] = T.REED; obj[I(57, 5)] = T.REED; obj[I(56, 3)] = T.REED;
+  for (const gy of [4, 6, 10, 12]) for (let gx = 3; gx <= 59; gx += 2) {
+    if ([12, 30, 48].some(p => Math.abs(gx - p) <= 1)) continue;
+    if (gx >= 51 && gx <= 58 && gy <= 7) continue;
+    if (mr() < .7) obj[I(gx, gy)] = mr() < .3 ? T.CROSS : T.STONE;
+  }
+  [[5, 3], [9, 11], [16, 5], [21, 13], [25, 3], [27, 11], [34, 5], [38, 13], [41, 3], [44, 11], [50, 11], [55, 9], [59, 3]].forEach(p => tree(p[0], p[1]));
+  [[7, 13], [19, 3], [36, 11], [58, 13], [3, 9], [46, 5]].forEach(p => tree(p[0], p[1], 'yew'));
+  obj[I(31, 7)] = T.BENCH; obj[I(50, 7)] = T.BENCH;
+  // roads and promenade
+  fill(2, 16, 61, 17, T.ROAD); fill(20, 18, 21, 35, T.ROAD); fill(20, 34, 61, 35, T.ROAD); fill(59, 18, 61, 33, T.PATH);
+  // town
+  fill(22, 18, 58, 33, T.PAVE);
+  const building = (x0, y0, x1, y1, yel) => { for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    let t = T.ROOF; if (y > y1 - 2) t = yel ? T.YWALL : ((x - x0) % 2 ? T.BRICKW : T.BRICK);
+    if (y === y1 && (x - x0) % 4 === 2) t = yel ? T.YDOOR : T.DOOR; obj[I(x, y)] = t; } };
+  building(23, 18, 32, 21); building(35, 18, 45, 20); building(48, 18, 57, 21); building(48, 24, 57, 27); building(48, 30, 57, 33);
+  // Karens Minde
+  for (let y = 23; y <= 33; y++) for (let x = 22; x <= 32; x++) ground[I(x, y)] = mr() < .2 ? T.GRASS2 : T.GRASS;
+  for (let x = 22; x <= 32; x++) if (x !== 27) obj[I(x, 23)] = T.HEDGE;
+  building(25, 25, 29, 27, true); fill(27, 23, 27, 24, T.PATH); fill(27, 28, 27, 33, T.PATH);
+  tree(23, 26); tree(31, 26); tree(23, 31); tree(31, 30); obj[I(25, 29)] = T.FLOWERS; obj[I(29, 29)] = T.FLOWERS; obj[I(29, 32)] = T.BENCH;
+  // Mozarts Plads
+  fill(34, 22, 46, 31, T.COBBLE); fill(41, 29, 44, 30, T.GRASS); fill(36, 29, 38, 30, T.GRASS);
+  [[39, 25, 0], [40, 25, 1], [39, 26, 2], [40, 26, 3]].forEach(p => obj[I(p[0], p[1])] = T['FOUNT' + p[2]]);
+  tree(35, 23); tree(45, 23); tree(35, 30); tree(45, 30); obj[I(38, 23)] = T.BENCH; obj[I(42, 23)] = T.BENCH;
+  [[37, 28], [43, 28], [60, 22], [60, 30], [22, 19], [46, 33], [47, 36], [21, 38]].forEach(p => { obj[I(p[0], p[1])] = T.LAMP; LAMPS.push(p); });
+  obj[I(37, 29)] = T.FLOWERS;
+  // allotments
+  [6, 13].forEach(x => fill(x, 18, x, 36, T.PATH)); [22, 28, 34].forEach(y => fill(2, y, 19, y, T.PATH));
+  const xs = [[2, 5], [7, 12], [14, 19]], ys = [[18, 21], [23, 27], [29, 33], [35, 36]];
+  xs.forEach((xr, a) => ys.forEach((yr, bq) => {
+    const [x0, x1] = xr, [y0, y1] = yr;
+    if (bq < 3) {
+      const hx = x0 + 1 + ((mr() * (x1 - x0 - 1)) | 0); obj[I(hx, y0)] = T['HUT' + ((mr() * 4) | 0)];
+      for (let x = x0; x <= x1; x++) if (x !== hx && mr() < .55) obj[I(x, y0)] = T.HEDGE;
+      fill(x1 - 1, y1 - 1, x1, y1, T.SOIL);
+      for (let n = 0; n < 2; n++) { const fx = x0 + ((mr() * (x1 - x0 + 1)) | 0), fy = y0 + 1 + ((mr() * (y1 - y0)) | 0); if (ground[I(fx, fy)] !== T.SOIL) obj[I(fx, fy)] = T.FLOWERS; }
+    } else { for (let x = x0; x <= x1; x++) if (mr() < .35) obj[I(x, y1)] = T.FLOWERS; }
+  }));
+  for (let x = 2; x <= 19; x++) if (x !== 6 && x !== 13) obj[I(x, 37)] = T.HEDGE;
+  fill(20, 36, 21, 37, T.PATH);
+  // Sydhavnstippen
+  for (let y = 38; y <= 52; y++) for (let x = 2; x <= 44; x++) ground[I(x, y)] = mr() < .18 ? T.MEADOW2 : T.MEADOW;
+  fill(2, 52, 44, 52, T.SAND); fill(2, 40, 2, 52, T.SAND);
+  fill(20, 38, 21, 44, T.PATH); fill(5, 44, 44, 44, T.PATH); fill(30, 44, 30, 51, T.PATH); fill(6, 37, 6, 44, T.PATH); fill(13, 37, 13, 38, T.PATH);
+  [[4, 47], [6, 49], [8, 46], [9, 50], [11, 48], [13, 46], [14, 50], [16, 48]].forEach(p => tree(p[0], p[1], 'birch'));
+  [[16, 40], [17, 40], [16, 41], [24, 40], [25, 40], [25, 41], [36, 47], [37, 47], [37, 48], [41, 49], [10, 41], [11, 41], [3, 42]].forEach(p => obj[I(p[0], p[1])] = T.BUSH);
+  fill(23, 47, 27, 49, T.WATER); obj[I(23, 47)] = T.REED; obj[I(27, 49)] = T.REED; obj[I(27, 47)] = T.REED;
+  fill(34, 39, 42, 41, T.GRASS);
+  for (let x = 33; x <= 43; x++) { obj[I(x, 38)] = T.FENCE; obj[I(x, 42)] = T.FENCE; } for (let y = 39; y <= 41; y++) { obj[I(33, y)] = T.FENCE; obj[I(43, y)] = T.FENCE; }
+  [[28, 39], [42, 46], [19, 49], [34, 50]].forEach(p => tree(p[0], p[1]));
+  obj[I(39, 51)] = T.ROCK; obj[I(18, 51)] = T.ROCK; obj[I(31, 46)] = T.BENCH;
+  for (let x = 8; x <= 12; x++) obj[I(x, 53)] = T.REED; for (let x = 33; x <= 39; x++) obj[I(x, 53)] = T.REED;
+  // Fiskerhavnen
+  fill(45, 36, 61, 52, T.PATH);
+  for (let y = 38; y <= 52; y++) if (y !== 44 && y !== 45) obj[I(45, y)] = T.FENCE;
+  for (let x = 47; x <= 57; x += 2) obj[I(x, 38)] = T['SHED' + ((x >> 1) % 3)];
+  for (let x = 48; x <= 56; x += 2) obj[I(x, 42)] = T['SHED' + ((x >> 1) % 3)];
+  for (let x = 47; x <= 53; x += 2) obj[I(x, 47)] = T['SHED' + ((x >> 1) % 3)];
+  fill(50, 53, 50, 56, T.PLANK); fill(56, 53, 56, 56, T.PLANK); fill(62, 41, 66, 41, T.PLANK); fill(62, 48, 65, 48, T.PLANK);
+  [[51, 55], [55, 54], [64, 42], [63, 47], [49, 54]].forEach(p => obj[I(p[0], p[1])] = T.BOAT);
+  [[58, 55], [66, 24], [47, 55], [68, 50]].forEach(p => obj[I(p[0], p[1])] = T.POLE);
+  [[62, 22], [62, 23], [62, 27], [62, 33], [62, 34], [62, 37]].forEach(p => obj[I(p[0], p[1])] = T.REED);
+  obj[I(58, 50)] = T.BENCH; obj[I(60, 26)] = T.BENCH;
+  // signs
+  [[13, 15, 'kirk'], [19, 29, 'have'], [22, 39, 'tippen'], [46, 37, 'fisker'], [34, 32, 'mozart'], [28, 23, 'karen'], [38, 43, 'sheep']].forEach(s => { obj[I(s[0], s[1])] = T.SIGN; SIGNS[I(s[0], s[1])] = s[2]; });
+}
+
+/* ---------- text ---------- */
+const TXT = {
+en: {teaseB: 'Teaser', tease: 'This is the very first prototype, on a made-up map. The full version, with a truer map of Sydhavn, is in the works.', teaseTitle: 'Teaser · the full version is on its way', backT: 'Workshop', backH: '../workshop',
+  credit: 'A game by <a href="../">Pieter Shiffler Carpentier</a>. Your finds are saved in this browser only.',
+  sub: 'Wander old Sydhavn and log its wildlife', start: 'Press A to start', cont: 'Press A to continue', obs: 'Observe', talk: 'Talk', read: 'Read', sit: 'Sit',
+  focusHelp: 'Press A when the needle is in the bright zone', focus: 'Focus', tries: 'Tries left', away: 'It got away. It will be back.',
+  quizQ: 'Which species is it?', wrong: 'Not quite. Take another look.', isNew: 'New species!', seen: 'Seen', unknown: 'Not found yet', look: 'Look in',
+  dusk: 'at dusk', day: 'by day', a: 'A: continue', back: 'B: back', move: 'move', done: 'You have logged every species in old Sydhavn. Well spotted!',
+  toDusk: 'You rest on the bench until dusk falls.', toDay: 'You rest on the bench until morning.',
+  keys: '<kbd>Arrows</kbd> or <kbd>WASD</kbd> move · <kbd>Z</kbd> / <kbd>Space</kbd> act (A) · <kbd>X</kbd> Artsdex (B) · <kbd>M</kbd> sound · <kbd>L</kbd> language',
+  kind: {bird: 'Bird', mammal: 'Mammal', insect: 'Insect', amphibian: 'Amphibian', plant: 'Plant', fungus: 'Fungus', lichen: 'Lichen'},
+  zone: {kirk: 'Vestre Kirkegård', have: 'The allotments', mozart: 'Mozarts Plads', karen: 'Karens Minde', tippen: 'Sydhavnstippen', fisker: 'Fiskerhavnen', havn: 'Harbour edge', gamle: 'Old Sydhavn'},
+  sign: {kirk: 'Vestre Kirkegård. Old trees and quiet paths.', have: 'The allotments. Mind the vegetables.', tippen: 'Sydhavnstippen. Meadow, scrub and shore.', fisker: 'Fiskerhavnen. Sheds, boats and jetties.', mozart: 'Mozarts Plads.', karen: 'Karens Minde. Culture house and park.', sheep: 'Grazing sheep at work. They keep the giant hogweed down.'},
+  npc: {keeper: ['Old trees, old stones. Squirrels by day, and when it gets dark an owl calls from the big trees.', 'Look closely at the gravestones too. Not every orange patch is rust.'],
+    gardener: ['My flowers are full of bumblebees and butterflies. And the hedgehog comes out at dusk for the slugs.', 'There is something brown and rubbery on the elder in the south hedge. It looks like an ear!'],
+    birder: ['Tippen was a landfill until the 1970s. Now it is the wildest corner of the city.', 'A kestrel hovers over the meadow by day. Come back at dusk for the nightingale and the fox.'],
+    kid: ['The sparrows nick crumbs by the fountain. Mum says a weird white mushroom on the lawn turns into ink!', 'Press B to open your Artsdex.'],
+    angler: ['Swans, coots, and a cormorant drying its wings on a pole. When it gets dark, bats skim the water.'],
+    walker: ['Some animals only come out at dusk. Sit on a bench if you would rather not wait.']}},
+da: {teaseB: 'Teaser', tease: 'Dette er den allerførste prototype, på et opdigtet kort. Den fulde version, med et mere virkeligt kort over Sydhavn, er på vej.', teaseTitle: 'Teaser · den fulde version er på vej', backT: 'Værksted', backH: '../workshop.da',
+  credit: 'Et spil af <a href="../da">Pieter Shiffler Carpentier</a>. Dine fund gemmes kun i denne browser.',
+  sub: 'Gå på opdagelse i det gamle Sydhavn og find dets arter', start: 'Tryk A for at starte', cont: 'Tryk A for at fortsætte', obs: 'Observér', talk: 'Tal', read: 'Læs', sit: 'Sid',
+  focusHelp: 'Tryk A, når nålen er i det lyse felt', focus: 'Fokus', tries: 'Forsøg tilbage', away: 'Den slap væk. Den kommer igen.',
+  quizQ: 'Hvilken art er det?', wrong: 'Ikke helt. Kig en gang til.', isNew: 'Ny art!', seen: 'Set', unknown: 'Ikke fundet endnu', look: 'Led i',
+  dusk: 'i skumringen', day: 'om dagen', a: 'A: videre', back: 'B: tilbage', move: 'flyt', done: 'Du har fundet alle arter i det gamle Sydhavn. Godt set!',
+  toDusk: 'Du hviler på bænken, til skumringen falder på.', toDay: 'Du hviler på bænken, til det bliver morgen.',
+  keys: '<kbd>Piletaster</kbd> eller <kbd>WASD</kbd> gå · <kbd>Z</kbd> / <kbd>Mellemrum</kbd> handling (A) · <kbd>X</kbd> Artsdex (B) · <kbd>M</kbd> lyd · <kbd>L</kbd> sprog',
+  kind: {bird: 'Fugl', mammal: 'Pattedyr', insect: 'Insekt', amphibian: 'Padde', plant: 'Plante', fungus: 'Svamp', lichen: 'Lav'},
+  zone: {kirk: 'Vestre Kirkegård', have: 'Haveforeningen', mozart: 'Mozarts Plads', karen: 'Karens Minde', tippen: 'Sydhavnstippen', fisker: 'Fiskerhavnen', havn: 'Havnekanten', gamle: 'Gamle Sydhavn'},
+  sign: {kirk: 'Vestre Kirkegård. Gamle træer og stille stier.', have: 'Haveforeningen. Pas på grøntsagerne.', tippen: 'Sydhavnstippen. Eng, krat og kyst.', fisker: 'Fiskerhavnen. Skure, både og broer.', mozart: 'Mozarts Plads.', karen: 'Karens Minde. Kulturhus og park.', sheep: 'Græssende får på arbejde. De holder kæmpe-bjørnekloen nede.'},
+  npc: {keeper: ['Gamle træer, gamle sten. Egern om dagen, og når det bliver mørkt, tuder en ugle fra de store træer.', 'Kig også godt på gravstenene. Ikke alle orange pletter er rust.'],
+    gardener: ['Mine blomster er fulde af humlebier og sommerfugle. Og pindsvinet kommer frem i skumringen og tager sneglene.', 'Der sidder noget brunt og gummiagtigt på hylden i den sydlige hæk. Det ligner et øre!'],
+    birder: ['Tippen var losseplads indtil 1970\'erne. Nu er det byens vildeste hjørne.', 'Tårnfalken muser over engen om dagen. Kom igen i skumringen efter nattergalen og ræven.'],
+    kid: ['Spurvene hugger krummer ved springvandet. Min mor siger, at en mærkelig hvid svamp på plænen bliver til blæk!', 'Tryk B for at åbne din Artsdex.'],
+    angler: ['Svaner, blishøns og en skarv, der tørrer vinger på en pæl. Når mørket falder på, jager flagermus lige over vandet.'],
+    walker: ['Nogle dyr kommer kun frem i skumringen. Sæt dig på en bænk, hvis du ikke vil vente.']}}
+};
+let lang = 'en';
+try { if (/\.da(\.html)?$|\/da$/.test(new URL(document.referrer).pathname) || /^da\b/i.test(navigator.language || '')) lang = 'da'; } catch (e) { if (/^da\b/i.test(navigator.language || '')) lang = 'da'; }
+const L = () => TXT[lang];
+
+/* ---------- species ---------- */
+// when: day | dusk | any. move: hop | float | fly | hover | still. far: observed from a distance. high: drawn above treetops. on: sits on a solid tile. hidden: the tile itself is the species.
+const SPECIES = [
+{id:'sparrow',da:'Gråspurv',en:'House sparrow',lat:'Passer domesticus',kind:'bird',when:'day',move:'hop',z:['mozart','gamle'],spots:[[37,24],[47,23],[24,22]],r:1,
+ f:{en:'Lives in noisy flocks close to people and nests under roof tiles. The male wears a black bib.',da:'Lever i larmende flokke tæt på mennesker og yngler under tagsten. Hannen har sort hagesmæk.'}},
+{id:'blackbird',da:'Solsort',en:'Blackbird',lat:'Turdus merula',kind:'bird',when:'any',move:'hop',z:['karen','have','kirk'],spots:[[26,30],[9,25],[17,9]],r:1,
+ f:{en:'The male is black with an orange-yellow bill, the female brown. Sings from rooftops at dusk.',da:'Hannen er sort med orangegult næb, hunnen brun. Synger fra tagryggene i skumringen.'}},
+{id:'magpie',da:'Husskade',en:'Magpie',lat:'Pica pica',kind:'bird',when:'day',move:'hop',z:['mozart','gamle'],spots:[[44,27],[33,16],[52,23]],r:1,
+ f:{en:'Builds a domed nest of sticks high in a tree. One of very few birds that recognise themselves in a mirror.',da:'Bygger en overdækket kvasrede højt i et træ. En af meget få fugle, der kan genkende sig selv i et spejl.'}},
+{id:'swan',da:'Knopsvane',en:'Mute swan',lat:'Cygnus olor',kind:'bird',when:'any',move:'float',far:1,z:['havn','fisker'],spots:[[64,25],[53,55]],r:1,
+ f:{en:'Denmark\'s national bird. The black knob at the base of the bill is largest on the male.',da:'Danmarks nationalfugl. Den sorte knop ved næbroden er størst hos hannen.'}},
+{id:'coot',da:'Blishøne',en:'Coot',lat:'Fulica atra',kind:'bird',when:'any',move:'float',far:1,z:['havn','tippen'],spots:[[64,32],[25,48]],r:1,
+ f:{en:'Black with a white bill and forehead shield. Its toes have lobes instead of webbing.',da:'Sort med hvidt næb og hvid blis i panden. Tæerne har svømmelapper i stedet for svømmehud.'}},
+{id:'heron',da:'Fiskehejre',en:'Grey heron',lat:'Ardea cinerea',kind:'bird',when:'any',move:'still',far:1,z:['tippen'],spots:[[40,53],[13,53]],r:2,
+ f:{en:'Stands motionless in shallow water waiting for fish. Flies with its neck folded into an S.',da:'Står ubevægelig på lavt vand og venter på fisk. Flyver med halsen foldet i et S.'}},
+{id:'cormorant',da:'Skarv',en:'Great cormorant',lat:'Phalacrocorax carbo',kind:'bird',when:'day',move:'still',far:1,z:['havn','fisker'],spots:[[63,30],[67,41]],r:2,
+ f:{en:'Its plumage soaks through when it dives, so it perches with its wings spread to dry.',da:'Fjerdragten bliver gennemblødt, når den dykker, så den sidder med udbredte vinger og tørrer.'}},
+{id:'owl',da:'Natugle',en:'Tawny owl',lat:'Strix aluco',kind:'bird',when:'dusk',move:'still',far:1,high:1,z:['kirk'],spots:[[44,10],[9,10]],r:3,
+ f:{en:'Denmark\'s most common owl. Nests in hollows in old trees and hunts mice by night.',da:'Danmarks almindeligste ugle. Yngler i hule gamle træer og jager mus om natten.'}},
+{id:'nightingale',da:'Nattergal',en:'Thrush nightingale',lat:'Luscinia luscinia',kind:'bird',when:'dusk',move:'still',far:1,high:1,z:['tippen'],spots:[[25,40],[37,47]],r:3,
+ f:{en:'A plain brown bird with a powerful song, heard from dense scrub on nights in May and June.',da:'En uanselig brun fugl med en kraftfuld sang, der høres fra tæt krat på nætter i maj og juni.'}},
+{id:'kestrel',da:'Tårnfalk',en:'Kestrel',lat:'Falco tinnunculus',kind:'bird',when:'day',move:'hover',far:1,high:1,z:['tippen'],spots:[[12,42],[38,46]],r:2,
+ f:{en:'Hovers on the spot over open grassland while it scans for voles.',da:'Muser: står stille i luften over åbent græsland, mens den spejder efter mus.'}},
+{id:'squirrel',da:'Egern',en:'Red squirrel',lat:'Sciurus vulgaris',kind:'mammal',when:'day',move:'hop',z:['kirk'],spots:[[35,5],[26,3]],r:2,
+ f:{en:'Buries nuts and seeds for winter and forgets some of them, which helps trees spread.',da:'Gemmer nødder og frø til vinteren og glemmer nogle af dem, så træerne bliver spredt.'}},
+{id:'hedgehog',da:'Pindsvin',en:'Hedgehog',lat:'Erinaceus europaeus',kind:'mammal',when:'dusk',move:'hop',z:['have'],spots:[[9,30],[16,25]],r:2,
+ f:{en:'Active at night, eating slugs, beetles and worms. An adult carries several thousand spines.',da:'Nataktivt og æder snegle, biller og orme. Et voksent pindsvin har flere tusinde pigge.'}},
+{id:'fox',da:'Ræv',en:'Red fox',lat:'Vulpes vulpes',kind:'mammal',when:'dusk',move:'hop',z:['tippen'],spots:[[33,47],[18,46]],r:3,
+ f:{en:'Thrives in the city. Mostly out at dusk and at night, eating anything from voles to fallen fruit.',da:'Trives i byen. Mest fremme i skumringen og om natten og æder alt fra mus til nedfaldsfrugt.'}},
+{id:'bat',da:'Vandflagermus',en:'Daubenton\'s bat',lat:'Myotis daubentonii',kind:'mammal',when:'dusk',move:'fly',far:1,high:1,z:['havn','tippen'],spots:[[63,28],[25,48]],r:3,
+ f:{en:'Hunts low over calm water and scoops insects off the surface with its large feet.',da:'Jager lavt over stille vand og fanger insekter på overfladen med sine store fødder.'}},
+{id:'bumblebee',da:'Mørk jordhumle',en:'Buff-tailed bumblebee',lat:'Bombus terrestris',kind:'insect',when:'day',move:'fly',z:['have'],spots:[[4,24],[16,31]],r:1,
+ f:{en:'The queen is among the first bumblebees on the wing in spring. Nests underground, often in an old mouse hole.',da:'Dronningen er blandt de første humlebier på vingerne om foråret. Boet ligger under jorden, ofte i et gammelt musehul.'}},
+{id:'admiral',da:'Admiral',en:'Red admiral',lat:'Vanessa atalanta',kind:'insect',when:'day',move:'fly',z:['have','karen'],spots:[[10,20],[24,32]],r:2,
+ f:{en:'A migrant that arrives from the south each year. In autumn it feeds on rotting fruit and ivy flowers.',da:'En trækgæst, der hvert år kommer sydfra. Om efteråret suger den på rådden frugt og vedbendblomster.'}},
+{id:'ladybird',da:'Syvplettet mariehøne',en:'Seven-spot ladybird',lat:'Coccinella septempunctata',kind:'insect',when:'day',move:'still',z:['tippen'],spots:[[27,42],[8,40]],r:1,
+ f:{en:'Both adults and larvae eat aphids. A single larva eats hundreds before it pupates.',da:'Både voksne og larver æder bladlus. En enkelt larve æder flere hundrede, før den forpupper sig.'}},
+{id:'dragonfly',da:'Blå mosaikguldsmed',en:'Southern hawker',lat:'Aeshna cyanea',kind:'insect',when:'day',move:'fly',far:1,z:['tippen','kirk'],spots:[[22,48],[54,7]],r:2,
+ f:{en:'A large, inquisitive dragonfly that often flies right up to people. The larva lives in ponds for a couple of years.',da:'En stor og nysgerrig guldsmed, der ofte flyver helt hen til mennesker. Larven lever et par år i vandhuller.'}},
+{id:'toad',da:'Grønbroget tudse',en:'Green toad',lat:'Bufotes viridis',kind:'amphibian',when:'dusk',move:'hop',z:['tippen'],spots:[[28,48],[22,50]],r:3,
+ f:{en:'A rare, protected toad with green blotches. It breeds in shallow, sunlit pools near the coast.',da:'En sjælden og fredet tudse med grønne pletter. Den yngler i lavvandede, solbeskinnede vandhuller nær kysten.'}},
+{id:'birch',da:'Vortebirk',en:'Silver birch',lat:'Betula pendula',kind:'plant',when:'any',move:'still',on:1,hidden:1,z:['tippen'],spots:[[8,46],[13,46]],
+ c:{en:'White bark with black cracks and drooping twigs.',da:'Hvid bark med sorte sprækker og hængende kviste.'},
+ f:{en:'A pioneer tree that quickly colonises open ground, like the old landfill at Tippen.',da:'Et pionertræ, der hurtigt indtager åben jord, som den gamle losseplads på Tippen.'}},
+{id:'reed',da:'Tagrør',en:'Common reed',lat:'Phragmites australis',kind:'plant',when:'any',move:'still',on:1,hidden:1,z:['tippen','havn'],spots:[[10,53],[35,53],[62,23]],
+ c:{en:'Very tall grass with feathery plumes, standing in water.',da:'Meget højt græs med fjeragtige toppe, der står i vand.'},
+ f:{en:'Denmark\'s tallest grass. Reed beds shelter nesting birds, and reeds are cut for thatched roofs.',da:'Danmarks højeste græs. Rørskove giver ly til ynglefugle, og rørene høstes til stråtage.'}},
+{id:'willowherb',da:'Gederams',en:'Rosebay willowherb',lat:'Chamaenerion angustifolium',kind:'plant',when:'any',move:'still',z:['tippen'],spots:[[15,43],[35,45],[26,38]],
+ c:{en:'A tall spike of pink flowers on open, disturbed ground.',da:'Et højt aks af lyserøde blomster på åben, forstyrret jord.'},
+ f:{en:'Its fluffy seeds travel far on the wind, so it is quick to arrive on bare ground.',da:'De dunede frø flyver langt med vinden, så den er hurtig til at indfinde sig på bar jord.'}},
+{id:'hogweed',da:'Kæmpe-bjørneklo',en:'Giant hogweed',lat:'Heracleum mantegazzianum',kind:'plant',when:'any',move:'still',z:['tippen'],spots:[[32,40],[43,43]],
+ c:{en:'Huge white umbels, taller than you are. Do not touch.',da:'Kæmpestore hvide skærme, højere end dig selv. Rør den ikke.'},
+ f:{en:'An invasive plant up to three metres tall. The sap burns skin in sunlight. Grazing sheep keep it down.',da:'En invasiv plante på op til tre meter. Saften ætser huden i sollys. Græssende får holder den nede.'}},
+{id:'nettle',da:'Stor nælde',en:'Stinging nettle',lat:'Urtica dioica',kind:'plant',when:'any',move:'still',z:['karen','have','tippen'],spots:[[22,33],[3,36],[40,51]],
+ c:{en:'Toothed leaves in opposite pairs, covered in stinging hairs.',da:'Savtakkede, modsatte blade dækket af brændhår.'},
+ f:{en:'Food plant for the caterpillars of red admiral, peacock and small tortoiseshell.',da:'Foderplante for larverne af admiral, dagpåfugleøje og nældens takvinge.'}},
+{id:'flyagaric',da:'Rød fluesvamp',en:'Fly agaric',lat:'Amanita muscaria',kind:'fungus',when:'any',move:'still',z:['tippen'],spots:[[7,47],[12,49]],
+ c:{en:'Red cap with white warts, growing under birch.',da:'Rød hat med hvide skæl, vokser under birk.'},
+ f:{en:'Poisonous. It lives in partnership with tree roots, very often birch.',da:'Giftig. Den lever i samliv med træers rødder, meget ofte birk.'}},
+{id:'polypore',da:'Birkeporesvamp',en:'Birch polypore',lat:'Fomitopsis betulina',kind:'fungus',when:'any',move:'still',on:1,z:['tippen'],spots:[[11,48],[4,47]],
+ c:{en:'A pale, rounded bracket on a birch trunk.',da:'En bleg, afrundet konsol på en birkestamme.'},
+ f:{en:'Grows only on birch. Ötzi the Iceman carried pieces of it with him 5,300 years ago.',da:'Vokser kun på birk. Ismanden Ötzi bar stykker af den med sig for 5.300 år siden.'}},
+{id:'jellyear',da:'Judasøre',en:'Jelly ear',lat:'Auricularia auricula-judae',kind:'fungus',when:'any',move:'still',on:1,z:['have','karen'],spots:[[9,37],[30,23]],
+ c:{en:'Brown, rubbery and ear-shaped, on an elder branch.',da:'Brun, gummiagtig og øreformet, på en hyldegren.'},
+ f:{en:'Grows mostly on elder. It shrivels up in dry weather and swells again when it rains.',da:'Vokser mest på hyld. Den skrumper ind i tørvejr og svulmer op igen, når det regner.'}},
+{id:'inkcap',da:'Stor parykhat',en:'Shaggy ink cap',lat:'Coprinus comatus',kind:'fungus',when:'any',move:'still',z:['mozart','gamle'],spots:[[42,30],[33,36]],
+ c:{en:'A tall, white, shaggy cap that drips black ink.',da:'En høj, hvid, skællet hat, der drypper af sort blæk.'},
+ f:{en:'Comes up on lawns and roadsides. The cap dissolves into black ink within a day or two.',da:'Skyder op på plæner og i vejkanter. Hatten opløses til sort blæk i løbet af et døgn eller to.'}},
+{id:'sulphur',da:'Svovlporesvamp',en:'Chicken of the woods',lat:'Laetiporus sulphureus',kind:'fungus',when:'any',move:'still',on:1,z:['kirk'],spots:[[41,3],[27,11]],
+ c:{en:'Bright sulphur-yellow shelves on an old trunk.',da:'Kraftigt svovlgule hylder på en gammel stamme.'},
+ f:{en:'Grows on old oaks, willows and cherries, where it causes brown rot in the heartwood.',da:'Vokser på gamle ege, pile og kirsebær, hvor den giver brunmuld i kerneveddet.'}},
+{id:'lichen',da:'Almindelig væggelav',en:'Common orange lichen',lat:'Xanthoria parietina',kind:'lichen',when:'any',move:'still',on:1,z:['kirk'],spots:[[39,10],[15,6]],
+ c:{en:'An orange-yellow leafy crust on stone.',da:'En orangegul, bladagtig skorpe på sten.'},
+ f:{en:'A fungus and an alga living together. It turns brighter orange in full sun and thrives where there is plenty of nitrogen.',da:'En svamp og en alge, der lever sammen. Den bliver mere orange i fuld sol og trives, hvor der er meget kvælstof.'}}
+];
+const SPI = {}; SPECIES.forEach((s, i) => { s.n = i; SPI[s.id] = s; });
+const isQuiz = s => s.kind === 'plant' || s.kind === 'fungus' || s.kind === 'lichen';
+const sname = s => s[lang];
+
+/* ---------- world state ---------- */
+buildMap();
+const ents = [];
+SPECIES.forEach(s => s.spots.forEach((p, i) => {
+  if (!s.on) { obj[I(p[0], p[1])] = 0; if (!s.high) over[I(p[0], p[1])] = 0; }
+  if (s.id === 'lichen') obj[I(p[0], p[1])] = T.STONE;
+  ents.push({s, hx: p[0] * 16, hy: p[1] * 16, x: p[0] * 16, y: p[1] * 16, t: (i * 97 + s.n * 31) % 200, ph: Math.random() * 6.28, back: 0, tx: 0, ty: 0, flip: false});
+}));
+const NPCS = [
+  {id: 'keeper', x: 29, y: 9, sw: {G: 'd', D: 'k', y: 'n'}}, {id: 'gardener', x: 12, y: 23, sw: {G: 't', D: 'b', y: 'G'}},
+  {id: 'birder', x: 22, y: 45, sw: {G: 'D', y: 'o'}}, {id: 'kid', x: 41, y: 27, sw: {G: 'r', D: 'e', y: 'c', n: 'u'}},
+  {id: 'angler', x: 56, y: 56, sw: {G: 'y', D: 'o', y: 'u'}}, {id: 'walker', x: 60, y: 27, sw: {G: 'v', D: 'v', y: 'p'}}
+];
+const npcAt = {};
+NPCS.forEach(n => { n.spr = npcSpr(n.sw); obj[I(n.x, n.y)] = 0; npcAt[I(n.x, n.y)] = n; });
+const sheep = [0, 1, 2, 3].map(i => ({x: (35 + i * 2) * 16, y: (39 + i % 2) * 16 + 4, vx: 0, t: i * 50, flip: i % 2 === 0}));
+const solidAt = (tx, ty) => tx < 0 || ty < 0 || tx >= MW || ty >= MH || TILE[ground[I(tx, ty)]].solid || (obj[I(tx, ty)] && TILE[obj[I(tx, ty)]].solid) || !!npcAt[I(tx, ty)];
+
+const DAY = 170, CYCLE = 260, FADE = 6;
+const G = {state: 'title', px: 40 * 16, py: 28 * 16, dir: 'down', walk: 0, clock: 0, tick: 0, dex: {}, zone: '', zoneT: 0, target: null,
+  dlg: null, enc: null, quiz: null, card: null, dexCur: 0, muted: false, flash: 0, doneShown: false};
+const isDusk = () => (G.clock % CYCLE) >= DAY;
+function duskK() { const p = G.clock % CYCLE; if (p < DAY - FADE) return 0; if (p < DAY) return (p - (DAY - FADE)) / FADE; if (p < CYCLE - FADE) return 1; return (CYCLE - p) / FADE; }
+const dexCount = () => Object.keys(G.dex).length;
+
+function save() { try { localStorage.setItem('sydhavn-artsdex-teaser-v1', JSON.stringify({dex: G.dex, px: G.px, py: G.py, clock: G.clock, lang, muted: G.muted, done: G.doneShown})); } catch (e) {} }
+function load() { try { const d = JSON.parse(localStorage.getItem('sydhavn-artsdex-teaser-v1') || 'null'); if (!d) return;
+  for (const k in d.dex || {}) if (SPI[k]) G.dex[k] = d.dex[k];
+  if (typeof d.px === 'number' && !boxHits(d.px, d.py)) { G.px = d.px; G.py = d.py; }
+  G.clock = +d.clock || 0; if (TXT[d.lang]) lang = d.lang; G.muted = !!d.muted; G.doneShown = !!d.done; } catch (e) {} }
+
+/* ---------- audio ---------- */
+let AC = null, master = null, nextT = 0, step = 0;
+const MEL = [72,0,76,79,76,0,74,72, 69,0,72,76,74,0,0,0, 77,0,76,74,72,0,74,76, 74,0,71,67,72,0,0,0];
+const BASS = [48,55,48,55, 45,52,45,52, 41,48,41,48, 43,50,48,55];
+const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+function audioInit() { if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
+  try { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = G.muted ? 0 : 1; master.connect(AC.destination); nextT = AC.currentTime + .1; } catch (e) { AC = null; } }
+function tone(f, t, dur, type, vol) { if (!AC) return; const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0008, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + .02); }
+function music() { if (!AC || AC.state !== 'running') return; const dk = isDusk(), spb = dk ? .3 : .22;
+  if (nextT < AC.currentTime) nextT = AC.currentTime + .05;
+  while (nextT < AC.currentTime + .25) { const i = step % 32; let m = MEL[i];
+    if (m) { if (dk && (m === 76 || m === 71)) m--; tone(mtof(m), nextT, spb * 1.7, dk ? 'triangle' : 'square', dk ? .09 : .035); }
+    if (i % 2 === 0) tone(mtof(BASS[i >> 1]), nextT, spb * 1.9, 'triangle', .1);
+    nextT += spb; step++; } }
+function sfx(k) { if (!AC || AC.state !== 'running') return; const t = AC.currentTime;
+  if (k === 'blip') tone(880, t, .06, 'square', .05);
+  else if (k === 'hit') { tone(660, t, .08, 'square', .07); tone(990, t + .07, .12, 'square', .07); }
+  else if (k === 'miss') { tone(220, t, .18, 'sawtooth', .06); tone(165, t + .1, .22, 'sawtooth', .06); }
+  else if (k === 'new') [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, t + i * .09, .22, 'square', .07)); }
+function setMuted(m) { G.muted = m; if (master) master.gain.value = m ? 0 : 1; document.getElementById('btnSound').textContent = m ? '♪ off' : '♪ on'; save(); }
+
+/* ---------- input ---------- */
+const down = {}, pressed = {};
+const KEYMAP = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right',
+  z: 'a', Z: 'a', ' ': 'a', Enter: 'a', x: 'b', X: 'b', Escape: 'b'};
+function setKey(k, v) { if (v && !down[k]) pressed[k] = true; down[k] = v; if (v) audioInit(); }
+window.addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'm' || e.key === 'M') { audioInit(); setMuted(!G.muted); return; }
+  if (e.key === 'l' || e.key === 'L') { setLang(lang === 'en' ? 'da' : 'en'); return; }
+  const k = KEYMAP[e.key]; if (!k) return; if (e.target && e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
+  e.preventDefault(); setKey(k, true); });
+window.addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) setKey(k, false); });
+window.addEventListener('blur', () => { for (const k in down) down[k] = false; });
+document.querySelectorAll('.ab button').forEach(bn => { const k = bn.dataset.k;
+  const on = e => { e.preventDefault(); bn.classList.add('on'); setKey(k, true); try { bn.setPointerCapture(e.pointerId); } catch (_) {} };
+  const off = e => { e.preventDefault(); bn.classList.remove('on'); setKey(k, false); };
+  bn.addEventListener('pointerdown', on); bn.addEventListener('pointerup', off); bn.addEventListener('pointercancel', off); bn.addEventListener('lostpointercapture', off);
+  bn.addEventListener('contextmenu', e => e.preventDefault()); });
+{ // d-pad: one touch surface, so a thumb can slide between directions
+  const dp = document.querySelector('.dpad'); let id = null;
+  const apply = st => { for (const k of ['up', 'down', 'left', 'right']) { setKey(k, !!st[k]); dp.querySelector('[data-k=' + k + ']').classList.toggle('on', !!st[k]); } };
+  const read = e => { const r = dp.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, st = {};
+    if (Math.hypot(x, y) > 12) { const o = Math.round(Math.atan2(y, x) / (Math.PI / 4)); if (o >= -1 && o <= 1) st.right = 1; if (Math.abs(o) >= 3) st.left = 1; if (o >= 1 && o <= 3) st.down = 1; if (o <= -1 && o >= -3) st.up = 1; } apply(st); };
+  dp.addEventListener('pointerdown', e => { e.preventDefault(); id = e.pointerId; try { dp.setPointerCapture(id); } catch (_) {} read(e); });
+  dp.addEventListener('pointermove', e => { if (e.pointerId === id) read(e); });
+  const end = e => { if (e.pointerId === id) { id = null; apply({}); } };
+  dp.addEventListener('pointerup', end); dp.addEventListener('pointercancel', end); dp.addEventListener('lostpointercapture', end);
+  dp.addEventListener('contextmenu', e => e.preventDefault());
+}
+cv.addEventListener('pointerdown', () => { audioInit(); if (G.state !== 'play') pressed.a = true; });
+window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { document.getElementById('pad').style.display = 'flex'; document.getElementById('keys').style.display = 'none'; } }, true);
+document.getElementById('btnSound').addEventListener('click', () => { audioInit(); setMuted(!G.muted); });
+document.getElementById('btnLang').addEventListener('click', () => setLang(lang === 'en' ? 'da' : 'en'));
+function setLang(l) { lang = l; document.getElementById('btnLang').textContent = l === 'en' ? 'DA' : 'EN'; document.getElementById('keys').innerHTML = L().keys; document.documentElement.lang = l;
+  document.getElementById('tease').innerHTML = '<b>' + L().teaseB + '</b>' + L().tease; document.getElementById('credit').innerHTML = L().credit;
+  document.getElementById('backT').textContent = L().backT; document.getElementById('back').setAttribute('href', L().backH); save(); }
+
+/* ---------- logic ---------- */
+function boxHits(px, py) { const x0 = px + 3, x1 = px + 12, y0 = py + 9, y1 = py + 15;
+  for (const [x, y] of [[x0, y0], [x1, y0], [x0, y1], [x1, y1]]) if (solidAt(Math.floor(x / 16), Math.floor(y / 16))) return true; return false; }
+function entActive(e) { return (e.s.when === 'any' || (e.s.when === 'dusk') === isDusk()) && G.clock >= e.back; }
+function findTarget() {
+  const cx = G.px + 8, cy = G.py + 11; const dv = {up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0]}[G.dir];
+  const tx = Math.floor((cx + dv[0] * 13) / 16), ty = Math.floor((cy + dv[1] * 12) / 16);
+  if (tx >= 0 && ty >= 0 && tx < MW && ty < MH) { const i = I(tx, ty);
+    if (npcAt[i]) return {type: 'npc', npc: npcAt[i], x: tx * 16 + 8, y: ty * 16};
+    if (obj[i] === T.SIGN) return {type: 'sign', key: SIGNS[i], x: tx * 16 + 8, y: ty * 16};
+    if (obj[i] === T.BENCH) return {type: 'bench', x: tx * 16 + 8, y: ty * 16}; }
+  let best = null, bd = 1e9;
+  for (const e of ents) { if (!entActive(e)) continue; const d = Math.hypot(e.x + 8 - cx, e.y + 8 - cy); const rr = e.s.far ? 58 : 27;
+    const w = d - (G.dex[e.s.id] ? 0 : 12); if (d <= rr && w < bd) { bd = w; best = e; } }
+  return best ? {type: 'ent', ent: best, x: best.x + 8, y: best.y} : null;
+}
+function say(pages, then) { G.dlg = {pages: pages.slice(), i: 0, then}; G.state = 'dialog'; }
+function logSpecies(s, ent) { const isNew = !G.dex[s.id]; G.dex[s.id] = (G.dex[s.id] || 0) + 1; if (ent) ent.back = G.clock + (ent.s.move === 'still' ? 0 : 25);
+  G.card = {s, isNew, t: 0}; G.state = 'card'; sfx(isNew ? 'new' : 'hit'); save(); }
+function act() {
+  const tg = G.target; if (!tg) return; sfx('blip');
+  if (tg.type === 'npc') return say(L().npc[tg.npc.id]);
+  if (tg.type === 'sign') return say([L().sign[tg.key]]);
+  if (tg.type === 'bench') { const dk = isDusk(); return say([dk ? L().toDay : L().toDusk], () => { const base = Math.floor(G.clock / CYCLE) * CYCLE; G.clock = dk ? base + CYCLE : base + DAY; }); }
+  const s = tg.ent.s;
+  if (G.dex[s.id]) return logSpecies(s, tg.ent);
+  if (isQuiz(s)) { const pool = SPECIES.filter(o => o !== s && isQuiz(o) && (o.kind === s.kind || (s.kind === 'lichen' && o.kind === 'fungus') || (o.kind === 'lichen' && s.kind === 'fungus')));
+    const opts = [s]; while (opts.length < 3 && pool.length) opts.push(pool.splice((Math.random() * pool.length) | 0, 1)[0]);
+    opts.sort(() => Math.random() - .5); G.quiz = {s, ent: tg.ent, opts, cur: 0}; G.state = 'quiz'; }
+  else { const r = s.r || 1; G.enc = {s, ent: tg.ent, hits: 0, miss: 0, t: Math.random() * 3, zw: [.3, .23, .17][r - 1], zs: .2 + Math.random() * .5, sp: [.9, 1.15, 1.45][r - 1], fx: 0, hold: 0}; G.state = 'enc'; }
+}
+function needle(e) { const p = (e.t * e.sp) % 2; return p < 1 ? p : 2 - p; }
+function update() {
+  G.tick++;
+  if (G.state === 'title') { if (pressed.a) { G.state = 'play'; sfx('blip'); G.zone = ''; } return; }
+  if (G.state === 'dialog') { if (pressed.a || pressed.b) { sfx('blip'); G.dlg.i++; if (G.dlg.i >= G.dlg.pages.length) { const th = G.dlg.then; G.dlg = null; G.state = 'play'; if (th) th(); } } return; }
+  if (G.state === 'card') { G.card.t++; if ((pressed.a || pressed.b) && G.card.t > 20) { G.card = null; G.state = 'play';
+      if (dexCount() === SPECIES.length && !G.doneShown) { G.doneShown = true; save(); say([L().done]); } } return; }
+  if (G.state === 'dex') { const n = SPECIES.length; if (pressed.b) { G.state = 'play'; sfx('blip'); return; }
+    let c = G.dexCur; if (pressed.left) c = (c + n - 1) % n; if (pressed.right) c = (c + 1) % n; if (pressed.up) c = (c + n - 6) % n; if (pressed.down) c = (c + 6) % n;
+    if (c !== G.dexCur) { G.dexCur = c; sfx('blip'); } return; }
+  if (G.state === 'quiz') { const q = G.quiz; if (pressed.up) { q.cur = (q.cur + 2) % 3; sfx('blip'); } if (pressed.down) { q.cur = (q.cur + 1) % 3; sfx('blip'); }
+    if (pressed.b) { G.quiz = null; G.state = 'play'; return; }
+    if (pressed.a) { if (q.opts[q.cur] === q.s) { G.quiz = null; logSpecies(q.s, q.ent); } else { sfx('miss'); G.quiz = null; say([L().wrong]); } } return; }
+  if (G.state === 'enc') { const e = G.enc; if (e.hold > 0) { e.hold--; if (e.hold === 0) { if (e.hits >= 2) { G.enc = null; logSpecies(e.s, e.ent); } else if (e.miss >= 3) { e.ent.back = G.clock + 20; G.enc = null; say([L().away]); } } return; }
+    e.t += 1 / 60; if (e.fx > 0) e.fx--;
+    if (pressed.b) { G.enc = null; G.state = 'play'; return; }
+    if (pressed.a) { const p = needle(e); if (p >= e.zs && p <= e.zs + e.zw) { e.hits++; e.fx = 14; e.good = true; sfx('hit'); e.zs = .08 + Math.random() * (.84 - e.zw); } else { e.miss++; e.fx = 14; e.good = false; sfx('miss'); }
+      if (e.hits >= 2 || e.miss >= 3) e.hold = 28; } return; }
+  // play
+  G.clock += 1 / 60;
+  let dx = (down.right ? 1 : 0) - (down.left ? 1 : 0), dy = (down.down ? 1 : 0) - (down.up ? 1 : 0);
+  if (dx || dy) { const sp = (dx && dy) ? .92 : 1.3;
+    if (dx) { G.dir = dx > 0 ? 'right' : 'left'; } if (dy && !dx) { G.dir = dy > 0 ? 'down' : 'up'; }
+    if (dx && !boxHits(G.px + dx * sp, G.py)) G.px += dx * sp; if (dy && !boxHits(G.px, G.py + dy * sp)) G.py += dy * sp; G.walk++; } else G.walk = 0;
+  const z = zoneAt(Math.floor((G.px + 8) / 16), Math.floor((G.py + 12) / 16)); if (z !== G.zone) { G.zone = z; G.zoneT = 170; } if (G.zoneT > 0) G.zoneT--;
+  for (const e of ents) { e.t++; const m = e.s.move;
+    if (m === 'hop') { if (e.t % 90 === 0) { e.tx = e.hx + (Math.random() * 14 - 7); e.ty = e.hy + (Math.random() * 10 - 5); e.flip = e.tx < e.x; } e.x += (e.tx ? Math.sign(e.tx - e.x) * Math.min(.4, Math.abs(e.tx - e.x)) : 0); e.y += (e.ty ? Math.sign(e.ty - e.y) * Math.min(.4, Math.abs(e.ty - e.y)) : 0); }
+    else if (m === 'float') { e.x = e.hx + Math.sin(e.t / 140 + e.ph) * 10; e.flip = Math.cos(e.t / 140 + e.ph) < 0; }
+    else if (m === 'fly') { const a = e.s.far ? 22 : 9; e.x = e.hx + Math.sin(e.t / 37 + e.ph) * a; e.y = e.hy + Math.sin(e.t / 23 + e.ph * 2) * a * .6; e.flip = Math.cos(e.t / 37 + e.ph) < 0; }
+    else if (m === 'hover') { e.x = e.hx + Math.sin(e.t / 200 + e.ph) * 18; e.y = e.hy + Math.sin(e.t / 9) * 1.2; } }
+  for (const s of sheep) { s.t++; if (s.t % 160 === 0) { s.vx = [-.2, 0, 0, .2][(Math.random() * 4) | 0]; if (s.vx) s.flip = s.vx < 0; } s.x = Math.max(34 * 16, Math.min(41 * 16 + 6, s.x + s.vx)); }
+  G.target = findTarget();
+  if (pressed.a) act(); else if (pressed.b) { G.state = 'dex'; sfx('blip'); }
+  if (G.tick % 300 === 0) save();
+}
+function zoneAt(tx, ty) { if (ty < 16) return 'kirk'; if (tx < 20 && ty >= 18 && ty <= 37) return 'have'; if (tx >= 34 && tx <= 46 && ty >= 22 && ty <= 31) return 'mozart';
+  if (tx >= 22 && tx <= 32 && ty >= 23 && ty <= 33) return 'karen'; if (ty >= 38 && tx < 45) return 'tippen'; if (ty >= 36 && tx >= 45) return 'fisker'; if (tx >= 58 && ty >= 18) return 'havn'; return 'gamle'; }
+
+/* ---------- drawing ---------- */
+const tileAt = (c, id, x, y) => c.drawImage(atlas, (id % 16) * 16, ((id / 16) | 0) * 16, 16, 16, x, y, 16, 16);
+function sprAt(c, sp, x, y, flip) { x = Math.round(x); y = Math.round(y); if (flip) { c.save(); c.translate(x + sp.width, y); c.scale(-1, 1); c.drawImage(sp, 0, 0); c.restore(); } else c.drawImage(sp, x, y); }
+let camX = 0, camY = 0;
+function drawWorld() {
+  camX = Math.round(Math.max(0, Math.min(MW * 16 - VW, G.px + 8 - VW / 2))); camY = Math.round(Math.max(0, Math.min(MH * 16 - VH, G.py + 8 - VH / 2)));
+  const x0 = camX >> 4, y0 = camY >> 4, wf = (G.tick >> 5) & 1;
+  for (let ty = y0; ty <= y0 + 13 && ty < MH; ty++) for (let tx = x0; tx <= x0 + 15 && tx < MW; tx++) { let g = ground[I(tx, ty)]; if (g === T.WATER && wf) g = T.WATER2; tileAt(bx, g, tx * 16 - camX, ty * 16 - camY); const o = obj[I(tx, ty)]; if (o) tileAt(bx, o, tx * 16 - camX, ty * 16 - camY); }
+  const list = [];
+  for (const e of ents) { if (!entActive(e) || e.s.hidden || e.s.high) continue; list.push({y: e.y + 16, e}); }
+  for (const n of NPCS) list.push({y: n.y * 16 + 16, n}); for (const s of sheep) list.push({y: s.y + 12, s});
+  list.push({y: G.py + 16, p: 1}); list.sort((a, b) => a.y - b.y);
+  for (const it of list) {
+    if (it.e) { const e = it.e, sp = SP[e.s.id]; const bob = (e.s.move === 'hop' && (e.t % 90) < 12) ? -1 : 0; sprAt(bx, sp, e.x + 8 - sp.width / 2 - camX, e.y + 16 - sp.height + bob - camY, e.flip); }
+    else if (it.n) sprAt(bx, it.n.spr, it.n.x * 16 + 2 - camX, it.n.y * 16 + 1 - camY, false);
+    else if (it.s) sprAt(bx, SP.sheep, it.s.x - camX, it.s.y - camY, it.s.flip);
+    else { const fr = G.walk ? ((G.walk >> 3) & 3) : 0; const set = G.dir === 'down' ? PLY.down : G.dir === 'up' ? PLY.up : PLY.side; bx.fillStyle = 'rgba(20,30,20,.25)'; bx.fillRect(Math.round(G.px) + 3 - camX, Math.round(G.py) + 14 - camY, 10, 2); sprAt(bx, set[fr], G.px + 2 - camX, G.py + 1 - camY, G.dir === 'left'); }
+  }
+  for (let ty = y0; ty <= y0 + 13 && ty < MH; ty++) for (let tx = x0; tx <= x0 + 15 && tx < MW; tx++) { const o = over[I(tx, ty)]; if (o) tileAt(bx, o, tx * 16 - camX, ty * 16 - camY); }
+  for (const e of ents) { if (!entActive(e)) continue;
+    if (e.s.high) { const sp = SP[e.s.id]; sprAt(bx, sp, e.x + 8 - sp.width / 2 - camX, e.y + 15 - sp.height - camY, e.flip); }
+    else if (e.s.hidden && !G.dex[e.s.id] && ((G.tick + e.t) % 70) < 30) { const k = ((G.tick + e.t) % 70) < 15 ? 1 : 2; bx.fillStyle = '#fff8c8'; const sx = e.x + 8 - camX, sy = e.y + 4 - camY; bx.fillRect(sx, sy - k, 1, 2 * k + 1); bx.fillRect(sx - k, sy, 2 * k + 1, 1); } }
+  const k = duskK();
+  if (k > 0) { bx.save(); bx.globalCompositeOperation = 'multiply'; bx.globalAlpha = k; bx.fillStyle = '#6f78c4'; bx.fillRect(0, 0, VW, VH); bx.restore();
+    bx.save(); bx.globalCompositeOperation = 'lighter'; for (const p of LAMPS) { const lx = p[0] * 16 + 8 - camX, ly = p[1] * 16 + 4 - camY; if (lx < -40 || ly < -40 || lx > VW + 40 || ly > VH + 40) continue;
+      const gr = bx.createRadialGradient(lx, ly, 1, lx, ly, 34); gr.addColorStop(0, `rgba(255,214,120,${.55 * k})`); gr.addColorStop(1, 'rgba(255,214,120,0)'); bx.fillStyle = gr; bx.fillRect(lx - 34, ly - 34, 68, 68); } bx.restore(); }
+}
+function txt(s, x, y, size, col, font = FB, align = 'left', wt = '') { ctx.font = `${wt} ${size}px ${font}`; ctx.textAlign = align; ctx.textBaseline = 'top'; ctx.fillStyle = col; ctx.fillText(s, x, y); }
+function wrap(s, w, size, font = FB) { ctx.font = `${size}px ${font}`; const out = []; let line = ''; for (const word of s.split(' ')) { const t = line ? line + ' ' + word : word; if (ctx.measureText(t).width > w && line) { out.push(line); line = word; } else line = t; } if (line) out.push(line); return out; }
+function panel(x, y, w, h, fillc = '#141a36') { ctx.fillStyle = '#f1ead2'; ctx.fillRect(x, y, w, h); ctx.fillStyle = '#10152b'; ctx.fillRect(x + 3, y + 3, w - 6, h - 6); ctx.fillStyle = fillc; ctx.fillRect(x + 6, y + 6, w - 12, h - 12); }
+function big(sp, cx, cy, sc, flip) { ctx.save(); ctx.imageSmoothingEnabled = false; ctx.translate(Math.round(cx - sp.width * sc / 2), Math.round(cy - sp.height * sc / 2)); if (flip) { ctx.translate(sp.width * sc, 0); ctx.scale(-1, 1); } ctx.drawImage(sp, 0, 0, sp.width * sc, sp.height * sc); ctx.restore(); }
+function sunMoon(x, y, dk) { ctx.fillStyle = dk ? '#dfe4ff' : '#f3c63f'; ctx.fillRect(x + 3, y, 12, 18); ctx.fillRect(x, y + 3, 18, 12); if (dk) { ctx.fillStyle = '#10152b'; ctx.fillRect(x + 9, y, 9, 12); ctx.fillRect(x + 6, y + 3, 6, 6); } }
+function hud() {
+  ctx.fillStyle = 'rgba(16,21,43,.82)'; ctx.fillRect(0, 0, 720, 36);
+  txt(L().zone[G.zone] || '', 12, 5, 26, '#f1ead2'); const n = String(dexCount()).padStart(2, '0') + '/' + SPECIES.length;
+  txt(n, 672, 5, 26, '#8fc45a', FB, 'right'); sunMoon(686, 9, isDusk());
+  if (G.zoneT > 0) { const a = Math.min(1, G.zoneT / 30, (170 - G.zoneT) / 12); ctx.globalAlpha = Math.max(0, a); const nm = L().zone[G.zone]; ctx.font = `700 34px ${FD}`; const w = ctx.measureText(nm).width + 48;
+    ctx.fillStyle = '#10152b'; ctx.fillRect(360 - w / 2, 64, w, 54); ctx.fillStyle = '#8fc45a'; ctx.fillRect(360 - w / 2, 114, w, 4); txt(nm, 360, 72, 34, '#f1ead2', FD, 'center', '700'); ctx.globalAlpha = 1; }
+  const tg = G.target; if (tg && G.state === 'play') { const sx = (tg.x - camX) * S, sy = (tg.y - camY) * S - 34 + Math.sin(G.tick / 8) * 3;
+    const known = tg.type === 'ent' && G.dex[tg.ent.s.id]; ctx.fillStyle = '#f1ead2'; ctx.fillRect(sx - 15, sy - 3, 30, 30); ctx.fillRect(sx - 4, sy + 27, 8, 5); ctx.fillStyle = '#10152b'; ctx.fillRect(sx - 12, sy, 24, 24);
+    txt(tg.type !== 'ent' ? '…' : known ? '✓' : '?', sx, sy - 2, 28, known ? '#8fc45a' : '#f3c63f', FB, 'center');
+    const lab = tg.type === 'npc' ? L().talk : tg.type === 'sign' ? L().read : tg.type === 'bench' ? L().sit : L().obs;
+    ctx.font = `26px ${FB}`; const w = ctx.measureText('A  ' + lab).width + 28; ctx.fillStyle = 'rgba(16,21,43,.88)'; ctx.fillRect(360 - w / 2, 578, w, 36); txt('A', 360 - w / 2 + 14, 582, 26, '#d0553b'); txt(lab, 360 - w / 2 + 14 + ctx.measureText('A  ').width, 582, 26, '#f1ead2'); }
+}
+function drawDialog() { const d = G.dlg; panel(20, 440, 680, 168); const lines = wrap(d.pages[d.i], 630, 30); lines.slice(0, 4).forEach((l, i) => txt(l, 44, 458 + i * 32, 30, '#f1ead2')); if ((G.tick >> 4) & 1) txt('▼', 664, 566, 24, '#f3c63f'); }
+function habitat(s, cx, cy, r) { const w = s.move === 'float' || s.id === 'heron' || s.id === 'cormorant' || s.id === 'reed'; const dk = s.when === 'dusk';
+  ctx.fillStyle = dk ? '#232e58' : '#84c8ea'; ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r); ctx.fillStyle = w ? '#2e6cb4' : (s.z[0] === 'tippen' ? '#93b84c' : s.z[0] === 'mozart' ? '#9e988c' : '#5ea548'); ctx.fillRect(cx - r, cy + r * .42, 2 * r, r);
+  if (dk) { ctx.fillStyle = '#dfe4ff'; [[-.5, -.6], [.3, -.7], [.62, -.35], [-.7, -.2], [0, -.45]].forEach(p => ctx.fillRect(cx + p[0] * r, cy + p[1] * r, 4, 4)); ctx.fillStyle = 'rgba(16,21,43,.35)'; ctx.fillRect(cx - r, cy + r * .42, 2 * r, r); } }
+function drawEnc() { const e = G.enc, s = e.s; ctx.fillStyle = '#10152b'; ctx.fillRect(0, 0, 720, 624);
+  txt('? ? ?', 360, 22, 40, '#f3c63f', FD, 'center', '700'); txt(L().kind[s.kind], 360, 68, 26, '#a9aecb', FB, 'center');
+  const cx = 360, cy = 262, r = 150; ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.3); ctx.clip(); habitat(s, cx, cy, r);
+  const sp = SP[s.id], off = (2 - e.hits) * 9, bob = Math.sin(e.t * 3) * 4, sc = sp.height > 13 ? 7 : 9;
+  if (off) { ctx.globalAlpha = .45; big(sp, cx - off, cy + 20 + bob, sc); big(sp, cx + off, cy + 20 + bob, sc); ctx.globalAlpha = 1; } else big(sp, cx, cy + 20 + bob, sc);
+  if (e.fx > 0) { ctx.fillStyle = e.good ? 'rgba(143,196,90,.35)' : 'rgba(208,85,59,.35)'; ctx.fillRect(cx - r, cy - r, 2 * r, 2 * r); }
+  ctx.restore(); ctx.lineWidth = 8; ctx.strokeStyle = '#f1ead2'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.3); ctx.stroke(); ctx.lineWidth = 3; ctx.strokeStyle = '#10152b'; ctx.beginPath(); ctx.arc(cx, cy, r - 6, 0, 6.3); ctx.stroke();
+  const bx0 = 110, bw = 500, by = 448; ctx.fillStyle = '#f1ead2'; ctx.fillRect(bx0 - 4, by - 4, bw + 8, 36); ctx.fillStyle = '#232e58'; ctx.fillRect(bx0, by, bw, 28);
+  ctx.fillStyle = '#8fc45a'; ctx.fillRect(bx0 + e.zs * bw, by, e.zw * bw, 28); const nx = bx0 + needle(e) * bw; ctx.fillStyle = '#f3c63f'; ctx.fillRect(nx - 3, by - 10, 6, 48); ctx.fillStyle = '#10152b'; ctx.fillRect(nx - 1, by - 8, 2, 44);
+  txt(L().focus + ' ' + e.hits + '/2', 110, 496, 28, '#8fc45a'); txt(L().tries + ' ' + (3 - e.miss), 610, 496, 28, '#d0553b', FB, 'right');
+  txt(L().focusHelp, 360, 546, 26, '#f1ead2', FB, 'center'); txt(L().back, 360, 580, 22, '#a9aecb', FB, 'center'); }
+function drawQuiz() { const q = G.quiz, s = q.s; ctx.fillStyle = '#10152b'; ctx.fillRect(0, 0, 720, 624);
+  txt(L().quizQ, 360, 20, 36, '#f3c63f', FD, 'center', '700');
+  panel(240, 76, 240, 216, s.kind === 'plant' ? '#93b84c' : '#6b4b30'); const sp = SP[s.id]; big(sp, 360, 184, sp.height > 13 ? 11 : 13);
+  wrap(s.c[lang], 620, 28).forEach((l, i) => txt(l, 360, 306 + i * 30, 28, '#f1ead2', FB, 'center'));
+  q.opts.forEach((o, i) => { const y = 386 + i * 62, on = i === q.cur; ctx.fillStyle = on ? '#f3c63f' : '#2f3a6e'; ctx.fillRect(110, y, 500, 52); ctx.fillStyle = on ? '#232e58' : '#141a36'; ctx.fillRect(114, y + 4, 492, 44);
+    txt((on ? '▶ ' : '  ') + sname(o), 132, y + 6, 28, '#f1ead2'); ctx.font = `italic 22px ${FB}`; ctx.textAlign = 'right'; ctx.fillStyle = '#a9aecb'; ctx.fillText(o.lat, 594, y + 13); });
+  txt('▲▼ ' + L().move + '  ·  ' + L().back, 360, 584, 22, '#a9aecb', FB, 'center'); }
+function entryText(s, x, y, w) { txt(s[lang], x, y, 34, '#f1ead2', FD, 'left', '700'); ctx.font = `italic 26px ${FB}`; ctx.textAlign = 'left'; ctx.fillStyle = '#8fc45a'; ctx.fillText(s.lat, x, y + 42);
+  const other = lang === 'en' ? s.da : s.en; txt(L().kind[s.kind] + '  ·  ' + other, x, y + 72, 24, '#a9aecb'); let yy = y + 108;
+  wrap(s.f[lang], w, 26).forEach(l => { txt(l, x, yy, 26, '#f1ead2'); yy += 28; }); return yy; }
+function drawCard() { const c = G.card, s = c.s; ctx.fillStyle = 'rgba(16,21,43,.9)'; ctx.fillRect(0, 0, 720, 624); panel(50, 40, 620, 544);
+  txt(c.isNew ? L().isNew : L().seen + ' ×' + G.dex[s.id], 360, 62, 30, c.isNew ? '#f3c63f' : '#a9aecb', FD, 'center', '700');
+  const cx = 360, cy = 206, r = 96; ctx.save(); ctx.beginPath(); ctx.rect(cx - r, cy - r, 2 * r, 2 * r); ctx.clip(); habitat(s, cx, cy, r); const sp = SP[s.id]; big(sp, cx, cy + 14, sp.height > 13 ? 8 : 10); ctx.restore();
+  ctx.lineWidth = 4; ctx.strokeStyle = '#f1ead2'; ctx.strokeRect(cx - r, cy - r, 2 * r, 2 * r);
+  entryText(s, 86, 322, 548); if (c.t > 20 && (G.tick >> 4) & 1) txt(L().a, 634, 542, 24, '#f3c63f', FB, 'right'); }
+function drawDex() { ctx.fillStyle = '#10152b'; ctx.fillRect(0, 0, 720, 624);
+  txt('ARTSDEX', 24, 14, 40, '#f1ead2', FD, 'left', '700'); txt(String(dexCount()).padStart(2, '0') + ' / ' + SPECIES.length, 696, 22, 32, '#8fc45a', FB, 'right');
+  const gx = 24, gy = 70, cs = 58;
+  SPECIES.forEach((s, i) => { const x = gx + (i % 6) * cs, y = gy + ((i / 6) | 0) * cs, on = i === G.dexCur, got = !!G.dex[s.id];
+    ctx.fillStyle = on ? '#f3c63f' : '#2f3a6e'; ctx.fillRect(x, y, cs - 6, cs - 6); ctx.fillStyle = got ? '#232e58' : '#141a36'; ctx.fillRect(x + 3, y + 3, cs - 12, cs - 12);
+    const sp = got ? SP[s.id] : SIL[s.id]; big(sp, x + (cs - 6) / 2, y + (cs - 6) / 2, 3); });
+  const s = SPECIES[G.dexCur], got = !!G.dex[s.id]; const px = 384, pw = 312; panel(px, 66, pw, 292);
+  ctx.save(); ctx.beginPath(); ctx.rect(px + 12, 78, pw - 24, 268); ctx.clip(); if (got) habitat(s, px + pw / 2, 212, 150); const sp = got ? SP[s.id] : SIL[s.id]; big(sp, px + pw / 2, 222, sp.height > 13 ? 10 : 12); ctx.restore();
+  txt('No. ' + String(s.n + 1).padStart(2, '0'), px + 20, 82, 24, got ? '#10152b' : '#a9aecb');
+  if (got) { const yy = entryText(s, 24, 372, 672); txt(L().seen + ' ×' + G.dex[s.id], 696, 376, 24, '#a9aecb', FB, 'right'); void yy; }
+  else { txt('? ? ?', 24, 372, 34, '#a9aecb', FD, 'left', '700'); txt(L().unknown + '  ·  ' + L().kind[s.kind], 24, 416, 26, '#a9aecb');
+    const where = L().look + ': ' + s.z.map(z => L().zone[z]).join(', ') + (s.when === 'dusk' ? ', ' + L().dusk : s.when === 'day' ? ', ' + L().day : '');
+    wrap(where, 672, 26).forEach((l, i) => txt(l, 24, 452 + i * 28, 26, '#f1ead2')); }
+  txt('▲▼◀▶ ' + L().move + '  ·  ' + L().back, 360, 590, 22, '#a9aecb', FB, 'center'); }
+function drawTitle() { ctx.fillStyle = 'rgba(16,21,43,.72)'; ctx.fillRect(0, 0, 720, 624);
+  txt('SYDHAVN', 360, 120, 84, '#f1ead2', FD, 'center', '700'); txt('ARTSDEX', 360, 204, 84, '#8fc45a', FD, 'center', '700');
+  ['heron', 'flyagaric', 'fox', 'admiral', 'owl'].forEach((k, i) => big(SP[k], 152 + i * 104, 350, 5));
+  txt(L().sub, 360, 420, 28, '#f1ead2', FB, 'center'); if ((G.tick >> 5) & 1) txt(dexCount() ? L().cont : L().start, 360, 486, 34, '#f3c63f', FB, 'center');
+  txt(SPECIES.length + ' ' + (lang === 'en' ? 'real species to find' : 'rigtige arter at finde'), 360, 540, 24, '#a9aecb', FB, 'center');
+  txt(L().teaseTitle, 360, 578, 24, '#f3c63f', FB, 'center'); }
+function render() {
+  drawWorld(); ctx.imageSmoothingEnabled = false; ctx.drawImage(buf, 0, 0, VW, VH, 0, 0, 720, 624);
+  if (G.state === 'title') return drawTitle();
+  if (G.state === 'enc') return drawEnc(); if (G.state === 'quiz') return drawQuiz(); if (G.state === 'dex') return drawDex();
+  hud(); if (G.state === 'dialog') drawDialog(); if (G.state === 'card') drawCard();
+}
+
+/* ---------- loop ---------- */
+load(); setLang(lang); setMuted(G.muted);
+let last = performance.now(), acc = 0;
+function frame(now) { acc += Math.min(100, now - last); last = now; let n = 0;
+  while (acc >= 1000 / 60 && n < 5) { update(); for (const k in pressed) pressed[k] = false; acc -= 1000 / 60; n++; }
+  music(); render(); requestAnimationFrame(frame); }
+if (document.fonts && document.fonts.load) { document.fonts.load('26px "VT323"'); document.fonts.load('700 34px "Pixelify Sans"'); }
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

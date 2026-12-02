@@ -2,7 +2,8 @@
 {#- The Workshop (workshop.html / .da.html; once Bioinformatics): the apps, quizzes and games from
     content/tools.json (/admin → Workshop), laid out as a lab bench: a status readout, genre
     channels, and one rack of instrument modules per genre. A module with a screenshot is drawn
-    wide, with the screenshot on its screen. -#}
+    wide, with the screenshot on its screen. A "teaser" can be opened like a live app, but keeps
+    the amber lamp: it is an early version of something still in prep. -#}
 {% from "_app_icons.j2" import icon %}
 {% block styles %}<link rel="stylesheet" href="assets/pages.css?v={{ v.pagescss }}">{% endblock %}
 {% block content %}
@@ -39,7 +40,7 @@
         {% for t in g.tools %}{% set wide = t.cover and t.status != 'coming' %}<article class="ws-mod{% if wide %} is-wide{% endif %}{% if t.status == 'coming' %} is-coming{% endif %}">
           <div class="ws-mod-top">
             <span>{% if t.model %}{{ ui.model }} {{ t.model }}{% else %}{{ g.name }}{% endif %}</span>
-            <span class="ws-led{% if t.status == 'coming' %} is-prep{% endif %}">{% if t.status == 'coming' %}{{ ui.inPrep }}{% else %}{{ ui.live }}{% endif %}</span>
+            <span class="ws-led{% if t.status != 'live' %} is-prep{% endif %}">{% if t.status == 'coming' %}{{ ui.inPrep }}{% elif t.status == 'teaser' %}{{ ui.teaser }}{% else %}{{ ui.live }}{% endif %}</span>
           </div>
           <div class="ws-mod-body">
             {%- if wide %}
