@@ -118,3 +118,4 @@
 /* the way back stays readable at the dark foot of a daytime sky */
 .pg-world .back-link{background:var(--paper);border-color:var(--paper-line);color:var(--txt)}
 .pg-world .back-link:hover{background:rgba(6,9,14,.92)}
+.pg-world{--dd-r:0;--dd-pill:0}
