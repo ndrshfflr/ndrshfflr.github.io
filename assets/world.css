@@ -228,6 +228,7 @@ button{font:inherit}
    the pill grows to show the current language or season and squares off at the bottom, and the
    menu unfolds beneath it as the rest of the same panel: same background, border and width. */
 .lang-btn,.season-btn{position:relative;z-index:11;border-radius:var(--dd-pill,22px);
+  background:color-mix(in srgb,var(--sky1) 86%,#000);border-color:color-mix(in srgb,var(--ink) 16%,transparent);
   transition:min-width .3s cubic-bezier(.2,.7,.3,1),padding .3s cubic-bezier(.2,.7,.3,1),border-radius .2s ease,background-color .2s ease,border-color .2s ease}
 .lang-menu,.season-menu{top:43px;left:0;right:0;min-width:0;border-top:0;border-radius:0 0 var(--dd-r,14px) var(--dd-r,14px);padding-top:4px;
   box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 9%,transparent),0 18px 40px rgba(0,0,0,.45)}
