@@ -134,13 +134,13 @@ window.addEventListener('pagereveal', function (e) {
     <div class="top-right">
       <nav class="langs lang-wrap" aria-label="{{ ui.language }}">
         <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="{{ ui.language }}">
-          <span class="lang-cur"><svg class="flag" viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><clipPath id="fl-uk-b"><path d="M0 0v30h60V0z"/></clipPath><g clip-path="url(#fl-uk-b)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></span>
+          <span class="lang-cur"><span class="flag lang-code" aria-hidden="true">{{ 'DA' if lang == 'da' else 'EN' }}</span></span>
           <span class="lang-name"></span>
           <svg class="chev" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
         </button>
         <div class="lang-menu" id="lang-menu" hidden>
-          <a class="lang" href="{{ lang_hrefs.en }}" data-mode="en" lang="en" hreflang="en" title="English"><svg class="flag" viewBox="0 0 60 30" width="22" height="11" aria-hidden="true"><clipPath id="fl-uk-m"><path d="M0 0v30h60V0z"/></clipPath><g clip-path="url(#fl-uk-m)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg><span>English</span></a>
-          <a class="lang" href="{{ lang_hrefs.da }}" data-mode="da" lang="da" hreflang="da" title="Dansk"><svg class="flag" viewBox="0 0 37 28" width="22" height="16" aria-hidden="true"><path fill="#C8102E" d="M0 0h37v28H0z"/><path fill="#fff" d="M12 0h4v28h-4zM0 12h37v4H0z"/></svg><span>Dansk</span></a>
+          <a class="lang" href="{{ lang_hrefs.en }}" data-mode="en" lang="en" hreflang="en" title="English"><span class="flag lang-code" aria-hidden="true">EN</span><span>English</span></a>
+          <a class="lang" href="{{ lang_hrefs.da }}" data-mode="da" lang="da" hreflang="da" title="Dansk"><span class="flag lang-code" aria-hidden="true">DA</span><span>Dansk</span></a>
           <a class="lang lang-runes" href="#" data-mode="runes" lang="{{ lang }}-Runr" aria-label="{{ ui.runesName }}" title="{{ ui.runesName }}"><span class="flag flag-rune" aria-hidden="true">ᚱ</span><span class="rune-word">ᚱᚢᚾᛅᛦ</span></a>
         </div>
       </nav>
