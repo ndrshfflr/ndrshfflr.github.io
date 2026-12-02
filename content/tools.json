@@ -16,10 +16,10 @@
     {
       "name": "Mouldbuster",
       "status": "live",
-      "link": "mouldbuster.html",
+      "link": "mouldbuster/",
       "description": {
-        "en": "Microscopy-assisted identification for indoor Penicillium & Aspergillus — the moulds most often implicated in water-damaged buildings.",
-        "da": "Mikroskopi-assisteret bestemmelse af indendørs Penicillium og Aspergillus — de skimmelsvampe der oftest optræder i fugtskadede bygninger."
+        "en": "Microscopy-assisted identification of indoor moulds: sort the culture, fill in what you see under the microscope, and get ranked matches.",
+        "da": "Mikroskopi-assisteret bestemmelse af indendørs skimmelsvampe: sortér kulturen, udfyld det du ser i mikroskopet, og få de bedste bud rangeret."
       }
     },
     {
