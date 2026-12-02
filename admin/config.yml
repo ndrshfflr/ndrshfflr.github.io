@@ -296,8 +296,8 @@ collections:
               - { label: "Genre", name: "genre", widget: "select", default: "identification", hint: "The section of the Workshop page it shows under.", options: [{ label: "Identification", value: "identification" }, { label: "Quizzes", value: "quiz" }, { label: "Games", value: "game" }, { label: "Other", value: "other" }] }
               - { label: "Status", name: "status", widget: "select", default: "live", options: [{ label: "Live — can be opened", value: "live" }, { label: "Coming — still being built", value: "coming" }] }
               - { label: "Link", name: "link", widget: "string", required: false, hint: "e.g. sporexplore or a full https:// link. Leave empty for a tool that's coming." }
-              - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false, hint: "Shown big at the top of the Workshop. If none is ticked, the first live app is." }
-              - { label: "Icon", name: "icon", widget: "select", default: "flask", required: false, options: [{ label: "Spores", value: "spore" }, { label: "Mould (conidiophore)", value: "mould" }, { label: "Leaf", value: "leaf" }, { label: "8-bit mushroom (games)", value: "pixel" }, { label: "Flask", value: "flask" }] }
+              - { label: "Model number", name: "model", widget: "string", required: false, hint: "Shown on the instrument panel, e.g. SPX-116. Make one up." }
+              - { label: "Icon", name: "icon", widget: "select", default: "flask", required: false, options: [{ label: "Spores", value: "spore" }, { label: "Mould (conidiophore)", value: "mould" }, { label: "Petri dish with colonies", value: "dish" }, { label: "Leaf", value: "leaf" }, { label: "8-bit mushroom (games)", value: "pixel" }, { label: "Flask", value: "flask" }] }
               - label: "Tagline"
                 name: "tagline"
                 widget: "object"
@@ -306,8 +306,17 @@ collections:
                 fields:
                   - { label: "English", name: "en", widget: "string", required: false }
                   - { label: "Danish", name: "da", widget: "string", required: false }
-              - { label: "Screenshot", name: "cover", widget: "image", required: false, media_folder: "/images/workshop", public_folder: "images/workshop", hint: "Wide, about 16:10. Without one the app's icon is drawn instead." }
+              - { label: "Screenshot", name: "cover", widget: "image", required: false, media_folder: "/images/workshop", public_folder: "images/workshop", hint: "Wide, about 16:10. An app with a screenshot gets a wide panel with the screenshot on its screen." }
               - { label: "Languages", name: "languages", widget: "string", required: false, hint: "e.g. EN · DA" }
+              - label: "Spec sheet"
+                name: "specs"
+                widget: "list"
+                required: false
+                summary: "{{fields.label.en}}: {{fields.value.en}}"
+                hint: "Short lines on the panel, e.g. Input: photo of an agar plate. Languages are added by themselves."
+                fields:
+                  - { label: "Label", name: "label", widget: "object", fields: [{ label: "English", name: "en", widget: "string" }, { label: "Danish", name: "da", widget: "string", required: false }] }
+                  - { label: "Value", name: "value", widget: "object", fields: [{ label: "English", name: "en", widget: "string" }, { label: "Danish", name: "da", widget: "string", required: false }] }
               - label: "What it does"
                 name: "description"
                 widget: "object"

@@ -215,6 +215,9 @@ PAGES_UI = {
         "genres": {"identification": "Identification", "quiz": "Quizzes", "game": "Games", "other": "Other"},
         "genresLabel": "Show apps by genre", "all": "All", "featured": "Featured", "free": "Free", "inBrowser": "In the browser",
         "factsLabel": "About the app",
+        "bench": "Bench 01 · instruments for naturalists", "benchStatus": "Bench status", "online": "Online", "inPrep": "In prep",
+        "rack": "Rack", "model": "Model", "live": "Live", "powerOn": "Power on", "lang": "Lang",
+        "calibrating": "calibrating", "decisionAid": "Note · The identification instruments are a decision aid. Confirm important results by microscopy or in a lab.",
     },
     "da": {
         "allPosts": "Alle indlæg", "readMore": "Læs mere", "loading": "Indlæser…", "filterTags": "Filtrér indlæg efter emne",
@@ -225,6 +228,9 @@ PAGES_UI = {
         "genres": {"identification": "Artsbestemmelse", "quiz": "Quizzer", "game": "Spil", "other": "Andet"},
         "genresLabel": "Vis apps efter genre", "all": "Alle", "featured": "Udvalgt", "free": "Gratis", "inBrowser": "I browseren",
         "factsLabel": "Om appen",
+        "bench": "Bord 01 · instrumenter til naturfolk", "benchStatus": "Status for bordet", "online": "Online", "inPrep": "På vej",
+        "rack": "Rack", "model": "Model", "live": "Live", "powerOn": "Tænd", "lang": "Sprog",
+        "calibrating": "kalibrerer", "decisionAid": "Note · Bestemmelsesinstrumenterne er en beslutningsstøtte. Bekræft vigtige resultater ved mikroskopi eller i et laboratorium.",
     },
 }
 
@@ -674,19 +680,24 @@ def render_pages(env, content, entry, posts, versions):
                           "genre": t.get("genre") if t.get("genre") in GENRES else "other",
                           "tagline": str((t.get("tagline") or {}).get(lang) or (t.get("tagline") or {}).get(other) or ""),
                           "icon": str(t.get("icon") or "flask"), "cover": str(t.get("cover") or "").lstrip("/"),
-                          "featured": bool(t.get("featured")), "languages": str(t.get("languages") or "")})
+                          "languages": str(t.get("languages") or ""),
+                          "model": str(t.get("model") or "").strip(),
+                          "specs": [{"label": str((sp.get("label") or {}).get(lang) or (sp.get("label") or {}).get(other) or ""),
+                                     "value": str((sp.get("value") or {}).get(lang) or (sp.get("value") or {}).get(other) or "")}
+                                    for sp in (t.get("specs") or []) if isinstance(sp, dict)]})
         for t in tools:
             t["genreName"] = PAGES_UI[lang]["genres"][t["genre"]]
-        live = [t for t in tools if t["status"] == "live"]
-        featured = next((t for t in live if t["featured"]), live[0] if live else None)
+            t["specs"] = [sp for sp in t["specs"] if sp["label"] and sp["value"]]
         groups = [{"key": g, "name": PAGES_UI[lang]["genres"][g], "tools": [t for t in tools if t["genre"] == g]} for g in GENRES]
-        groups = [g for g in groups if g["tools"]]
+        groups = [dict(g, rack="ABCDEFGH"[i]) for i, g in enumerate(gr for gr in groups if gr["tools"])]
+        n_live = sum(1 for t in tools if t["status"] == "live")
         bdesc = intro or ", ".join(t["name"] for t in tools)
         render_world_page(
             env, "bioinformatics.html.j2", BIOINFO, lang,
             meta={"title": heading + " — Pieter Shiffler Carpentier", "description": bdesc, "ogDescription": bdesc,
                   "canonical": site_url(BIOINFO[lang]), "alternates": [{"hreflang": l, "href": site_url(BIOINFO[l])} for l in ("en", "da")]},
-            heading=heading, rune=bio.get("rune") or "ᚼ", intro=intro, tools=tools, groups=[dict(g, shelf=[t for t in g["tools"] if t is not featured]) for g in groups], featured=featured, **common)
+            heading=heading, rune=bio.get("rune") or "ᚼ", intro=intro, tools=tools, groups=groups,
+            n_live=n_live, n_coming=len(tools) - n_live, **common)
 
 
 def render_sky(env, versions):
