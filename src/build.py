@@ -204,6 +204,7 @@ FIELDLOG_UI = {
 # Labdiary (blog), its posts, the CV and other extra pages, and the Bioinformatics
 # world — all standing in the circle's world. Wording of the Labdiary comes from
 # the "Blog" texts in content/home*.json; the tools from content/tools.json.
+GENRES = ("identification", "quiz", "game", "other")  # order of the Workshop's sections
 PAGES_UI = {
     "en": {
         "allPosts": "All posts", "readMore": "Read more", "loading": "Loading…", "filterTags": "Filter posts by topic",
@@ -211,6 +212,7 @@ PAGES_UI = {
         "postPhotos": "Photos", "photoFieldlog": "In the field log", "downloadPdf": "Download as PDF",
         "toLabdiary": "Back to the labdiary", "openTool": "Open", "coming": "Coming", "toolsLabel": "Tools",
         "noTools": "No tools yet.",
+        "genres": {"identification": "Identification", "quiz": "Quizzes", "game": "Games", "other": "Other"},
     },
     "da": {
         "allPosts": "Alle indlæg", "readMore": "Læs mere", "loading": "Indlæser…", "filterTags": "Filtrér indlæg efter emne",
@@ -218,6 +220,7 @@ PAGES_UI = {
         "postPhotos": "Fotos", "photoFieldlog": "I fundbogen", "downloadPdf": "Download som PDF",
         "toLabdiary": "Tilbage til labdagbogen", "openTool": "Åbn", "coming": "På vej", "toolsLabel": "Værktøjer",
         "noTools": "Ingen værktøjer endnu.",
+        "genres": {"identification": "Artsbestemmelse", "quiz": "Quizzer", "game": "Spil", "other": "Andet"},
     },
 }
 
@@ -230,13 +233,13 @@ PHOTO_POS = {"center": "50% 50%", "top": "50% 18%", "bottom": "50% 82%", "left":
 ENTRY_META = {
     "en": {
         "title": "Pieter Shiffler Carpentier — Biologist · Mycologist · Animist",
-        "description": "Pieter Shiffler Carpentier, MSc Biology — indoor microbiology, fungiculture, foraging, conservation, small worlds, nature photography and bioinformatics.",
-        "ogDescription": "Biologist, mycologist and animist. Step through a portal: indoor microbiology, fungiculture, foraging, conservation, small worlds, photography and bioinformatics.",
+        "description": "Pieter Shiffler Carpentier, MSc Biology — indoor microbiology, fungiculture, foraging, conservation, small worlds, nature photography and a workshop of digital tools and games.",
+        "ogDescription": "Biologist, mycologist and animist. Step through a portal: indoor microbiology, fungiculture, foraging, conservation, small worlds, photography and a workshop of tools and games.",
     },
     "da": {
         "title": "Pieter Shiffler Carpentier — Biolog · Mykolog · Animist",
-        "description": "Pieter Shiffler Carpentier, MSc Biologi — indeklimamikrobiologi, svampedyrkning, sankning, naturbevarelse, små verdener, naturfotografi og bioinformatik.",
-        "ogDescription": "Biolog, mykolog og animist. Træd gennem en portal: indeklimamikrobiologi, svampedyrkning, sankning, naturbevarelse, små verdener, fotografi og bioinformatik.",
+        "description": "Pieter Shiffler Carpentier, MSc Biologi — indeklimamikrobiologi, svampedyrkning, sankning, naturbevarelse, små verdener, naturfotografi og et værksted med digitale værktøjer og spil.",
+        "ogDescription": "Biolog, mykolog og animist. Træd gennem en portal: indeklimamikrobiologi, svampedyrkning, sankning, naturbevarelse, små verdener, fotografi og et værksted med værktøjer og spil.",
     },
 }
 
@@ -261,7 +264,7 @@ PHOTOGRAPHY = {"en": "photography", "da": "photography.da"}
 BLOG = {"en": "blog", "da": "blog.da"}
 FIELDLOG = {"en": "fieldlog", "da": "fieldlog.da"}
 POST = {"en": "post", "da": "post.da"}
-BIOINFO = {"en": "bioinformatics", "da": "bioinformatics.da"}
+BIOINFO = {"en": "workshop", "da": "workshop.da"}  # the Workshop (was Bioinformatics)
 MOON = {"en": "moon", "da": "moon.da"}
 SUN = {"en": "sun", "da": "sun.da"}
 
@@ -656,20 +659,23 @@ def render_pages(env, content, entry, posts, versions):
                   "canonical": "", "alternates": []},
             rune=lab["rune"] or "ᚬ", **common)
         bio = next((p for p in entry[lang]["portals"] if p.get("key") == "bioinformatics"), {})
-        heading = bio.get("name") or ("Bioinformatics" if lang == "en" else "Bioinformatik")
+        heading = bio.get("name") or ("Workshop" if lang == "en" else "Værksted")
         intro = (tools_doc.get("intro") or {}).get(lang) or ""
         tools = []
         for t in tools_doc.get("tools", []):
             desc = t.get("description") or {}
             tools.append({"name": str(t.get("name") or ""), "link": clean_link(t.get("link")),
                           "status": "coming" if t.get("status") == "coming" or not t.get("link") else "live",
-                          "text": str(desc.get(lang) or desc.get(other) or "")})
+                          "text": str(desc.get(lang) or desc.get(other) or ""),
+                          "genre": t.get("genre") if t.get("genre") in GENRES else "other"})
+        groups = [{"key": g, "name": PAGES_UI[lang]["genres"][g], "tools": [t for t in tools if t["genre"] == g]} for g in GENRES]
+        groups = [g for g in groups if g["tools"]]
         bdesc = intro or ", ".join(t["name"] for t in tools)
         render_world_page(
             env, "bioinformatics.html.j2", BIOINFO, lang,
             meta={"title": heading + " — Pieter Shiffler Carpentier", "description": bdesc, "ogDescription": bdesc,
                   "canonical": site_url(BIOINFO[lang]), "alternates": [{"hreflang": l, "href": site_url(BIOINFO[l])} for l in ("en", "da")]},
-            heading=heading, rune=bio.get("rune") or "ᚼ", intro=intro, tools=tools, **common)
+            heading=heading, rune=bio.get("rune") or "ᚼ", intro=intro, tools=tools, groups=groups, **common)
 
 
 def render_sky(env, versions):
@@ -739,7 +745,7 @@ def vcard_escape(s):
 
 def card_pages(entry, lang):
     """The card links only to the new world pages that have content (names and runes from the circle)."""
-    pages = [("photography", PHOTOGRAPHY, "Photography"), ("bioinformatics", BIOINFO, "Bioinformatics"),
+    pages = [("photography", PHOTOGRAPHY, "Photography"), ("bioinformatics", BIOINFO, "Workshop"),
              ("fieldlog", FIELDLOG, "Field log"), ("blog", BLOG, "Labdiary"), ("cv", CV, "CV")]
     return [dict(menu_item(entry, lang, start, fallback), href=hrefs[lang]) for start, hrefs, fallback in pages]
 
@@ -864,6 +870,7 @@ def render_entry(env, content, entry, versions):
 # real redirects). out file: where it goes.
 REDIRECTS = {
     "classic.html": ENTRY["en"], "classic.da.html": ENTRY["da"],
+    "bioinformatics.html": BIOINFO["en"], "bioinformatics.da.html": BIOINFO["da"],  # renamed to the Workshop
     "fungi.html": ENTRY["en"], "fungi.da.html": ENTRY["da"],
     "terrarium.html": ENTRY["en"], "terrarium.da.html": ENTRY["da"],
     "exploration.html": ENTRY["en"], "exploration.da.html": ENTRY["da"],

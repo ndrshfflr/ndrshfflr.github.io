@@ -271,10 +271,10 @@ collections:
   # finds and posts: upload.html (the Photos page). Not here, so an older form
   # here can never overwrite what was arranged on the page.
   - name: "tools"
-    label: "Bioinformatics tools"
+    label: "Workshop"
     files:
       - file: "content/tools.json"
-        label: "Tools (bioinformatics page)"
+        label: "Tools, quizzes and games (Workshop page)"
         name: "tools"
         format: "json"
         fields:
@@ -289,10 +289,11 @@ collections:
           - label: "Tools"
             name: "tools"
             widget: "list"
-            summary: "{{fields.name}} · {{fields.status}}"
+            summary: "{{fields.name}} · {{fields.genre}} · {{fields.status}}"
             hint: "Drag to change the order. Tools you're still building show as \"Coming\"."
             fields:
               - { label: "Name", name: "name", widget: "string" }
+              - { label: "Genre", name: "genre", widget: "select", default: "identification", hint: "The section of the Workshop page it shows under.", options: [{ label: "Identification", value: "identification" }, { label: "Quizzes", value: "quiz" }, { label: "Games", value: "game" }, { label: "Other", value: "other" }] }
               - { label: "Status", name: "status", widget: "select", default: "live", options: [{ label: "Live — can be opened", value: "live" }, { label: "Coming — still being built", value: "coming" }] }
               - { label: "Link", name: "link", widget: "string", required: false, hint: "e.g. sporexplore or a full https:// link. Leave empty for a tool that's coming." }
               - label: "What it does"

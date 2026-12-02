@@ -84,7 +84,11 @@
 .pg-strip img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin:0}
 .pg-strip figcaption{display:flex;flex-direction:column;gap:2px;padding:6px 0 0;font-size:14px;line-height:1.35;color:var(--txt2)}
 
-/* Bioinformatics: the tools */
+/* the Workshop: tools, quizzes and games, one section per genre */
+.pg-genre{margin:0 0 40px}
+.pg-genre:last-of-type{margin-bottom:0}
+.pg-genre-name{display:flex;align-items:center;gap:14px;margin:0 0 16px;font-family:'Cinzel',Georgia,serif;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.pg-genre-name::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 45%,transparent),transparent)}
 .pg-tools{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
 .pg-tool{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:24px 28px;background:var(--paper);border:1px solid var(--paper-line);color:var(--txt);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}

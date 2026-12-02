@@ -1,6 +1,6 @@
 {% extends "world.html.j2" %}
-{#- The Bioinformatics world (bioinformatics.html / .da.html): the tools, from
-    content/tools.json (/admin → Bioinformatics tools). -#}
+{#- The Workshop (workshop.html / .da.html; once Bioinformatics): the tools, quizzes and games
+    from content/tools.json (/admin → Workshop), one section per genre. -#}
 {% block styles %}<link rel="stylesheet" href="assets/pages.css?v={{ v.pagescss }}">{% endblock %}
 {% block content %}
   <div class="hero chrome pg-hero">
@@ -11,16 +11,19 @@
   </div>
 
   <main class="pg-wrap" id="main" data-page="tools">
-    <ul class="pg-tools" aria-label="{{ ui.toolsLabel }}">
-      {% for t in tools %}<li class="pg-tool{% if t.status == 'coming' %} is-coming{% endif %}">
-        <div class="pg-tool-head">
-          <h2 class="pg-tool-name">{{ t.name }}</h2>
-          {% if t.status == 'coming' %}<span class="pg-status">{{ ui.coming }}</span>{% endif %}
-        </div>
-        {% if t.text %}<p class="pg-tool-text">{{ t.text }}</p>{% endif %}
-        {% if t.status != 'coming' %}<a class="pg-btn" href="{{ t.link }}">{{ ui.openTool }} {{ t.name }} <span aria-hidden="true">&rarr;</span></a>{% endif %}
-      </li>{% endfor %}
-    </ul>
+    {% for g in groups %}<section class="pg-genre" aria-labelledby="genre-{{ g.key }}">
+      <h2 class="pg-genre-name" id="genre-{{ g.key }}">{{ g.name }}</h2>
+      <ul class="pg-tools">
+        {% for t in g.tools %}<li class="pg-tool{% if t.status == 'coming' %} is-coming{% endif %}">
+          <div class="pg-tool-head">
+            <h3 class="pg-tool-name">{{ t.name }}</h3>
+            {% if t.status == 'coming' %}<span class="pg-status">{{ ui.coming }}</span>{% endif %}
+          </div>
+          {% if t.text %}<p class="pg-tool-text">{{ t.text }}</p>{% endif %}
+          {% if t.status != 'coming' %}<a class="pg-btn" href="{{ t.link }}">{{ ui.openTool }} {{ t.name }} <span aria-hidden="true">&rarr;</span></a>{% endif %}
+        </li>{% endfor %}
+      </ul>
+    </section>{% endfor %}
     {% if not tools %}<p class="pg-empty">{{ ui.noTools }}</p>{% endif %}
   </main>
 
