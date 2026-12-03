@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sydhavn Artsdex (teaser) — an 8-bit species game</title>
-<meta name="description" content="A teaser of Sydhavn Artsdex, an 8-bit game: wander old Sydhavn in Copenhagen and log 35 real species in your field diary. An early version, and the full one is in the works.">
+<meta name="description" content="A teaser of Sydhavn Artsdex, an 8-bit game: wander old Sydhavn in Copenhagen and log 67 real species in your field diary, each with photos. An early version, and the full one is in the works.">
 <link rel="canonical" href="https://me.alkemisten.dk/sydhavn-artsdex/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sydhavn Artsdex (teaser)">
@@ -40,7 +40,30 @@ button{font-family:var(--display);font-weight:500;color:var(--ink);background:va
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .opts button{font-size:14px;padding:6px 10px;min-width:44px;min-height:36px}
 .opts button:hover{border-color:var(--moss)}
-.screen{border:4px solid var(--line);border-radius:6px;background:#000;line-height:0}
+.screen{border:4px solid var(--line);border-radius:6px;background:#000;line-height:0;position:relative;--u:1px}
+/* the photo slider lies over the picture on the canvas; --u is one canvas pixel on screen */
+.ph{position:absolute;display:flex;flex-direction:column;align-items:center;gap:calc(2*var(--u));line-height:1}
+.ph[hidden]{display:none}
+.ph.dex{left:calc(390*var(--u));top:calc(70*var(--u));width:calc(300*var(--u))}
+.ph.card{left:calc(86*var(--u));top:calc(104*var(--u));width:calc(548*var(--u))}
+.ph.big{inset:0;justify-content:center;gap:calc(8*var(--u));background:rgba(16,21,43,.97)}
+.phv{position:relative;width:calc(var(--s)*var(--u));aspect-ratio:1;background:var(--bg);outline:calc(4*var(--u)) solid var(--ink);outline-offset:calc(-1*var(--u))}
+.ph.dex .phv{--s:262}.ph.card .phv{--s:192}.ph.big .phv{--s:556}
+.pht{list-style:none;margin:0;padding:0;display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:zoom-in}
+.ph.big .pht{cursor:zoom-out}
+.pht::-webkit-scrollbar{display:none}
+.pht li{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;background-repeat:no-repeat}
+.phn{position:absolute;top:50%;transform:translateY(-50%);width:max(22px,calc(30*var(--u)));height:max(30px,calc(46*var(--u)));padding:0;font-size:max(16px,calc(28*var(--u)));line-height:1;background:rgba(16,21,43,.8);border:1px solid var(--ink);border-radius:0}
+.phl{left:0;border-left:0}.phr{right:0;border-right:0}
+.phn:disabled{opacity:.25;cursor:default}
+.phn:hover:not(:disabled){background:var(--line)}
+.phc,.phnr{position:absolute;top:calc(4*var(--u));font-size:max(11px,calc(20*var(--u)));background:rgba(16,21,43,.8);color:var(--ink);padding:calc(1*var(--u)) calc(5*var(--u));pointer-events:none}
+.phc{right:calc(4*var(--u))}.phnr{left:calc(4*var(--u))}
+.ph.card .phnr{display:none}
+.phcap{margin:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:max(11px,calc(18*var(--u)));color:var(--dim)}
+.ph.big .phcap{font-size:max(13px,calc(22*var(--u)))}
+.phcap a{color:inherit}
+.cred{margin:0;color:var(--dim);font-size:16px}
 canvas{display:block;width:100%;height:auto;aspect-ratio:240/208;image-rendering:pixelated;image-rendering:crisp-edges;touch-action:manipulation}
 .pad{display:none;justify-content:space-between;align-items:center;gap:16px;padding-block:6px;touch-action:none}
 .dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px);touch-action:none}
@@ -85,37 +108,46 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:240/208;image-rendering
   <header>
     <h1>Sydhavn <span>Artsdex</span></h1>
     <div class="opts">
-      <button id="btnMap" type="button">Map</button>
-      <button id="btnLang" type="button" aria-label="Language">DA</button>
-      <button id="btnSound" type="button" aria-label="Sound">♪ on</button>
+      <button id="btnMap" type="button">Kort</button>
+      <button id="btnSound" type="button" aria-label="Lyd">♪ til</button>
     </div>
   </header>
-  <div class="screen"><canvas id="game" width="720" height="624" tabindex="0" aria-label="Sydhavn Artsdex game screen"></canvas></div>
+  <div class="screen"><canvas id="game" width="720" height="624" tabindex="0" aria-label="Sydhavn Artsdex, spilskærm"></canvas>
+    <div class="ph" id="ph" hidden>
+      <div class="phv">
+        <ul class="pht" id="pht" aria-label="Fotos"></ul>
+        <button class="phn phl" id="phPrev" type="button" tabindex="-1" aria-label="Forrige foto">‹</button>
+        <button class="phn phr" id="phNext" type="button" tabindex="-1" aria-label="Næste foto">›</button>
+        <span class="phnr" id="phNr"></span><span class="phc" id="phCount"></span>
+      </div>
+      <p class="phcap" id="phCap"></p>
+    </div></div>
   <section class="arter" id="arter" hidden>
-    <label for="arName" id="arLab">Your name on arter.dk</label>
+    <label for="arName" id="arLab">Dit navn på arter.dk</label>
     <div class="row">
       <input id="arName" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="80">
-      <button id="arGo" type="button">Fetch finds</button>
-      <button id="arDel" type="button">Remove</button>
+      <button id="arGo" type="button">Hent fund</button>
+      <button id="arDel" type="button">Fjern</button>
     </div>
     <p id="arMsg" role="status"></p>
     <p id="arNote" class="note"></p>
   </section>
   <div class="pad" id="pad">
     <div class="dpad">
-      <button class="u" type="button" data-k="up" aria-label="Up">▲</button>
-      <button class="l" type="button" data-k="left" aria-label="Left">◀</button>
-      <button class="r" type="button" data-k="right" aria-label="Right">▶</button>
-      <button class="d" type="button" data-k="down" aria-label="Down">▼</button>
+      <button class="u" type="button" data-k="up" aria-label="Op">▲</button>
+      <button class="l" type="button" data-k="left" aria-label="Venstre">◀</button>
+      <button class="r" type="button" data-k="right" aria-label="Højre">▶</button>
+      <button class="d" type="button" data-k="down" aria-label="Ned">▼</button>
     </div>
     <div class="ab">
-      <button class="b" type="button" data-k="b" aria-label="B, field diary or back">B</button>
-      <button class="a" type="button" data-k="a" aria-label="A, action">A</button>
+      <button class="b" type="button" data-k="b" aria-label="B, feltdagbog eller tilbage">B</button>
+      <button class="a" type="button" data-k="a" aria-label="A, handling">A</button>
     </div>
   </div>
   <p class="keys" id="keys"></p>
   <p class="tease" id="tease"></p>
   <p class="credit" id="credit"></p>
+  <p class="cred">Fotos: fra GBIF, CC BY 4.0 eller CC0, beskåret til kvadrat. Fotografen står under hvert foto.</p>
 </div>
 
 <script>
@@ -129,7 +161,7 @@ const FD = '"Pixelify Sans","Trebuchet MS",sans-serif', FB = '"VT323","Courier N
 
 /* ---------- palette and sprites ---------- */
 const PAL = {k:'#16161f',w:'#f6f3e4',g:'#b9b9b0',m:'#85858f',d:'#4f4f5c',r:'#d9432f',e:'#96281f',o:'#e8862c',y:'#f3c63f',
-  b:'#7c4b2a',h:'#4c2e1b',t:'#c99b61',s:'#ead9a8',l:'#93cc4c',G:'#3f8f3a',D:'#235a36',u:'#3b74d4',c:'#84c8ea',n:'#232e58',p:'#e98bab',v:'#7b4aa7'};
+  b:'#7c4b2a',h:'#4c2e1b',t:'#c99b61',s:'#ead9a8',l:'#93cc4c',G:'#3f8f3a',D:'#235a36',u:'#3b74d4',c:'#84c8ea',n:'#232e58',p:'#e98bab',v:'#7b4aa7',O:'#8b8f45',a:'#6d7f99',i:'#d9a58c',z:'#a5532b',x:'#f3e6bd',f:'#d2a24a'};
 function mk(rows, swap) {
   const w = Math.max(...rows.map(r => r.length)), h = rows.length;
   const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -174,6 +206,38 @@ jellyear:["..hh........hh..",".hbbhhhhhhhhbbh.","..hbbbbbbbbbbh..","...eee...eee
 inkcap:["....www.....","...wwtww....","...wwwww....","..wtwwwtw...","..wwwtwww...","..wwwwwww...","..wtwwwtw...","..dwwwwwd...","..kdkdkdk...","...k.w.k....",".....w......",".....w......","....www....."],
 sulphur:[".....hbbh.......",".yyyyhbbh.......","yyoyyybbh.......","yooooyybhyyy....",".yyyyybbyyoyy...","....hbbyoooyy...","..yyyybbyyyy....",".yyoyyybh.......","yyoooyybh.......",".yyyyybbh.......",".....hbbh......."],
 lichen:["...mmmmmm...","..mggggggm..",".mggyyggggm.",".mgyoyygggm.",".mgyyoygygm.",".mggyyggyym.",".mgggggyoym.",".mgyygggyym.",".mgyoyggggm.",".mggyyggggm.",".mmmmmmmmmm."],
+robin:["....bbb.....","...bbbbb....","..bbbkood...","..bbooooo...",".bbbooooo...","bbbbboooo...",".hbbbwwww...","...bbwww....","....k.k....."],
+chiffchaff:["....OOO.....","...OOOOO....","..OOxkxOd...","..OOOxxxx...",".OOOOxxxx...","DOOOOOxxx...",".DDOOxxx....","...Oxx......","....k.k....."],
+jay:["....iii.....","...iiiii....","..iiikiid...","..iiiikki...",".iiiiiiii...","kiucuiiii...","kkwwiiii....",".kk.iii.....","....t.t....."],
+commongull:[".......www..","......wwkwyy","......wwww..","..mmmmmww...",".kmmmmmmww..","kwkmmmmwww..",".wwwwwwww...","c.cccccc.c.."],
+wren:["b...........","bh...bbb....",".bh.bxxbb...",".bbbbbkbbd..","..hbhbttt...","..bhbhttt...","...bbttt....","....k.k....."],
+bhgull:[".......hhh..","......hhwhrr","......whhh..","..gggggww...",".kgggggggw..","kwkggggwww..",".wwwwwwww...","c.cccccc.c.."],
+goldcrest:["....kyyk....","...OkyykO...","..OOxkxxd...","..OOxxxx....",".OOwOxxx....","OOkwOxxx....",".OOOxxx.....","....k.k....."],
+treecreeper:["....bd......","...bkbd.....","...bxbw.....","..bhbww.....","..bxbww.....","..bhbww.....","..bxbw......","...bhb......","...hbt......","....hb......","....hb......"],
+fieldfare:["....aaa.....","...aaaaa....","..aaakayy...","..zzaffff...",".zzzzfkff...","zzzzzffkf...",".aazzwfff...","..kkkww.....","....k.k....."],
+woodpigeon:[".....aaa....","....aaaaa...","....aakayo..","...awwaa....","..aaaiiii...",".aaaaaiiii..","aawaaaiii...","kaawaaii....",".....p.p...."],
+greattit:["....kkk.....","...kkkkk....","..kkkkkkd...","..Okwwwk....",".OOOykyy....","aaOOykyy....",".awOykyy....","...ayky.....","....a.a....."],
+sparrowhawk:["aa........aa","aaa......aaa",".aaa.aa.aaa.","..aaakaaaa..","...aaaaya...","....awwa....","....aooa....","....awwa....",".....aa.....",".....aa.....","....akka....","....a..a...."],
+longeared:["..h......h..","..hb....bh..","..hbbbbbbh..","..bffbbffb..",".bfokfbfkofb",".bfffkkfffb.",".bhfhfhfhfb.",".bfhfhfhfhb.",".bhfhfhfhfb.","..bfhfhfhb..","...bbbbbb...","...y....y..."],
+mallard:[".......GGG..","......GGkGyy","......GGGG..","..ggggwww...",".gggggggzz..","kkwggggzzz..",".gggggggz...","c.cccccc.c.."],
+commontoad:["..bbb..bbb..",".bkob..bokb.",".bbbbbbbbbb.","bhbbbhbbbhbb","bbbhbbbhbbbb","bhbbbbhbbhbb",".bbbtbbbtbb.","bb.tt..tt.bb"],
+newt:["..OOO.........",".OkOOOOOOO....",".OOOOkOOOkOOO.","..ooOOOOOOOkOO","..O.ooooO...OO",".OO....OO....O"],
+commonblue:["wuu......uuw","wuuuu..uuuuw",".wuuuukuuuw.","..wuuukuuw..","..wucukucw..",".wuuuukuuuw.",".wuuu..uuuw.","..ww....ww.."],
+tortoiseshell:["kyk......kyk","kokyo..oykok","koookkkkoook",".kooohhoook.","..kookkook..",".koookkoook.","kuook..koouk",".kuk....kuk."],
+harlequin:["...kkkk...","..wwkkww..",".wwkwwkww.","okookkooko","ookokkokoo","okookkooko",".oookkooo.","..k.kk.k.."],
+firebug:["..k....k..","...kkkk...","..rrkkrr..",".rrkkkkrr.",".rkrrrrkr.",".rrrkkrrr.",".rkrkkrkr.","..rkkkkr..","..k.kk.k.."],
+crossspider:["k..k....k..k",".k..k..k..k.","..k.bbbb.k..","kkkbbwwbbkkk","...bwwwwb...","kkkbbwwbbkkk",".k..bwwb..k.","k...hbbh...k",".....hh....."],
+romansnail:["......ffff..","....ffbbbff.","k.k.fbffbbf.",".s.sfbfbfbf.",".sssfbffbbf.","sssssfbbbf..",".ssssssssss."],
+celandine:["..y.y.......",".yyoyy..y.y.","..yyy..yyoyy","...G....yyy.","...G..G..G..","..lGl.G.lG..",".lllGlGlllG.","..llGGGll...",".lll.G.lll..","..l..G..l...",".....G......",".....o......"],
+yarrow:["..www.www...",".wwwwwwwww..","..wywwwyw...","...GwGwG....","....GGG.....",".l...G...l..","lll..G..lll.",".lllGGGlll..","..ll.G.ll...",".lll.G.lll..","..l..G..l...",".....G......"],
+tansy:[".yy.yy.yy...",".oy.oy.oy...","..G..G.G....","...G.GG.....","....GG......",".D...G...D..","DDD..G..DDD.",".DDDGGGDDD..","..DD.G.DD...",".DDD.G.DDD..",".....G......",".....G......"],
+thistle:["....vvv.....","...vpvpv....","...vvvvv....","...GDGDG....","...DGDGD....","....GGG.....","G....G....G.",".GD..G..DG..","..GDGGGDG...",".G..DGD..G..","...G.G.G....",".....G......",".....G......"],
+bugloss:[".....p......","....pup.....","....uuG.....","...puuu.....","....Guup....","...uuuG.....","....Guuu....","..G.uuG.....","...GGGu.G...","....GGGG....","..GGGG.G....",".....GGG....",".....G......",".....G......"],
+luridus:["....ffff....","..ffffffff..",".ffOfffffff.","ffffffOfffff","fffffffffOff",".oooooooooo.","....yryy....","....ryry....","...yryryy...","...ryryry...","....yryy....","....yyyy...."],
+yellowstainer:["....wwww....","..wwwwwwww..",".wwwwgwwwww.","wwwwwwwwwgww",".pppppppppp.","....wwww....","...wwwwww...","....wwww....","....wwww....","....wwyw....","...yyyyyy..."],
+weepingwidow:["....ffff....","..ffzfffff..",".fffffzffff.","ffzffffffzff","fhfhfhfhfhfh",".hkhhkhhkhh.","....xxxx....","....xxxx....","....xhxx....","...xxxxx....","....xxxx...."],
+fairyring:["..fff...fff.",".fffff.fffff",".xxxxx.xxxxx","...x.....x..","...x.....x..","l..x..l..x.l","lllxlllllxll"],
+micaceus:["...ff.......","..fwff...ff.","..ffzf..fwff",".fzffzf.ffzf",".ffzffz.fzff",".zfzfzf.zfzf","...ww....ww.","...ww....ww.","..hwwhhhhwwh",".hhhhhhhhhhh"],
 sheep:["..wwwwww....",".wwwwwwwwkk.","wwwwwwwwkskk","wwwwwwwwwkk.","wwwwwwwww...",".wwwwwww....","..k.k.k.k..."]
 };
 const PF = ["...GGGGGG...","..GGGGGGGG..","..DDDDDDDD..","..hssssssh..","..skssssks..","..ssssssss..","...ssssss...",".yyykddkyyy.","yyyykddkyyyy","syyyyyyyyyys","s.yyyyyyyy.s","..nnnnnnnn.."];
@@ -557,9 +621,10 @@ en: {teaseB: 'Teaser', tease: 'This is an early version on a made-up map, and it
   quizQ: 'Which species is it?', wrong: 'Not quite. Take another look.', isNew: 'New species!', seen: 'Seen', unknown: 'Not found yet', lookIn: 'Look in',
   dusk: 'at dusk', day: 'by day', a: 'A: continue', back: 'B: back', move: 'move', done: 'You have logged every species in old Sydhavn. Well spotted!',
   toDusk: 'You rest on the bench until dusk falls.', toDay: 'You rest on the bench until morning.',
+  photo: 'photo', photoBig: 'large',
   keys: '<kbd>Arrows</kbd> or <kbd>WASD</kbd> move · <kbd>Z</kbd> / <kbd>Space</kbd> act (A) · <kbd>X</kbd> field diary (B) · <kbd>C</kbd> map · <kbd>M</kbd> sound · <kbd>L</kbd> language',
-  kind: {bird: 'Bird', mammal: 'Mammal', insect: 'Insect', amphibian: 'Amphibian', plant: 'Plant', fungus: 'Fungus', lichen: 'Lichen', tree: 'Tree'},
-  kindA: {bird: 'a bird', mammal: 'a mammal', insect: 'an insect', amphibian: 'an amphibian', plant: 'a plant', fungus: 'a fungus', lichen: 'a lichen', tree: 'a tree'},
+  kind: {bird: 'Bird', mammal: 'Mammal', insect: 'Insect', amphibian: 'Amphibian', plant: 'Plant', fungus: 'Fungus', lichen: 'Lichen', tree: 'Tree', spider: 'Spider', snail: 'Snail'}, gbifN: n => 'GBIF, these areas: ' + n.toLocaleString('en-GB') + (n === 1 ? ' record' : ' records'),
+  kindA: {bird: 'a bird', mammal: 'a mammal', insect: 'an insect', amphibian: 'an amphibian', plant: 'a plant', fungus: 'a fungus', lichen: 'a lichen', tree: 'a tree', spider: 'a spider', snail: 'a snail'},
   diary: 'Field diary', tabGame: 'Sydhavn', page: 'page', enter: 'Enter', leave: 'Leave',
   arIntro: 'Do you log your finds on arter.dk? Add your name, and the species you have found for real are written into your field diary.',
   arHow: 'Type your name in the box under the game, exactly as it is shown on your arter.dk profile.',
@@ -593,9 +658,10 @@ da: {teaseB: 'Teaser', tease: 'Dette er en tidlig version på et opdigtet kort, 
   quizQ: 'Hvilken art er det?', wrong: 'Ikke helt. Kig en gang til.', isNew: 'Ny art!', seen: 'Set', unknown: 'Ikke fundet endnu', lookIn: 'Led i',
   dusk: 'i skumringen', day: 'om dagen', a: 'A: videre', back: 'B: tilbage', move: 'flyt', done: 'Du har fundet alle arter i det gamle Sydhavn. Godt set!',
   toDusk: 'Du hviler på bænken, til skumringen falder på.', toDay: 'Du hviler på bænken, til det bliver morgen.',
-  keys: '<kbd>Piletaster</kbd> eller <kbd>WASD</kbd> gå · <kbd>Z</kbd> / <kbd>Mellemrum</kbd> handling (A) · <kbd>X</kbd> feltdagbog (B) · <kbd>C</kbd> kort · <kbd>M</kbd> lyd · <kbd>L</kbd> sprog',
-  kind: {bird: 'Fugl', mammal: 'Pattedyr', insect: 'Insekt', amphibian: 'Padde', plant: 'Plante', fungus: 'Svamp', lichen: 'Lav', tree: 'Træ'},
-  kindA: {bird: 'en fugl', mammal: 'et pattedyr', insect: 'et insekt', amphibian: 'en padde', plant: 'en plante', fungus: 'en svamp', lichen: 'en lav', tree: 'et træ'},
+  photo: 'foto', photoBig: 'stort',
+  keys: '<kbd>Piletaster</kbd> eller <kbd>WASD</kbd> gå · <kbd>Z</kbd> / <kbd>Mellemrum</kbd> handling (A) · <kbd>X</kbd> feltdagbog (B) · <kbd>C</kbd> kort · <kbd>Q</kbd> <kbd>E</kbd> fotos · <kbd>F</kbd> stort foto · <kbd>M</kbd> lyd',
+  kind: {bird: 'Fugl', mammal: 'Pattedyr', insect: 'Insekt', amphibian: 'Padde', plant: 'Plante', fungus: 'Svamp', lichen: 'Lav', tree: 'Træ', spider: 'Edderkop', snail: 'Snegl'}, gbifN: n => 'GBIF, disse områder: ' + n.toLocaleString('da-DK') + ' fund',
+  kindA: {bird: 'en fugl', mammal: 'et pattedyr', insect: 'et insekt', amphibian: 'en padde', plant: 'en plante', fungus: 'en svamp', lichen: 'en lav', tree: 'et træ', spider: 'en edderkop', snail: 'en snegl'},
   diary: 'Feltdagbog', tabGame: 'Sydhavn', page: 'side', enter: 'Gå ind', leave: 'Gå ud',
   arIntro: 'Registrerer du dine fund på arter.dk? Tilføj dit navn, så bliver de arter, du har fundet i virkeligheden, skrevet ind i din feltdagbog.',
   arHow: 'Skriv dit navn i feltet under spillet, præcis som det står på din arter.dk-profil.',
@@ -622,97 +688,170 @@ da: {teaseB: 'Teaser', tease: 'Dette er en tidlig version på et opdigtet kort, 
     park: ['Valbyparken var engang losseplads, ligesom Tippen. Se den nu.', 'Rosenhaven summer af humlebier, og sommerfuglene elsker den også.'],
     walker: ['Nogle dyr kommer kun frem i skumringen. Sæt dig på en bænk, hvis du ikke vil vente.']}}
 };
-let lang = 'en';
-try { if (/\.da(\.html)?$|\/da$/.test(new URL(document.referrer).pathname) || /^da\b/i.test(navigator.language || '')) lang = 'da'; } catch (e) { if (/^da\b/i.test(navigator.language || '')) lang = 'da'; }
+let lang = 'da';   // Danish only for now; the English texts are kept for later
 const L = () => TXT[lang];
 
 /* ---------- species ---------- */
 // when: day | dusk | any. move: hop | float | fly | hover | still. far: observed from a distance. high: drawn above treetops. on: sits on a solid tile. hidden: the tile itself is the species.
 const SPECIES = [
-{id:'sparrow',da:'Gråspurv',en:'House sparrow',lat:'Passer domesticus',gk:5231190,kind:'bird',when:'day',move:'hop',z:['mozart','gamle'],spots:[[63,29],[72,36],[50,33]],r:1,
+{id:'sparrow',da:'Gråspurv',en:'House sparrow',lat:'Passer domesticus',gk:5231190,g:177,kind:'bird',when:'day',move:'hop',z:['mozart','gamle'],spots:[[63,29],[72,36],[50,33]],r:1,
  f:{en:'Lives in noisy flocks close to people and nests under roof tiles. The male wears a black bib.',da:'Lever i larmende flokke tæt på mennesker og yngler under tagsten. Hannen har sort hagesmæk.'}},
-{id:'blackbird',da:'Solsort',en:'Blackbird',lat:'Turdus merula',gk:2490719,kind:'bird',when:'any',move:'hop',z:['karen','valby','kirk'],spots:[[36,35],[19,68],[37,9]],r:1,
+{id:'blackbird',da:'Solsort',en:'Blackbird',lat:'Turdus merula',gk:2490719,g:1323,kind:'bird',when:'any',move:'hop',z:['karen','valby','kirk'],spots:[[36,35],[19,68],[37,9]],r:1,
  f:{en:'The male is black with an orange-yellow bill, the female brown. Sings from rooftops at dusk.',da:'Hannen er sort med orangegult næb, hunnen brun. Synger fra tagryggene i skumringen.'}},
-{id:'magpie',da:'Husskade',en:'Magpie',lat:'Pica pica',gk:5229490,kind:'bird',when:'day',move:'hop',z:['mozart','gamle'],spots:[[70,36],[56,26],[80,32]],r:1,
+{id:'magpie',da:'Husskade',en:'Magpie',lat:'Pica pica',gk:5229490,g:1129,kind:'bird',when:'day',move:'hop',z:['mozart','gamle'],spots:[[70,36],[56,26],[80,32]],r:1,
  f:{en:'Builds a domed nest of sticks high in a tree. One of very few birds that recognise themselves in a mirror.',da:'Bygger en overdækket kvasrede højt i et træ. En af meget få fugle, der kan genkende sig selv i et spejl.'}},
-{id:'swan',da:'Knopsvane',en:'Mute swan',lat:'Cygnus olor',gk:2498343,kind:'bird',when:'any',move:'float',far:1,z:['havn','fisker'],spots:[[98,26],[76,66]],r:1,
+{id:'swan',da:'Knopsvane',en:'Mute swan',lat:'Cygnus olor',gk:2498343,g:472,kind:'bird',when:'any',move:'float',far:1,z:['havn','fisker'],spots:[[98,26],[76,66]],r:1,
  f:{en:'Denmark\'s national bird. The black knob at the base of the bill is largest on the male.',da:'Danmarks nationalfugl. Den sorte knop ved næbroden er størst hos hannen.'}},
-{id:'coot',da:'Blishøne',en:'Coot',lat:'Fulica atra',gk:2474377,kind:'bird',when:'any',move:'float',far:1,z:['havn','tippen'],spots:[[96,36],[62,68]],r:1,
+{id:'coot',da:'Blishøne',en:'Coot',lat:'Fulica atra',gk:2474377,g:659,kind:'bird',when:'any',move:'float',far:1,z:['havn','tippen'],spots:[[96,36],[62,68]],r:1,
  f:{en:'Black with a white bill and forehead shield. Its toes have lobes instead of webbing.',da:'Sort med hvidt næb og hvid blis i panden. Tæerne har svømmelapper i stedet for svømmehud.'}},
-{id:'heron',da:'Fiskehejre',en:'Grey heron',lat:'Ardea cinerea',gk:9797180,kind:'bird',when:'any',move:'still',far:1,z:['tippen','rotte'],spots:[[52,83],[94,84]],r:2,
+{id:'heron',da:'Fiskehejre',en:'Grey heron',lat:'Ardea cinerea',gk:9797180,g:797,kind:'bird',when:'any',move:'still',far:1,z:['tippen','rotte'],spots:[[52,83],[94,84]],r:2,
  f:{en:'Stands motionless in shallow water waiting for fish. Flies with its neck folded into an S.',da:'Står ubevægelig på lavt vand og venter på fisk. Flyver med halsen foldet i et S.'}},
-{id:'cormorant',da:'Skarv',en:'Great cormorant',lat:'Phalacrocorax carbo',gk:2481890,kind:'bird',when:'day',move:'still',far:1,z:['fisker','rotte'],spots:[[84,73],[96,80]],r:2,
+{id:'cormorant',da:'Skarv',en:'Great cormorant',lat:'Phalacrocorax carbo',gk:2481890,g:407,kind:'bird',when:'day',move:'still',far:1,z:['fisker','rotte'],spots:[[84,73],[96,80]],r:2,
  f:{en:'Its plumage soaks through when it dives, so it perches with its wings spread to dry.',da:'Fjerdragten bliver gennemblødt, når den dykker, så den sidder med udbredte vinger og tørrer.'}},
-{id:'owl',da:'Natugle',en:'Tawny owl',lat:'Strix aluco',gk:9282206,kind:'bird',when:'dusk',move:'still',far:1,high:1,z:['kirk'],spots:[[58,6],[27,14]],r:3,
+{id:'owl',da:'Natugle',en:'Tawny owl',lat:'Strix aluco',gk:9282206,g:11,kind:'bird',when:'dusk',move:'still',far:1,high:1,z:['kirk'],spots:[[58,6],[27,14]],r:3,
  f:{en:'Denmark\'s most common owl. Nests in hollows in old trees and hunts mice by night.',da:'Danmarks almindeligste ugle. Yngler i hule gamle træer og jager mus om natten.'}},
-{id:'nightingale',da:'Nattergal',en:'Thrush nightingale',lat:'Luscinia luscinia',gk:2492542,kind:'bird',when:'dusk',move:'still',far:1,high:1,z:['tippen'],spots:[[47,58],[64,75]],r:3,
+{id:'nightingale',da:'Nattergal',en:'Thrush nightingale',lat:'Luscinia luscinia',gk:2492542,g:103,kind:'bird',when:'dusk',move:'still',far:1,high:1,z:['tippen'],spots:[[47,58],[64,75]],r:3,
  f:{en:'A plain brown bird with a powerful song, heard from dense scrub on nights in May and June.',da:'En uanselig brun fugl med en kraftfuld sang, der høres fra tæt krat på nætter i maj og juni.'}},
-{id:'kestrel',da:'Tårnfalk',en:'Kestrel',lat:'Falco tinnunculus',gk:9616058,kind:'bird',when:'day',move:'hover',far:1,high:1,z:['tippen','valby'],spots:[[52,61],[25,63]],r:2,
+{id:'kestrel',da:'Tårnfalk',en:'Kestrel',lat:'Falco tinnunculus',gk:9616058,g:545,kind:'bird',when:'day',move:'hover',far:1,high:1,z:['tippen','valby'],spots:[[52,61],[25,63]],r:2,
  f:{en:'Hovers on the spot over open grassland while it scans for voles.',da:'Muser: står stille i luften over åbent græsland, mens den spejder efter mus.'}},
-{id:'squirrel',da:'Egern',en:'Red squirrel',lat:'Sciurus vulgaris',gk:8211070,kind:'mammal',when:'day',move:'hop',z:['kirk','karen'],spots:[[66,9],[39,34]],r:2,
+{id:'robin',da:'Rødhals',en:'Robin',lat:'Erithacus rubecula',gk:2492462,g:1882,kind:'bird',when:'any',move:'hop',z:['kirk','tippen','valby'],spots:[[30,8],[50,62],[14,60]],r:1,
+ f:{en:'Sings almost all year, even on winter evenings under street lamps. Both sexes wear the orange breast.',da:'Synger næsten hele året, også på vinteraftener under gadelygter. Begge køn har det orange bryst.'}},
+{id:'wren',da:'Gærdesmutte',en:'Wren',lat:'Troglodytes troglodytes',gk:5231438,g:1596,kind:'bird',when:'any',move:'hop',z:['kirk','valby'],spots:[[84,10],[8,66]],r:2,
+ f:{en:'One of Denmark\'s smallest birds, with one of the loudest songs. It often holds its short tail straight up.',da:'En af Danmarks mindste fugle, men med en af de kraftigste sange. Den holder ofte den korte hale lige op.'}},
+{id:'chiffchaff',da:'Gransanger',en:'Chiffchaff',lat:'Phylloscopus collybita',gk:2493091,g:1753,kind:'bird',when:'day',move:'hop',z:['kirk','tippen'],spots:[[70,12],[60,74]],r:2,
+ f:{en:'Sings its English name, chiff-chaff, chiff-chaff, from the treetops from March on. Dark legs tell it from the willow warbler.',da:'Synger sit engelske navn, chiff-chaff, fra trætoppene fra marts. De mørke ben skiller den fra løvsangeren.'}},
+{id:'goldcrest',da:'Fuglekonge',en:'Goldcrest',lat:'Regulus regulus',gk:2484596,g:1434,kind:'bird',when:'day',move:'still',far:1,high:1,z:['kirk'],spots:[[40,5],[76,6]],r:3,
+ f:{en:'Europe\'s smallest bird, at about five grams. It hunts tiny insects among the needles of conifers and calls very high and thin.',da:'Europas mindste fugl, omkring fem gram. Den jager små insekter mellem nåletræernes nåle og kalder meget højt og fint.'}},
+{id:'greattit',da:'Musvit',en:'Great tit',lat:'Parus major',gk:9705453,g:1191,kind:'bird',when:'day',move:'hop',z:['kirk','valby','gamle'],spots:[[26,10],[10,72],[48,40]],r:1,
+ f:{en:'The black stripe down the yellow belly is broader on the male. Its ringing two-note song is one of the first signs of spring.',da:'Den sorte stribe ned over den gule bug er bredest hos hannen. Den klingende, tostavede sang er et af de første forårstegn.'}},
+{id:'treecreeper',da:'Korttået træløber',en:'Short-toed treecreeper',lat:'Certhia brachydactyla',gk:7806848,g:1294,kind:'bird',when:'day',move:'still',on:1,z:['kirk'],spots:[[60,10],[33,12]],r:2,
+ f:{en:'Creeps up tree trunks like a mouse and probes the bark with its curved bill. Found only locally in Denmark, yet recorded over a thousand times at Vestre Kirkegård.',da:'Kravler op ad stammerne som en mus og piller i barken med sit krumme næb. Findes kun lokalt i Danmark, men er registreret over tusind gange på Vestre Kirkegård.'}},
+{id:'jay',da:'Skovskade',en:'Jay',lat:'Garrulus glandarius',gk:5229493,g:1654,kind:'bird',when:'day',move:'hop',z:['kirk','valby'],spots:[[48,6],[22,70]],r:2,
+ f:{en:'Buries thousands of acorns each autumn and forgets some of them, which plants new oaks. Look for the blue patch on the wing.',da:'Gemmer tusindvis af agern hvert efterår og glemmer nogle af dem, så nye ege spirer. Se efter det blå felt på vingen.'}},
+{id:'fieldfare',da:'Sjagger',en:'Fieldfare',lat:'Turdus pilaris',gk:2490737,g:1244,kind:'bird',when:'day',move:'hop',z:['valby','tippen'],spots:[[20,56],[44,62]],r:1,
+ f:{en:'A large thrush with a grey head and a chattering call. In winter, flocks strip the berries from trees and bushes.',da:'En stor drossel med gråt hoved og et skræppende kald. Om vinteren plyndrer flokke træer og buske for bær.'}},
+{id:'woodpigeon',da:'Ringdue',en:'Woodpigeon',lat:'Columba palumbus',gk:2495455,g:1217,kind:'bird',when:'day',move:'hop',z:['kirk','valby','gamle'],spots:[[52,13],[26,52],[86,20]],r:1,
+ f:{en:'Denmark\'s largest pigeon, with a white patch on the neck and a white band across each wing. Its wings clap loudly at take-off.',da:'Danmarks største due, med en hvid plet på halsen og et hvidt bånd over hver vinge. Vingerne klapper højlydt, når den letter.'}},
+{id:'mallard',da:'Gråand',en:'Mallard',lat:'Anas platyrhynchos',gk:9761484,g:1010,kind:'bird',when:'any',move:'float',far:1,z:['valby','tippen','havn'],spots:[[36,74],[60,84],[97,22]],r:1,
+ f:{en:'The drake has a bottle-green head, the duck is mottled brown. Only the female gives the loud quack.',da:'Andrikken har flaskegrønt hoved, anden er brunspættet. Det er kun hunnen, der siger det høje rap.'}},
+{id:'commongull',da:'Stormmåge',en:'Common gull',lat:'Larus canus',gk:7982160,g:1636,kind:'bird',when:'any',move:'float',far:1,z:['valby','havn'],spots:[[33,80],[97,48]],r:1,
+ f:{en:'A medium-sized gull with a gentle face, a dark eye and a greenish-yellow bill. Flocks rest on the lawns of Valbyparken and on the water off it.',da:'En mellemstor måge med et mildt udtryk, mørkt øje og grøngult næb. Flokke raster på Valbyparkens plæner og på vandet ud for den.'}},
+{id:'bhgull',da:'Hættemåge',en:'Black-headed gull',lat:'Chroicocephalus ridibundus',gk:6065824,g:1498,kind:'bird',when:'any',move:'float',far:1,z:['valby','havn','tippen'],spots:[[30,84],[96,42],[70,84]],r:1,
+ f:{en:'The hood is chocolate brown, not black, and only worn in summer. In winter a dark spot behind the eye is all that is left.',da:'Hætten er chokoladebrun, ikke sort, og bæres kun om sommeren. Om vinteren er der kun en mørk plet bag øjet tilbage.'}},
+{id:'sparrowhawk',da:'Spurvehøg',en:'Sparrowhawk',lat:'Accipiter nisus',gk:2480637,g:1123,kind:'bird',when:'day',move:'hover',far:1,high:1,z:['kirk','gamle'],spots:[[66,8],[84,24]],r:3,
+ f:{en:'Hunts small birds in a low, fast dash along hedges and between trees. The female is much larger than the male.',da:'Jager småfugle i lav, hurtig flugt langs hække og mellem træer. Hunnen er meget større end hannen.'}},
+{id:'longeared',da:'Skovhornugle',en:'Long-eared owl',lat:'Asio otus',gk:2497306,g:1035,kind:'bird',when:'day',move:'still',far:1,high:1,z:['kirk'],spots:[[44,8],[80,12]],r:3,
+ f:{en:'The "ears" are tufts of feathers, the real ears are hidden. In winter several owls may spend the day together in the same dense tree.',da:'"Ørerne" er fjertoppe, de rigtige ører sidder skjult. Om vinteren kan flere ugler sidde dagen over i det samme tætte træ.'}},
+{id:'squirrel',da:'Egern',en:'Red squirrel',lat:'Sciurus vulgaris',gk:8211070,g:687,kind:'mammal',when:'day',move:'hop',z:['kirk','karen'],spots:[[66,9],[39,34]],r:2,
  f:{en:'Buries nuts and seeds for winter and forgets some of them, which helps trees spread.',da:'Gemmer nødder og frø til vinteren og glemmer nogle af dem, så træerne bliver spredt.'}},
-{id:'hedgehog',da:'Pindsvin',en:'Hedgehog',lat:'Erinaceus europaeus',gk:5219616,kind:'mammal',when:'dusk',move:'hop',z:['have','karen'],spots:[[11,35],[30,38]],r:2,
+{id:'hedgehog',da:'Pindsvin',en:'Hedgehog',lat:'Erinaceus europaeus',gk:5219616,g:33,kind:'mammal',when:'dusk',move:'hop',z:['have','karen'],spots:[[11,35],[30,38]],r:2,
  f:{en:'Active at night, eating slugs, beetles and worms. An adult carries several thousand spines.',da:'Nataktivt og æder snegle, biller og orme. Et voksent pindsvin har flere tusinde pigge.'}},
-{id:'fox',da:'Ræv',en:'Red fox',lat:'Vulpes vulpes',gk:5219243,kind:'mammal',when:'dusk',move:'hop',z:['tippen'],spots:[[60,74],[48,62]],r:3,
+{id:'fox',da:'Ræv',en:'Red fox',lat:'Vulpes vulpes',gk:5219243,g:34,kind:'mammal',when:'dusk',move:'hop',z:['tippen'],spots:[[60,74],[48,62]],r:3,
  f:{en:'Thrives in the city. Mostly out at dusk and at night, eating anything from voles to fallen fruit.',da:'Trives i byen. Mest fremme i skumringen og om natten og æder alt fra mus til nedfaldsfrugt.'}},
-{id:'bat',da:'Vandflagermus',en:'Daubenton\'s bat',lat:'Myotis daubentonii',gk:2432439,kind:'mammal',when:'dusk',move:'fly',far:1,high:1,z:['havn','tippen'],spots:[[95,35],[62,69]],r:3,
+{id:'bat',da:'Vandflagermus',en:'Daubenton\'s bat',lat:'Myotis daubentonii',gk:2432439,g:1,kind:'mammal',when:'dusk',move:'fly',far:1,high:1,z:['havn','tippen'],spots:[[95,35],[62,69]],r:3,
  f:{en:'Hunts low over calm water and scoops insects off the surface with its large feet.',da:'Jager lavt over stille vand og fanger insekter på overfladen med sine store fødder.'}},
-{id:'bumblebee',da:'Mørk jordhumle',en:'Buff-tailed bumblebee',lat:'Bombus terrestris',gk:1340503,kind:'insect',when:'day',move:'fly',z:['have','valby'],spots:[[6,24],[12,58]],r:1,
+{id:'bumblebee',da:'Mørk jordhumle',en:'Buff-tailed bumblebee',lat:'Bombus terrestris',gk:1340503,g:1,kind:'insect',when:'day',move:'fly',z:['have','valby'],spots:[[6,24],[12,58]],r:1,
  f:{en:'The queen is among the first bumblebees on the wing in spring. Nests underground, often in an old mouse hole.',da:'Dronningen er blandt de første humlebier på vingerne om foråret. Boet ligger under jorden, ofte i et gammelt musehul.'}},
-{id:'admiral',da:'Admiral',en:'Red admiral',lat:'Vanessa atalanta',gk:1898286,kind:'insect',when:'day',move:'fly',z:['valby','karen'],spots:[[18,61],[35,36]],r:2,
+{id:'admiral',da:'Admiral',en:'Red admiral',lat:'Vanessa atalanta',gk:1898286,g:68,kind:'insect',when:'day',move:'fly',z:['valby','karen'],spots:[[18,61],[35,36]],r:2,
  f:{en:'A migrant that arrives from the south each year. In autumn it feeds on rotting fruit and ivy flowers.',da:'En trækgæst, der hvert år kommer sydfra. Om efteråret suger den på rådden frugt og vedbendblomster.'}},
-{id:'ladybird',da:'Syvplettet mariehøne',en:'Seven-spot ladybird',lat:'Coccinella septempunctata',gk:4990191,kind:'insect',when:'day',move:'still',z:['tippen'],spots:[[53,60],[70,66]],r:1,
+{id:'ladybird',da:'Syvplettet mariehøne',en:'Seven-spot ladybird',lat:'Coccinella septempunctata',gk:4990191,g:26,kind:'insect',when:'day',move:'still',z:['tippen'],spots:[[53,60],[70,66]],r:1,
  f:{en:'Both adults and larvae eat aphids. A single larva eats hundreds before it pupates.',da:'Både voksne og larver æder bladlus. En enkelt larve æder flere hundrede, før den forpupper sig.'}},
-{id:'dragonfly',da:'Blå mosaikguldsmed',en:'Southern hawker',lat:'Aeshna cyanea',gk:1425240,kind:'insect',when:'day',move:'fly',far:1,z:['tippen','kirk','karen'],spots:[[61,71],[83,9],[28,40]],r:2,
+{id:'dragonfly',da:'Blå mosaikguldsmed',en:'Southern hawker',lat:'Aeshna cyanea',gk:1425240,g:5,kind:'insect',when:'day',move:'fly',far:1,z:['tippen','kirk','karen'],spots:[[61,71],[83,9],[28,40]],r:2,
  f:{en:'A large, inquisitive dragonfly that often flies right up to people. The larva lives in ponds for a couple of years.',da:'En stor og nysgerrig guldsmed, der ofte flyver helt hen til mennesker. Larven lever et par år i vandhuller.'}},
-{id:'toad',da:'Grønbroget tudse',en:'Green toad',lat:'Bufotes viridis',gk:9529916,kind:'amphibian',when:'dusk',move:'hop',z:['tippen'],spots:[[59,70],[65,70]],r:3,
+{id:'commonblue',da:'Almindelig blåfugl',en:'Common blue',lat:'Polyommatus icarus',gk:5140214,g:53,kind:'insect',when:'day',move:'fly',z:['tippen'],spots:[[55,64],[66,72]],r:2,
+ f:{en:'The male is bright blue above, the female mostly brown. The caterpillars feed on bird\'s-foot trefoil and other plants of the pea family.',da:'Hannen er klart blå på oversiden, hunnen mest brun. Larverne lever på kællingetand og andre ærteblomster.'}},
+{id:'tortoiseshell',da:'Nældens takvinge',en:'Small tortoiseshell',lat:'Aglais urticae',gk:1894840,g:50,kind:'insect',when:'day',move:'fly',z:['tippen','valby'],spots:[[48,72],[13,56]],r:2,
+ f:{en:'Spends the winter as an adult in sheds and attics, so it is among the first butterflies of spring. The caterpillars eat stinging nettles.',da:'Overvintrer som voksen i skure og på lofter og er derfor blandt forårets første sommerfugle. Larverne æder stor nælde.'}},
+{id:'harlequin',da:'Harlekinmariehøne',en:'Harlequin ladybird',lat:'Harmonia axyridis',gk:4989904,g:37,kind:'insect',when:'any',move:'still',z:['tippen','have','gamle'],spots:[[54,66],[8,30],[80,44]],r:1,
+ f:{en:'An Asian ladybird that reached Denmark in the 2000s and is now common in the city. Its colours and number of spots vary hugely.',da:'En asiatisk mariehøne, som kom til Danmark i 2000\'erne og nu er almindelig i byen. Farver og antal pletter varierer enormt.'}},
+{id:'firebug',da:'Ildtæge',en:'Firebug',lat:'Pyrrhocoris apterus',gk:4486826,g:29,kind:'insect',when:'day',move:'still',z:['gamle','kirk'],spots:[[78,26],[40,13]],r:1,
+ f:{en:'Gathers in red-and-black crowds at the foot of lime trees, where it sucks on fallen seeds. It has spread quickly in Danish towns in recent years.',da:'Samles i rød-sorte flokke ved foden af lindetræer, hvor den suger på nedfaldne frø. Den har bredt sig hurtigt i danske byer de seneste år.'}},
+{id:'crossspider',da:'Korsedderkop',en:'Garden spider',lat:'Araneus diadematus',gk:2160133,g:28,kind:'spider',when:'any',move:'still',z:['tippen','gamle','have'],spots:[[68,58],[52,44],[14,40]],r:1,
+ f:{en:'Named after the white cross on its back. It spins a new wheel web most nights and eats the old one.',da:'Opkaldt efter det hvide kors på bagkroppen. Den spinder et nyt hjulspind de fleste nætter og æder det gamle.'}},
+{id:'romansnail',da:'Vinbjergsnegl',en:'Roman snail',lat:'Helix pomatia',gk:2294287,g:24,kind:'snail',when:'any',move:'still',z:['tippen','valby','have'],spots:[[42,60],[28,58],[17,24]],r:1,
+ f:{en:'Denmark\'s largest land snail. It was probably brought here in the Middle Ages as food, and it seals its shell with a chalky lid for the winter.',da:'Danmarks største landsnegl. Den blev formentlig indført i middelalderen som mad, og den lukker huset med et kalklåg om vinteren.'}},
+{id:'toad',da:'Grønbroget tudse',en:'Green toad',lat:'Bufotes viridis',gk:9529916,g:3,kind:'amphibian',when:'dusk',move:'hop',z:['tippen'],spots:[[59,70],[65,70]],r:3,
  f:{en:'A rare, protected toad with green blotches. It breeds in shallow, sunlit pools near the coast.',da:'En sjælden og fredet tudse med grønne pletter. Den yngler i lavvandede, solbeskinnede vandhuller nær kysten.'}},
-{id:'birch',da:'Vorte-birk',en:'Silver birch',lat:'Betula pendula',gk:5331916,kind:'tree',when:'any',move:'still',z:[],spots:[],
+{id:'commontoad',da:'Skrubtudse',en:'Common toad',lat:'Bufo bufo',gk:5217160,g:80,kind:'amphibian',when:'dusk',move:'hop',z:['karen','have'],spots:[[30,36],[10,34]],r:2,
+ f:{en:'Walks more than it hops, and has warty skin and copper-coloured eyes. In spring it often returns to the pond where it was born.',da:'Går mere, end den hopper, og har vortet hud og kobberfarvede øjne. Om foråret vender den ofte tilbage til det vandhul, hvor den selv blev født.'}},
+{id:'newt',da:'Lille vandsalamander',en:'Smooth newt',lat:'Lissotriton vulgaris',gk:5218405,g:22,kind:'amphibian',when:'any',move:'still',z:['karen','valby'],spots:[[33,30],[20,62]],r:3,
+ f:{en:'Lives on land for most of the year and moves to ponds in spring. The breeding male grows a wavy crest along his back.',da:'Lever på land det meste af året og søger til vandhuller om foråret. I yngletiden får hannen en bølget kam langs ryggen.'}},
+{id:'birch',da:'Vorte-birk',en:'Silver birch',lat:'Betula pendula',gk:5331916,g:9,kind:'tree',when:'any',move:'still',z:[],spots:[],
  c:{en:'White bark with black cracks and drooping twigs.',da:'Hvid bark med sorte sprækker og hængende kviste.'},
  f:{en:'A pioneer tree that quickly colonises open ground, like the old landfill at Tippen.',da:'Et pionertræ, der hurtigt indtager åben jord, som den gamle losseplads på Tippen.'}},
-{id:'oak',da:'Stilk-eg',en:'Pedunculate oak',lat:'Quercus robur',gk:2878688,kind:'tree',when:'any',move:'still',z:[],spots:[],
+{id:'oak',da:'Stilk-eg',en:'Pedunculate oak',lat:'Quercus robur',gk:2878688,g:16,kind:'tree',when:'any',move:'still',z:[],spots:[],
  c:{en:'Lobed leaves and a broad crown. The acorns sit on long stalks.',da:'Lappede blade og bred krone. Agernene sidder på lange stilke.'},
  f:{en:'Can live for many hundreds of years. Old oaks are home to more insects, fungi and lichens than almost any other Danish tree.',da:'Kan blive mange hundrede år gammel. Gamle ege huser flere insekter, svampe og laver end næsten noget andet dansk træ.'}},
-{id:'yew',da:'Almindelig taks',en:'Yew',lat:'Taxus baccata',gk:5284517,kind:'tree',when:'any',move:'still',z:[],spots:[],
+{id:'yew',da:'Almindelig taks',en:'Yew',lat:'Taxus baccata',gk:5284517,g:10,kind:'tree',when:'any',move:'still',z:[],spots:[],
  c:{en:'Dark, flat needles and soft red cups around the seeds.',da:'Mørke, flade nåle og bløde røde frøkapper om frøene.'},
  f:{en:'Evergreen and very slow-growing. Almost every part is poisonous, except the red flesh around the seed.',da:'Stedsegrøn og meget langsomt voksende. Næsten hele planten er giftig, undtagen den røde frøkappe.'}},
 {id:'lime',da:'Park-lind',en:'Common lime',lat:'Tilia × europaea',gk:3152046,kind:'tree',when:'any',move:'still',z:[],spots:[],
  c:{en:'Heart-shaped leaves, and a tuft of shoots at the foot of the trunk.',da:'Hjerteformede blade og en dusk af skud ved stammens fod.'},
  f:{en:'A hybrid of small-leaved and large-leaved lime, and a classic avenue tree. In July the flowers are full of bees.',da:'En krydsning mellem småbladet og storbladet lind og et klassisk allétræ. I juli er blomsterne fulde af bier.'}},
-{id:'willow',da:'Hvid-pil',en:'White willow',lat:'Salix alba',gk:5372513,kind:'tree',when:'any',move:'still',z:[],spots:[],
+{id:'willow',da:'Hvid-pil',en:'White willow',lat:'Salix alba',gk:5372513,g:2,kind:'tree',when:'any',move:'still',z:[],spots:[],
  c:{en:'Long, narrow leaves with a silvery sheen, close to water.',da:'Lange, smalle blade med sølvskær, tæt ved vand.'},
  f:{en:'Thrives with wet feet. Willow bark contains salicin, the substance that led to aspirin.',da:'Trives med våde fødder. Pilebark indeholder salicin, stoffet der førte til aspirin.'}},
-{id:'chestnut',da:'Hestekastanje',en:'Horse chestnut',lat:'Aesculus hippocastanum',gk:3189815,kind:'tree',when:'any',move:'still',z:[],spots:[],
+{id:'chestnut',da:'Hestekastanje',en:'Horse chestnut',lat:'Aesculus hippocastanum',gk:3189815,g:16,kind:'tree',when:'any',move:'still',z:[],spots:[],
  c:{en:'Hand-shaped leaves and upright white flower candles in May.',da:'Håndformede blade og oprette hvide blomsterlys i maj.'},
  f:{en:'Comes from the Balkans and was planted in parks all over Europe. In autumn it drops shiny brown conkers.',da:'Stammer fra Balkan og er plantet i parker over hele Europa. Om efteråret taber den blanke brune kastanjer.'}},
-{id:'reed',da:'Tagrør',en:'Common reed',lat:'Phragmites australis',gk:5290149,kind:'plant',when:'any',move:'still',on:1,hidden:1,z:['tippen','havn','rotte'],spots:[[60,68],[96,38],[88,84]],
+{id:'reed',da:'Tagrør',en:'Common reed',lat:'Phragmites australis',gk:5290149,g:16,kind:'plant',when:'any',move:'still',on:1,hidden:1,z:['tippen','havn','rotte'],spots:[[60,68],[96,38],[88,84]],
  c:{en:'Very tall grass with feathery plumes, standing in water.',da:'Meget højt græs med fjeragtige toppe, der står i vand.'},
  f:{en:'Denmark\'s tallest grass. Reed beds shelter nesting birds, and reeds are cut for thatched roofs.',da:'Danmarks højeste græs. Rørskove giver ly til ynglefugle, og rørene høstes til stråtage.'}},
-{id:'willowherb',da:'Gederams',en:'Rosebay willowherb',lat:'Chamaenerion angustifolium',gk:6428353,kind:'plant',when:'any',move:'still',z:['tippen'],spots:[[49,60],[66,62],[58,66]],
+{id:'willowherb',da:'Gederams',en:'Rosebay willowherb',lat:'Chamaenerion angustifolium',gk:6428353,g:5,kind:'plant',when:'any',move:'still',z:['tippen'],spots:[[49,60],[66,62],[58,66]],
  c:{en:'A tall spike of pink flowers on open, disturbed ground.',da:'Et højt aks af lyserøde blomster på åben, forstyrret jord.'},
  f:{en:'Its fluffy seeds travel far on the wind, so it is quick to arrive on bare ground.',da:'De dunede frø flyver langt med vinden, så den er hurtig til at indfinde sig på bar jord.'}},
-{id:'hogweed',da:'Kæmpe-bjørneklo',en:'Giant hogweed',lat:'Heracleum mantegazzianum',gk:3034825,kind:'plant',when:'any',move:'still',z:['tippen'],spots:[[63,62],[71,60]],
+{id:'hogweed',da:'Kæmpe-bjørneklo',en:'Giant hogweed',lat:'Heracleum mantegazzianum',gk:3034825,g:18,kind:'plant',when:'any',move:'still',z:['tippen'],spots:[[63,62],[71,60]],
  c:{en:'Huge white umbels, taller than you are. Do not touch.',da:'Kæmpestore hvide skærme, højere end dig selv. Rør den ikke.'},
  f:{en:'An invasive plant up to three metres tall. The sap burns skin in sunlight. Grazing sheep keep it down.',da:'En invasiv plante på op til tre meter. Saften ætser huden i sollys. Græssende får holder den nede.'}},
-{id:'nettle',da:'Stor nælde',en:'Stinging nettle',lat:'Urtica dioica',gk:7960979,kind:'plant',when:'any',move:'still',z:['karen','have','tippen'],spots:[[40,38],[5,41],[73,64]],
+{id:'nettle',da:'Stor nælde',en:'Stinging nettle',lat:'Urtica dioica',gk:7960979,g:22,kind:'plant',when:'any',move:'still',z:['karen','have','tippen'],spots:[[40,38],[5,41],[73,64]],
  c:{en:'Toothed leaves in opposite pairs, covered in stinging hairs.',da:'Savtakkede, modsatte blade dækket af brændhår.'},
  f:{en:'Food plant for the caterpillars of red admiral, peacock and small tortoiseshell.',da:'Foderplante for larverne af admiral, dagpåfugleøje og nældens takvinge.'}},
+{id:'celandine',da:'Svaleurt',en:'Greater celandine',lat:'Chelidonium majus',gk:5334186,g:47,kind:'plant',when:'any',move:'still',z:['valby','have'],spots:[[9,54],[15,28]],
+ c:{en:'Small yellow flowers with four petals above soft, lobed leaves.',da:'Små gule blomster med fire kronblade over bløde, lappede blade.'},
+ f:{en:'A broken stem bleeds bright orange sap. Ants carry its seeds away, which is how it spreads along walls and hedges.',da:'En knækket stængel bløder klart orange saft. Myrer slæber frøene væk, og sådan spreder den sig langs mure og hække.'}},
+{id:'yarrow',da:'Almindelig røllike',en:'Yarrow',lat:'Achillea millefolium',gk:3120060,g:46,kind:'plant',when:'any',move:'still',z:['tippen','karen'],spots:[[58,62],[28,28]],
+ c:{en:'A flat head of many small white flowers over feathery leaves.',da:'En flad skærm af mange små hvide blomster over fjerfine blade.'},
+ f:{en:'Each leaf is cut into hundreds of tiny segments, which gave it the Latin name millefolium, "thousand leaves".',da:'Hvert blad er delt i hundredvis af små afsnit, deraf det latinske navn millefolium, "tusindblad".'}},
+{id:'tansy',da:'Rejnfan',en:'Tansy',lat:'Tanacetum vulgare',gk:3118274,g:43,kind:'plant',when:'any',move:'still',z:['tippen','valby'],spots:[[64,64],[24,66]],
+ c:{en:'Flat clusters of yellow buttons, with no petals around them.',da:'Flade halvskærme af gule knapper, helt uden kronblade omkring.'},
+ f:{en:'The whole plant smells strong and spicy when crushed. It was once strewn indoors to keep insects away.',da:'Hele planten dufter kraftigt og krydret, når man knuser den. Før i tiden blev den strøet indendørs for at holde insekter væk.'}},
+{id:'thistle',da:'Horse-tidsel',en:'Spear thistle',lat:'Cirsium vulgare',gk:3112801,g:38,kind:'plant',when:'any',move:'still',z:['tippen'],spots:[[46,64],[70,74]],
+ c:{en:'A purple tuft on a spiny green ball, with fiercely spiny leaves.',da:'En lilla dusk på en tornet grøn kugle, og voldsomt tornede blade.'},
+ f:{en:'Lives for two years: a rosette of leaves the first, flowers the second. Goldfinches love the seeds, and bumblebees the nectar.',da:'Lever i to år: en bladroset det første, blomster det andet. Stillitser elsker frøene, og humlebier nektaren.'}},
+{id:'bugloss',da:'Slangehoved',en:'Viper\'s bugloss',lat:'Echium vulgare',gk:2925892,g:35,kind:'plant',when:'any',move:'still',z:['tippen','karen'],spots:[[52,72],[36,30]],
+ c:{en:'A bristly spike where pink buds open into bright blue flowers.',da:'Et stivhåret aks, hvor lyserøde knopper åbner sig til klart blå blomster.'},
+ f:{en:'Rich in nectar and a magnet for bees and butterflies. It thrives on dry, sunny, stony ground like the old fill that Tippen is made of.',da:'Rig på nektar og en magnet for bier og sommerfugle. Den trives på tør, solrig og stenet bund som den gamle fyldjord, Tippen består af.'}},
 {id:'flyagaric',da:'Rød fluesvamp',en:'Fly agaric',lat:'Amanita muscaria',gk:8168319,kind:'fungus',when:'any',move:'still',z:['tippen'],spots:[[45,67],[50,69]],
  c:{en:'Red cap with white warts, growing under birch.',da:'Rød hat med hvide skæl, vokser under birk.'},
  f:{en:'Poisonous. It lives in partnership with tree roots, very often birch.',da:'Giftig. Den lever i samliv med træers rødder, meget ofte birk.'}},
-{id:'polypore',da:'Birkeporesvamp',en:'Birch polypore',lat:'Fomitopsis betulina',gk:9819973,kind:'fungus',when:'any',move:'still',on:1,z:['tippen'],spots:[[46,68],[49,69]],
+{id:'polypore',da:'Birkeporesvamp',en:'Birch polypore',lat:'Fomitopsis betulina',gk:9819973,g:5,kind:'fungus',when:'any',move:'still',on:1,z:['tippen'],spots:[[46,68],[49,69]],
  c:{en:'A pale, rounded bracket on a birch trunk.',da:'En bleg, afrundet konsol på en birkestamme.'},
  f:{en:'Grows only on birch. Ötzi the Iceman carried pieces of it with him 5,300 years ago.',da:'Vokser kun på birk. Ismanden Ötzi bar stykker af den med sig for 5.300 år siden.'}},
-{id:'jellyear',da:'Almindelig judasøre',en:'Jelly ear',lat:'Auricularia auricula-judae',gk:5249271,kind:'fungus',when:'any',move:'still',on:1,z:['have','karen'],spots:[[12,43],[38,43]],
+{id:'jellyear',da:'Almindelig judasøre',en:'Jelly ear',lat:'Auricularia auricula-judae',gk:5249271,g:26,kind:'fungus',when:'any',move:'still',on:1,z:['have','karen'],spots:[[12,43],[38,43]],
  c:{en:'Brown, rubbery and ear-shaped, on an elder branch.',da:'Brun, gummiagtig og øreformet, på en hyldegren.'},
  f:{en:'Grows mostly on elder. It shrivels up in dry weather and swells again when it rains.',da:'Vokser mest på hyld. Den skrumper ind i tørvejr og svulmer op igen, når det regner.'}},
-{id:'inkcap',da:'Stor parykhat',en:'Shaggy ink cap',lat:'Coprinus comatus',gk:7987658,kind:'fungus',when:'any',move:'still',z:['mozart','valby'],spots:[[71,35],[24,61]],
+{id:'inkcap',da:'Stor parykhat',en:'Shaggy ink cap',lat:'Coprinus comatus',gk:7987658,g:43,kind:'fungus',when:'any',move:'still',z:['mozart','valby'],spots:[[71,35],[24,61]],
  c:{en:'A tall, white, shaggy cap that drips black ink.',da:'En høj, hvid, skællet hat, der drypper af sort blæk.'},
  f:{en:'Comes up on lawns and roadsides. The cap dissolves into black ink within a day or two.',da:'Skyder op på plæner og i vejkanter. Hatten opløses til sort blæk i løbet af et døgn eller to.'}},
-{id:'sulphur',da:'Svovlporesvamp',en:'Chicken of the woods',lat:'Laetiporus sulphureus',gk:9072021,kind:'fungus',when:'any',move:'still',on:1,z:['kirk'],spots:[[48,5],[70,13]],
+{id:'sulphur',da:'Svovlporesvamp',en:'Chicken of the woods',lat:'Laetiporus sulphureus',gk:9072021,g:6,kind:'fungus',when:'any',move:'still',on:1,z:['kirk'],spots:[[48,5],[70,13]],
  c:{en:'Bright sulphur-yellow shelves on an old trunk.',da:'Kraftigt svovlgule hylder på en gammel stamme.'},
  f:{en:'Grows on old oaks, willows and cherries, where it causes brown rot in the heartwood.',da:'Vokser på gamle ege, pile og kirsebær, hvor den giver brunmuld i kerneveddet.'}},
-{id:'lichen',da:'Almindelig væggelav',en:'Common orange lichen',lat:'Xanthoria parietina',gk:8197849,kind:'lichen',when:'any',move:'still',on:1,z:['kirk'],spots:[[62,8],[45,12]],
+{id:'luridus',da:'Netstokket indigorørhat',en:'Lurid bolete',lat:'Suillellus luridus',gk:3355021,g:62,kind:'fungus',when:'any',move:'still',z:['kirk'],spots:[[36,7],[70,10]],
+ c:{en:'A bolete with orange-red pores and a red net on its yellow stem.',da:'En rørhat med orangerøde porer og et rødt net på den gule stok.'},
+ f:{en:'The yellow flesh turns dark blue within seconds when it is cut. It grows with lime, oak and beech on chalky soil, often in parks.',da:'Det gule kød bliver mørkeblåt på få sekunder, når det skæres over. Den vokser sammen med lind, eg og bøg på kalkrig bund, ofte i parker.'}},
+{id:'yellowstainer',da:'Karbol-champignon',en:'Yellow stainer',lat:'Agaricus xanthodermus',gk:5243412,g:49,kind:'fungus',when:'any',move:'still',z:['kirk','valby'],spots:[[50,9],[12,62]],
+ c:{en:'A white mushroom with pink-grey gills that turns chrome yellow at the base of the stem.',da:'En hvid champignon med grårosa lameller, som bliver kromgul i stokkens basis.'},
+ f:{en:'Poisonous: it causes stomach upsets. Rub the base of the stem and it turns bright yellow and smells of ink or carbolic.',da:'Giftig: den giver maveonde. Gnid på stokkens basis, så bliver den klart gul og lugter af blæk eller karbol.'}},
+{id:'weepingwidow',da:'Grædende mørkhat',en:'Weeping widow',lat:'Lacrymaria lacrymabunda',gk:5242798,g:47,kind:'fungus',when:'any',move:'still',z:['kirk'],spots:[[82,13],[28,6]],
+ c:{en:'A woolly, yellow-brown cap with a ragged fringe and dark, mottled gills.',da:'En filtet, gulbrun hat med frynset rand og mørke, plettede lameller.'},
+ f:{en:'In damp weather the edges of the gills "weep" drops that turn black from the spores. It likes disturbed soil along paths and roadsides.',da:'I fugtigt vejr "græder" lamellernes kanter dråber, som farves sorte af sporerne. Den vokser gerne på forstyrret jord langs stier og vejkanter.'}},
+{id:'fairyring',da:'Elledans-bruskhat',en:'Fairy ring champignon',lat:'Marasmius oreades',gk:2537250,g:33,kind:'fungus',when:'any',move:'still',z:['kirk','valby'],spots:[[64,13],[30,66]],
+ c:{en:'Small tan caps with a low bump, standing in a ring or an arc on a lawn.',da:'Små læderbrune hatte med en lav pukkel, i ring eller bue på en græsplæne.'},
+ f:{en:'The ring grows wider every year, and the grass along it is often darker green. Dried-up caps revive when it rains.',da:'Ringen bliver større år for år, og græsset langs den er ofte mørkere grønt. Indtørrede hatte kvikner op igen, når det regner.'}},
+{id:'micaceus',da:'Glimmer-blækhat',en:'Glistening inkcap',lat:'Coprinellus micaceus',gk:2534578,g:39,kind:'fungus',when:'any',move:'still',z:['kirk','valby'],spots:[[24,13],[6,58]],
+ c:{en:'Clusters of ochre, bell-shaped caps with fine grooves, at the foot of a tree or a stump.',da:'Knipper af okkergule, klokkeformede hatte med fine furer, ved foden af et træ eller en stub.'},
+ f:{en:'Young caps are dusted with grains that glitter like mica. As it ages, the gills dissolve into black ink.',da:'Unge hatte er drysset med korn, der glimter som glimmer. Når den ældes, opløses lamellerne til sort blæk.'}},
+{id:'lichen',da:'Almindelig væggelav',en:'Common orange lichen',lat:'Xanthoria parietina',gk:8197849,g:32,kind:'lichen',when:'any',move:'still',on:1,z:['kirk'],spots:[[62,8],[45,12]],
  c:{en:'An orange-yellow leafy crust on stone.',da:'En orangegul, bladagtig skorpe på sten.'},
  f:{en:'A fungus and an alga living together. It turns brighter orange in full sun and thrives where there is plenty of nitrogen.',da:'En svamp og en alge, der lever sammen. Den bliver mere orange i fuld sol og trives, hvor der er meget kvælstof.'}}
 ];
@@ -737,7 +876,9 @@ NPCS.forEach(n => { n.spr = n.art ? mk(n.art) : npcSpr(n.sw); obj[I(n.x, n.y)] =
   const is = (...ts) => i => ts.includes(obj[i]);
   const sea = i => ground[i] === T.WATER && !obj[i];
   const free = i => !obj[i] && !over[i] && !TILE[ground[i]].solid && !npcAt[i] && ![T.PATH, T.ROAD, T.XING, T.PLANK, T.PLAT].includes(ground[i]);
-  const want = s => s.id === 'polypore' ? is(T.TRK_birch) : s.id === 'reed' ? is(T.REED) : s.id === 'sulphur' ? is(T.TRK_oak) : s.id === 'jellyear' ? is(T.HEDGE, T.BUSH)
+  const shore = i => { if (!sea(i)) return false; const x = i % MW, y = (i / MW) | 0;   // water you can see well from the bank
+    for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const j = I(x + a, y + b); if (inb(x + a, y + b) && y + b < WH && ground[j] !== T.WATER && !TILE[ground[j]].solid && !(obj[j] && TILE[obj[j]].solid) && a * a + b * b <= 5) return true; } return false; };
+  const want = s => s.id === 'mallard' || s.id === 'commongull' || s.id === 'bhgull' ? shore : s.id === 'treecreeper' ? is(T.TRK_oak, T.TRK_lime, T.TRK_chestnut) : s.id === 'goldcrest' || s.id === 'longeared' ? (i => over[i] === T.CAN_yew && !obj[i]) : s.id === 'polypore' ? is(T.TRK_birch) : s.id === 'reed' ? is(T.REED) : s.id === 'sulphur' ? is(T.TRK_oak) : s.id === 'jellyear' ? is(T.HEDGE, T.BUSH)
     : s.id === 'lichen' ? is(T.STONE, T.CROSS) : s.move === 'float' || s.id === 'heron' || s.id === 'cormorant' ? sea
     : s.id === 'owl' || s.id === 'nightingale' ? (i => over[i] && !obj[i] && !TILE[ground[i]].solid) : s.id === 'bat' ? (() => true) : free;
   SPECIES.forEach(s => { const ok = want(s); s.spots = s.spots.map(p => { let best = I(p[0], p[1]), bd = 1e9;
@@ -771,7 +912,7 @@ function save() { try { localStorage.setItem('sydhavn-artsdex-v1', JSON.stringif
 function load() { try { const d = JSON.parse(localStorage.getItem('sydhavn-artsdex-v1') || localStorage.getItem('sydhavn-artsdex-teaser-v1') || 'null'); if (!d) return;
   for (const k in d.dex || {}) if (SPI[k]) G.dex[k] = d.dex[k];
   if (d.mv === 2 && typeof d.px === 'number' && !boxHits(d.px, d.py)) { G.px = d.px; G.py = d.py; }
-  G.clock = +d.clock || 0; if (TXT[d.lang]) lang = d.lang; G.muted = !!d.muted; G.doneShown = !!d.done; } catch (e) {} }
+  G.clock = +d.clock || 0; G.muted = !!d.muted; G.doneShown = !!d.done; } catch (e) {} }
 
 /* ---------- audio ---------- */
 let AC = null, master = null, nextT = 0, step = 0;
@@ -793,17 +934,16 @@ function sfx(k) { if (!AC || AC.state !== 'running') return; const t = AC.curren
   else if (k === 'hit') { tone(660, t, .08, 'square', .07); tone(990, t + .07, .12, 'square', .07); }
   else if (k === 'miss') { tone(220, t, .18, 'sawtooth', .06); tone(165, t + .1, .22, 'sawtooth', .06); }
   else if (k === 'new') [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, t + i * .09, .22, 'square', .07)); }
-function setMuted(m) { G.muted = m; if (master) master.gain.value = m ? 0 : 1; document.getElementById('btnSound').textContent = m ? '♪ off' : '♪ on'; save(); }
+function setMuted(m) { G.muted = m; if (master) master.gain.value = m ? 0 : 1; document.getElementById('btnSound').textContent = m ? '♪ fra' : '♪ til'; save(); }
 
 /* ---------- input ---------- */
 const down = {}, pressed = {};
 const KEYMAP = {ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right',
-  z: 'a', Z: 'a', ' ': 'a', Enter: 'a', x: 'b', X: 'b', Escape: 'b', c: 'c', C: 'c', k: 'c', K: 'c'};
+  z: 'a', Z: 'a', ' ': 'a', Enter: 'a', x: 'b', X: 'b', Escape: 'b', c: 'c', C: 'c', k: 'c', K: 'c', q: 'pl', Q: 'pl', e: 'pr', E: 'pr', f: 'pf', F: 'pf'};
 function setKey(k, v) { if (v && !down[k]) pressed[k] = true; down[k] = v; if (v) audioInit(); }
 window.addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.target && e.target.tagName === 'INPUT') { if (e.key === 'Enter') { e.preventDefault(); arFetch(); } else if (e.key === 'Escape') e.target.blur(); return; }
   if (e.key === 'm' || e.key === 'M') { audioInit(); setMuted(!G.muted); return; }
-  if (e.key === 'l' || e.key === 'L') { setLang(lang === 'en' ? 'da' : 'en'); return; }
   const k = KEYMAP[e.key]; if (!k) return; if (e.target && e.target.tagName === 'BUTTON' && (e.key === ' ' || e.key === 'Enter')) return;
   e.preventDefault(); setKey(k, true); });
 window.addEventListener('keyup', e => { const k = KEYMAP[e.key]; if (k) setKey(k, false); });
@@ -829,8 +969,8 @@ cv.addEventListener('pointerdown', () => { audioInit(); if (G.state !== 'play') 
 window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { document.getElementById('pad').style.display = 'flex'; document.getElementById('keys').style.display = 'none'; } }, true);
 document.getElementById('btnMap').addEventListener('click', () => { audioInit(); pressed.c = true; });
 document.getElementById('btnSound').addEventListener('click', () => { audioInit(); setMuted(!G.muted); });
-document.getElementById('btnLang').addEventListener('click', () => setLang(lang === 'en' ? 'da' : 'en'));
-function setLang(l) { lang = l; document.getElementById('btnLang').textContent = l === 'en' ? 'DA' : 'EN'; document.getElementById('btnMap').textContent = L().map; document.getElementById('keys').innerHTML = L().keys; document.documentElement.lang = l;
+
+function setLang(l) { lang = l; document.getElementById('btnMap').textContent = L().map; document.getElementById('keys').innerHTML = L().keys; document.documentElement.lang = l;
   document.getElementById('tease').innerHTML = '<b>' + L().teaseB + '</b>' + L().tease; document.getElementById('credit').innerHTML = L().credit;
   document.getElementById('backT').textContent = L().backT; document.getElementById('back').setAttribute('href', L().backH); arLabels(); save(); }
 
@@ -887,7 +1027,9 @@ function update() {
   G.tick++;
   if (G.state === 'title') { if (pressed.a) { G.state = 'play'; sfx('blip'); G.zone = ''; } return; }
   if (G.state === 'dialog') { if (pressed.a || pressed.b) { sfx('blip'); G.dlg.i++; if (G.dlg.i >= G.dlg.pages.length) { const th = G.dlg.then; G.dlg = null; G.state = 'play'; if (th) th(); } } return; }
-  if (G.state === 'card') { G.card.t++; if ((pressed.a || pressed.b) && G.card.t > 20) { G.card = null; G.state = 'play';
+  if (PH.big) { if (pressed.a || pressed.b || pressed.pf) phBig(false); if (pressed.left || pressed.pl) phStep(-1); if (pressed.right || pressed.pr) phStep(1); if (G.state === 'card') G.card.t++; return; }
+  if (G.state === 'card') { G.card.t++; if (pressed.left || pressed.pl) phStep(-1); if (pressed.right || pressed.pr) phStep(1); if (pressed.pf || pressed.up) phBig(true);
+    if ((pressed.a || pressed.b) && G.card.t > 20) { G.card = null; G.state = 'play';
       if (dexCount() === SPECIES.length && !G.doneShown) { G.doneShown = true; save(); say([L().done]); } } return; }
   if (G.state === 'map') { if (pressed.a || pressed.b || pressed.c) { G.state = 'play'; sfx('blip'); } return; }
   if (G.state === 'dex') { if (pressed.b) { G.state = 'play'; sfx('blip'); return; }
@@ -895,6 +1037,7 @@ function update() {
     if (G.dexTab === 1) { if (!AR || !AR.sp.length) return; const n = AR.sp.length; let c = Math.min(G.realCur, n - 1);
       if (pressed.up) c = Math.max(0, c - 1); if (pressed.down) c = Math.min(n - 1, c + 1); if (pressed.left) c = Math.max(0, c - ARROWS); if (pressed.right) c = Math.min(n - 1, c + ARROWS);
       if (c !== G.realCur) { G.realCur = c; sfx('blip'); } return; }
+    if (pressed.pl) phStep(-1); if (pressed.pr) phStep(1); if (pressed.pf) phBig(true);
     const n = SPECIES.length; let c = G.dexCur; if (pressed.left) c = (c + n - 1) % n; if (pressed.right) c = (c + 1) % n; if (pressed.up) c = (c + n - 7) % n; if (pressed.down) c = (c + 7) % n;
     if (c !== G.dexCur) { G.dexCur = c; sfx('blip'); } return; }
   if (G.state === 'quiz') { const q = G.quiz; if (pressed.up) { q.cur = (q.cur + 2) % 3; sfx('blip'); } if (pressed.down) { q.cur = (q.cur + 1) % 3; sfx('blip'); }
@@ -998,9 +1141,9 @@ function entryText(s, x, y, w) { txt(s[lang], x, y, 34, '#f1ead2', FD, 'left', '
   wrap(s.f[lang], w, 26).forEach(l => { txt(l, x, yy, 26, '#f1ead2'); yy += 28; }); return yy; }
 function drawCard() { const c = G.card, s = c.s; ctx.fillStyle = 'rgba(16,21,43,.9)'; ctx.fillRect(0, 0, 720, 624); panel(50, 40, 620, 544);
   txt(c.isNew ? L().isNew : L().seen + ' ×' + G.dex[s.id], 360, 62, 30, c.isNew ? '#f3c63f' : '#a9aecb', FD, 'center', '700');
-  const cx = 360, cy = 206, r = 96; ctx.save(); ctx.beginPath(); ctx.rect(cx - r, cy - r, 2 * r, 2 * r); ctx.clip(); habitat(s, cx, cy, r); const sp = SP[s.id]; if (tall(sp)) big(sp, cx, cy + 4, 6); else big(sp, cx, cy + 14, sp.height > 13 ? 8 : 10); ctx.restore();
+  const cx = 360, cy = 200, r = 96; ctx.save(); ctx.beginPath(); ctx.rect(cx - r, cy - r, 2 * r, 2 * r); ctx.clip(); habitat(s, cx, cy, r); const sp = SP[s.id]; if (tall(sp)) big(sp, cx, cy + 4, 6); else big(sp, cx, cy + 14, sp.height > 13 ? 8 : 10); ctx.restore();
   ctx.lineWidth = 4; ctx.strokeStyle = '#f1ead2'; ctx.strokeRect(cx - r, cy - r, 2 * r, 2 * r);
-  entryText(s, 86, 322, 548); if (c.t > 20 && (G.tick >> 4) & 1) txt(L().a, 634, 542, 24, '#f3c63f', FB, 'right'); }
+  entryText(s, 86, 322, 548); if (phOn(s)) txt('◀▶ ' + L().photo + '  ·  ▲ ' + L().photoBig, 86, 542, 24, '#a9aecb'); if (c.t > 20 && (G.tick >> 4) & 1) txt(L().a, 634, 542, 24, '#f3c63f', FB, 'right'); }
 /* ---------- real finds from arter.dk ---------- */
 // arter.dk has no public door for apps. Its public finds are shared with GBIF every day (CC BY 4.0), so that is where the diary reads them:
 // one request lists a recorder's species with a count each, and the names of the rows on screen are looked up one species at a time.
@@ -1041,6 +1184,38 @@ $id('arDel').addEventListener('click', () => { AR = null; arApply(); arSave(); $
 const inDiary = s => !!(G.dex[s.id] || G.real[s.id]);
 const tall = sp => sp.height > 20;
 const fit = (s, w, size, font = FB, st = '') => { ctx.font = `${st} ${size}px ${font}`; if (ctx.measureText(s).width <= w) return s; while (s.length > 1 && ctx.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; };
+/* ---------- photos ---------- */
+// Six real photos per species, one picture per species with the squares side by side (photos/<id>.jpg). PHOTOS: id -> [[photographer, licence, GBIF record], ...] in the order shown.
+const PHOTOS = {"sparrow":[["Chris Stilling",0,"6588543319"],["Ole Garsdal Hansen",0,"6882989419"],["Martin R Jessen",0,"5956001402"],["Jørn Knudsen 5800",0,"5956001443"],["Mikael Lassen",0,"5956001508"],["Casper Lundsgaard",0,"6588513342"]],"blackbird":[["Karin Jensen",0,"6160385392"],["Jan Færk",0,"5955999477"],["John Hansen",0,"6150173636"],["Jannik Stokholm",0,"6159148759"],["Emil J Frederiksen",0,"5893272267"],["Jannik Stokholm",0,"6159384402"]],"magpie":[["karin o",0,"5956000305"],["Maria",0,"5893796475"],["Poul Støttrup Larsen",0,"6495532163"],["juliusth",0,"5893928117"],["Henrik Baark",0,"5956000148"],["Peter",0,"6495598741"]],"swan":[["Jørn Knudsen 5800",0,"6187463669"],["Jørn Knudsen 5800",0,"6187463607"],["Martin Kalfatovic",0,"6185528828"],["Bjarne Hemmingsen",0,"5956000082"],["Maria",0,"6187463540"],["Don Kenneth Berg",0,"6187464103"]],"coot":[["Kostas Zontanos",0,"6147513249"],["Maria",0,"6194779057"],["Jørn Knudsen 5800",0,"5956003669"],["Anton Thøger Larsen",0,"5893933231"],["Martin Dan Jørgensen",0,"6194778634"],["olmagon",0,"6129941331"]],"heron":[["Chris Stilling",0,"6187467446"],["Anne Thomsen",0,"6187465733"],["Ole Garsdal Hansen",0,"6187467892"],["Mikael Lassen",0,"6187468312"],["Martin Dan Jørgensen",0,"6882933326"],["Nanna S",0,"6882980389"]],"cormorant":[["Daniel Dan Jørgensen",0,"6904531530"],["Dave",0,"6130147023"],["Daniel Dan Jørgensen",0,"6916704434"],["Kai Alsing",0,"5956000161"],["Kaj Wismar",0,"6904534433"],["Kaj Wismar",0,"6904528434"]],"owl":[["Алина Урусова",0,"3039198485"],["Настя Бухвалова",0,"6188421680"],["JesperTB",0,"6052623363"],["Niels Weber",0,"5893296821"],["Алина Урусова",0,"3039265489"],["Morgan Caygill",0,"6451856848"]],"nightingale":[["Griha Hasanov",0,"6321146649"],["Сергей Неклюдов",0,"6273995443"],["Jesper Michael Møller",0,"5893672162"],["Дмитрий Кошелев",0,"6274169752"],["Рустам Сафаргалиев",1,"6273539157"],["Сергей Неклюдов",0,"4116241927"]],"kestrel":[["Kai Alsing",0,"5893244386"],["Marco Lipka",0,"6129886962"],["Claude Kolwelter",0,"6130697537"],["François Dunoyer",0,"5938036980"],["Ian Ballam",0,"6131240402"],["Dorte Hummelshøj Jakobsen",0,"6194781716"]],"robin":[["Jørn Knudsen 5800",0,"5955999633"],["Dorte Hummelshøj Jakobsen",0,"5956000299"],["Alexis Lours",0,"5938352821"],["Connie Juelsbak",0,"6177702021"],["Luke",0,"6130244225"],["Michael Damkjer",0,"5955999315"]],"wren":[["Niels Weber",0,"5893323915"],["Helle Arvad",0,"5893260368"],["Maria",0,"5893392441"],["Jannik Stokholm",0,"6159219176"],["Claus Landbo Olesen",0,"5893998644"],["Martin Dan Jørgensen",0,"5956000894"]],"chiffchaff":[["Karsten Madsen",0,"6181694927"],["Chris Stilling",0,"6168916041"],["Niels Gamborg",0,"6547299511"],["Jonas Gildebro",0,"5894027976"],["Chris Stilling",0,"6177703788"],["Martin Dan Jørgensen",0,"6516390433"]],"goldcrest":[["Karsten Madsen",0,"5956001191"],["Jannik Stokholm",0,"5889341788"],["Susanne Primdahl",0,"5868288126"],["Bjarne Hemmingsen",0,"5894060327"],["Margit Kildevang",1,"5938457517"],["Jannik Stokholm",0,"5844179481"]],"greattit":[["Anker",0,"5955999442"],["AndersBjørnlund",0,"6187469363"],["Henrik Baark",0,"6187465419"],["Dorte Hummelshøj Jakobsen",0,"5956000263"],["Susanne Holmkjær Boesen",0,"5893684858"],["Henrik Baark",0,"6187469462"]],"treecreeper":[["David Pereira",0,"6178947908"],["Alexis Lours",0,"6353372054"],["Stephan Mende",0,"5230999553"],["euqirneto",0,"6519554812"],["saydelah",0,"5133996946"],["Bevan Weir",0,"6918627449"]],"jay":[["Jørn Knudsen 5800",0,"5995451196"],["Lasse Gjedsted",0,"5893875310"],["Jørn Knudsen 5800",0,"5995448675"],["Jørn Knudsen 5800",0,"5995451155"],["Daniel Dan Jørgensen",0,"6864366308"],["Martin Dan Jørgensen",0,"6864363335"]],"fieldfare":[["Олеся",0,"5938381715"],["Jais Knudsen",0,"6159707718"],["Anna L",0,"5938667747"],["Solvej Illum Mayland",0,"6160385549"],["Bjarne Hemmingsen",0,"6160385393"],["Margit Kildevang",1,"6159684138"]],"woodpigeon":[["Jørn Knudsen 5800",0,"6194779548"],["John Hansen",0,"5893925190"],["Jan Færk",0,"5955999599"],["Per Bo Ravnå",0,"6194779555"],["Lenette Schunck",0,"5956000871"],["Casper Lundsgaard",0,"6194780385"]],"mallard":[["Bjarne Hemmingsen",0,"5955999787"],["Bjarne Hemmingsen",0,"5956000206"],["Flemming Bornholdt",0,"6168919116"],["Martin Dan Jørgensen",0,"6168917905"],["Bjarne Hemmingsen",0,"5956000047"],["Martin Dan Jørgensen",0,"6516354334"]],"commongull":[["Mikael Lassen",0,"5956001140"],["Don Kenneth Berg",0,"6588509333"],["Jon Mathorne",0,"6882994318"],["Jon Mathorne",0,"6904504570"],["Ole Garsdal Hansen",0,"6904511572"],["Ole Garsdal Hansen",0,"5893942908"]],"bhgull":[["Kai Alsing",0,"5956000695"],["Bjørn Grønfeldt Bæk",0,"6516397398"],["Maria",0,"5956000777"],["Ole Garsdal Hansen",0,"6181694439"],["Jannik Stokholm",0,"6178834116"],["Mikael Lassen",0,"5956000752"]],"sparrowhawk":[["René Jacobsen",0,"5893827055"],["Jørn Knudsen 5800",0,"6547363398"],["Roman Titov",0,"6147378099"],["Katja Yamakawa",0,"5893784408"],["Bjarnebs",0,"5956002985"],["Ole Garsdal Hansen",0,"5893861691"]],"longeared":[["Александр Краснов",0,"6400432533"],["Ксения Волянская",0,"6399871484"],["Лариса Артемьева",1,"5134715233"],["Diego González Dopico",0,"6918945905"],["yongestation",0,"5938371937"],["Allison Best",0,"5935802818"]],"squirrel":[["NatureForNature",0,"6930835436"],["Kurt Willumsen",0,"6930859341"],["Martin R Jessen",0,"5956001781"],["Hakkerup",0,"5956001042"],["Christoffer Hviid",0,"5956003655"],["Anna",0,"5956000639"]],"hedgehog":[["Don Kenneth Berg",0,"5893928011"],["Mikkel Berrig",0,"6495457292"],["Thorlund",0,"6168913367"],["Marianne Søndertoft",0,"5893949971"],["Carsten Juel",0,"6495463396"],["Martha Juel",0,"6162005317"]],"fox":[["Casper Lundsgaard",0,"5956001644"],["Maria",0,"5956003325"],["Alex Press",0,"6159401680"],["Tine Vega",0,"6495488938"],["Jason Thompson",1,"6131055945"],["Claus Landbo Olesen",0,"6495502918"]],"bat":[["Полина Полежанкина",0,"6353365979"],["Полина Полежанкина",0,"6159546546"],["Christian Pietzsch",1,"5889641188"],["Julien Renoult",0,"2456742708"],["Jan Ebr & Ivana Ebrová",0,"4009859688"],["Bartosz Sarnowski",0,"6147394351"]],"bumblebee":[["Dr. Sven Gippner",0,"6441895539"],["Maureen Howard",0,"6187932964"],["Petr Harant",0,"6273817973"],["Sara Scorey",1,"6274065573"],["Catriona Hays Howson",0,"6273712414"],["Nathan May",0,"6479682041"]],"admiral":[["kzaa",0,"6495479140"],["Henrik Baark",0,"6495482089"],["Sofie Leth",0,"6495482048"],["Eva Scheel",0,"6495480764"],["Emil J Frederiksen",0,"6495480063"],["lisamandersson",0,"6495480444"]],"ladybird":[["Nedlagt Bruger132",0,"5893402298"],["Emil J Frederiksen",0,"5893346105"],["Nedlagt Bruger132",0,"5893364678"],["EstebanMH",0,"6871856990"],["Bente Neerbek",0,"5893438972"],["Aske Keiser-Nielsen",0,"5956002426"]],"dragonfly":[["Dr. Sven Gippner",0,"6441373076"],["Karen Stevnbak Andersen",1,"6431256068"],["Margit Kildevang",1,"6498215361"],["Steve Lawson",0,"6413238723"],["Susanne Primdahl",0,"6422597785"],["Susanne Primdahl",0,"6431867397"]],"commonblue":[["Jacob Graae",0,"6495444010"],["Steffen Sommer",0,"6495529445"],["Jais Knudsen",0,"6334722742"],["Martin Dan Jørgensen",0,"6495512028"],["Henning Schmidt",0,"6495514104"],["Christina",0,"6495513431"]],"tortoiseshell":[["Claus Landbo Olesen",0,"6495530830"],["Gösta Larsen",0,"6187466298"],["Olav Egelund",0,"6187466455"],["Morten Møller",0,"6495530818"],["Margit Kildevang",1,"6320204363"],["Mette Bille",0,"6495531213"]],"harlequin":[["Kurt Søe",0,"6194782818"],["Kristian Nordstrøm",0,"6194780100"],["Anna Drostrup",0,"6516428319"],["Sven Aage Hansen",0,"6187468439"],["Mgt6m",0,"6495448475"],["Connie Juelsbak",0,"6194779501"]],"firebug":[["Jens Søgaard Hansen",0,"5956003149"],["Marianne  Heno Mogensen",0,"5894018397"],["Karoline",0,"5894039842"],["Jannik Stokholm",0,"5230181046"],["Bruno Kvist Madsen",0,"6495511391"],["Karen Stevnbak Andersen",1,"6188207041"]],"crossspider":[["Jørn Knudsen 5800",0,"6577002340"],["Bjarne Møller",0,"6577006357"],["Ena Nielsen-Refs",0,"6495548330"],["Mette Berg Hansen",0,"6577000398"],["Esben Lyager Christensen",0,"6495570304"],["Else Birkbak Hilleø",0,"6577032428"]],"romansnail":[["Anne-Mette",0,"6882956376"],["Rainer Breitling",0,"5198485646"],["JAY",0,"6588569384"],["Kim Woelders",0,"6588562354"],["Jais Knudsen",0,"5187726042"],["Bent Karlsson",0,"6882948382"]],"toad":[["Christian Thrane",0,"6495496320"],["Josh_snog14",0,"6495454672"],["Jonas Hansen ()()",0,"6904535322"],["Christian Thrane",0,"6495453066"],["Rolf Hoelgaard",0,"5893293807"],["Jesper karup Egede Colberg",0,"5893821210"]],"commontoad":[["Karsten Madsen",0,"6177702539"],["Josh_snog14",0,"6495522129"],["Eva Scheel",0,"6495524296"],["Thomas Nyerup Nielsen",0,"6177703604"],["Magnus Bauer",0,"6177701893"],["Tom",0,"6495623887"]],"newt":[["Inger Klit",0,"6168913452"],["Gundel",0,"6495450259"],["Berit Lanther",0,"5893295405"],["Edith Jager",0,"5893301623"],["Anton Thøger Larsen",0,"5893255301"],["Per Klit Christensen",0,"6162008186"]],"birch":[["Anne Kathrine Wiborg Runge",0,"5893314266"],["Bent Vestergaard Petersen",0,"5893329909"],["Erik Aabjerg Friis",0,"5893325925"],["Mathilde Marie Bartholin",0,"5893300302"],["Louise Holst Hemmingsen Villumsen",0,"5893759280"],["J Juul",0,"5893765458"]],"oak":[["Paul Nilsson",0,"5893254868"],["Marie Bay Breiner",0,"5893319178"],["Torsten Hansen",0,"5893285670"],["MartinOdgaard",0,"6547385307"],["Peter Andersen",0,"3873943381"],["Dorte Stokholm",0,"5894026669"]],"yew":[["Hans Wernberg",0,"6547298435"],["Francesco Santoro",0,"6273298408"],["Aaron Chidwick",0,"6480749468"],["MJDapifer",0,"6273438867"],["Eva Scheel",0,"6588552367"],["Oscar Hopgood",0,"6273229773"]],"lime":[["Ole Bjørn Braathen",0,"6356461372"],["jamie-aa",0,"6422298653"],["mogens thornberg",0,"5893609381"],["jamie-aa",0,"6422924846"],["Poul Evald Hansen",0,"5893789720"],["Johannes Skahjem",0,"6405687326"]],"willow":[["Laila",0,"6177704935"],["Oleksii Vasyliuk",0,"6320988037"],["Paul Nilsson",0,"6162010059"],["marlene berardino",0,"5893494081"],["Oleksii Vasyliuk",0,"6320952351"],["Johanne Skjold Mortensen",0,"5893720009"]],"chestnut":[["Svend Aage Linderström",0,"6495446747"],["Eddie Bach",0,"5893655628"],["Eva Scheel",0,"6495466687"],["Connie Juelsbak",0,"6495485285"],["Andrew Smith",1,"4121326923"],["Marianne Søndertoft",0,"6495498469"]],"reed":[["Maria Refsgaard Iversen",0,"6495488033"],["mogens thornberg",0,"6495490691"],["Svend Aage Linderström",0,"6495596507"],["mogens thornberg",0,"6495461641"],["Sofie Leth",0,"5893467786"],["idabrund",0,"5893440557"]],"willowherb":[["Karsten Madsen",0,"6930850457"],["Laila",0,"6930863373"],["Frederik Ingemann Stoklund",0,"6930890377"],["Allan Lind-Thomsen",0,"6930864443"],["Stinne Grønaa Nielsen",0,"6930857406"],["Rasmus",0,"6930884363"]],"hogweed":[["Annesofie E.",0,"5893646788"],["Peter Andersen",0,"6352542028"],["Peter kyvsgaard",0,"6495451269"],["Elvin Riis Hansen",0,"6495459655"],["Oliver Haagen Zachrau",0,"5893641767"],["Sissel Bennedikte Agergaard Jensen",0,"5893645560"]],"nettle":[["Jonas Hansen ()()",0,"6495563817"],["KarlaBajarla",0,"6495530531"],["Flemming Skov",0,"6495549482"],["Elin Smidt Olsen",0,"6495543030"],["Dorte Hansen",0,"5893919261"],["Emil Thorhauge-Thejll",0,"6495448400"]],"celandine":[["Havrevang",0,"6495446623"],["Maria Kjærgaard",0,"6495451627"],["Bee Together",0,"6320489436"],["Jesper Hemmingsen",0,"6495450974"],["Kirstine Nielsen Pold",0,"5893813350"],["Tino Dich",0,"5893338868"]],"yarrow":[["Bent Karlsson",0,"6495446605"],["Jonatangt",0,"6495444428"],["Dr. Sven Gippner",0,"6441676451"],["Tine Wandall",0,"6916789319"],["DKESG",0,"6547300341"],["Katrine Vølund",0,"6547305339"]],"tansy":[["Jannik Stokholm",0,"5237722688"],["R. R.",0,"6495546576"],["Peter Andersen",0,"5237738752"],["Zoe McCormick",0,"5238252622"],["Anna",1,"5292842974"],["Solvkjar",0,"6495538290"]],"thistle":[["Jonas Hansen ()()",0,"6495613935"],["mogens thornberg",0,"5893245168"],["Inger anneberg",0,"6495619786"],["LunaTerra",0,"6495628559"],["Alexander Weile Klostergaard",0,"6495624788"],["Paul Verner Jørgensen",0,"5893283762"]],"bugloss":[["Jannik Stokholm",0,"6398747023"],["Jannik Stokholm",0,"4936341540"],["Sus Helander",0,"6495514552"],["Jannik Stokholm",0,"4936280197"],["Jannik Stokholm",0,"4936579735"],["Jannik Stokholm",0,"4935662141"]],"flyagaric":[["Michael Hammelsvang Jørgensen",0,"6516378343"],["Gitte Laursen",0,"6516411514"],["Johnny jensen",0,"6560275381"],["Søren Peter Pinnerup",0,"6560277304"],["AnnaVadsholtFrederiksen",0,"5893553682"],["Jonas Hansen ()()",0,"6516406469"]],"polypore":[["Henning Schmidt",0,"6160388712"],["Bjarne Holm",0,"6150172937"],["Morten Rosenvold Villadsen",1,"6235420782"],["Ulrik Andreassen",0,"5939372823"],["Maria Longley",0,"6195797834"],["Erik E",0,"6195706113"]],"jellyear":[["Hermit",0,"6129938784"],["Anton Thøger Larsen",0,"5995450810"],["Aase",0,"5995452099"],["Annemette N.Jensen",0,"5956002172"],["Morten Rosenvold Villadsen",1,"6130751478"],["Asta Aagaard",0,"6116443650"]],"inkcap":[["Christian Harboe Nielsen",0,"6516407558"],["Jonas Hansen ()()",0,"6547303396"],["Kaj Dahl",0,"6547362442"],["Frederik Simonsen",0,"5893544090"],["Susanne Storgaard",0,"6547334358"],["Mucki Nordgren",0,"6547298361"]],"sulphur":[["Rose Rosenvold Staib",0,"6916717362"],["MKI",0,"6495511697"],["Sejr",0,"6495637548"],["Martin Irving Reimers",0,"6916791394"],["Ricky Nielsen",0,"6916792343"],["fang40fisk",0,"6916786302"]],"luridus":[["Анна Митрошенкова",0,"6441998495"],["Dan Hua Wang",0,"5893463947"],["Daniel Ghyselinck",0,"6479284577"],["Dag Tore Seierstad",0,"6405669365"],["Y. Liu",0,"4925816668"],["Yvonne Engmann",0,"4908893169"]],"yellowstainer":[["Chuck Wilson",1,"6129994550"],["Chuck Wilson",1,"6147626386"],["reagan peschke",0,"6131088419"],["Donald Hobern",0,"1847409900"],["dorian",0,"5938615865"],["Heidi Quist",0,"5893440770"]],"weepingwidow":[["Raven Dandridge",1,"6871738458"],["Morten Møller",0,"5893935716"],["Duncan Brooks",0,"6184875351"],["Nathan Cobbett",1,"6252098178"],["Alfie Felton",0,"6398665913"],["Arild Omberg",0,"6239370519"]],"fairyring":[["Yvonne Engmann",0,"4165612021"],["Peter de Lange",1,"6131372436"],["rempson",0,"6320832744"],["Beaulah",0,"6133330991"],["Bjørn Eidhammer",0,"5233717318"],["Hannah Whittall",0,"6147645024"]],"micaceus":[["Søren Mortensen",0,"6904535475"],["Else Landsem",0,"5131759487"],["Chuck Wilson",1,"6147430586"],["AndersBjørnlund",0,"6904468547"],["Chuck Wilson",1,"6147723156"],["Katharine Khamhaengwong",0,"6170818361"]],"lichen":[["Freja F",0,"5893320178"],["Kirsten Skjødt Andersen",0,"5893276168"],["Lars Maltha Rasmussen",0,"5893602669"],["R. R.",0,"5956002099"],["Claus Lindskov Møller",0,"5995451437"],["Dino suljevic",0,"6516352503"]]};
+const PHDIR = 'photos/', PHLIC = [['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0/'], ['CC0 1.0', 'https://creativecommons.org/publicdomain/zero/1.0/']];
+const PH = {el: $id('ph'), tr: $id('pht'), id: null, mode: '', i: 0, big: false, shown: false, ok: {}, bad: {}};
+const phCalm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phOn = s => PH.shown && PH.id === s.id;
+function phMark() { const list = PHOTOS[PH.id]; if (!list) return; const n = list.length, p = list[PH.i], lic = PHLIC[p[1]] || PHLIC[0];
+  $id('phCount').textContent = (PH.i + 1) + '/' + n; $id('phPrev').disabled = PH.i === 0; $id('phNext').disabled = PH.i === n - 1;
+  const cap = $id('phCap'); cap.textContent = 'Foto: '; const a = document.createElement('a'); a.href = 'https://www.gbif.org/occurrence/' + encodeURIComponent(p[2]); a.target = '_blank'; a.rel = 'noopener'; a.textContent = p[0] || '?';
+  const b = document.createElement('a'); b.href = lic[1]; b.target = '_blank'; b.rel = 'noopener'; b.textContent = lic[0]; cap.appendChild(a); cap.appendChild(document.createTextNode(' · ')); cap.appendChild(b); cap.title = cap.textContent; }
+function phBuild(s) { const list = PHOTOS[s.id], n = list.length; PH.tr.textContent = '';
+  list.forEach((p, i) => { const li = document.createElement('li'); li.setAttribute('role', 'img'); li.setAttribute('aria-label', s[lang] + ', foto ' + (i + 1) + ' af ' + n);
+    li.style.backgroundImage = 'url(' + PHDIR + s.id + '.jpg)'; li.style.backgroundSize = (n * 100) + '% 100%'; li.style.backgroundPosition = (n > 1 ? i / (n - 1) * 100 : 0) + '% 0'; PH.tr.appendChild(li); });
+  $id('phNr').textContent = 'Nr. ' + String(s.n + 1).padStart(2, '0'); }
+function phStep(d) { const list = PHOTOS[PH.id]; if (!PH.shown || !list) return; const i = Math.max(0, Math.min(list.length - 1, PH.i + d)); if (i === PH.i) return;
+  PH.i = i; PH.tr.scrollTo({left: i * PH.tr.clientWidth, behavior: phCalm ? 'auto' : 'smooth'}); phMark(); sfx('blip'); }
+function phBig(on) { if (!PH.shown) return; PH.big = on; sfx('blip'); }
+// Called every frame: the slider follows the species on the card or in the diary, and shows once its picture has arrived.
+function phSync() { const s = G.state === 'card' ? G.card.s : G.state === 'dex' && G.dexTab === 0 && inDiary(SPECIES[G.dexCur]) ? SPECIES[G.dexCur] : null;
+  if (!s || !PHOTOS[s.id] || PH.bad[s.id]) { if (PH.shown) { PH.el.hidden = true; PH.shown = false; } PH.big = false; PH.id = null; return; }
+  if (PH.id !== s.id) { PH.id = s.id; PH.i = 0; PH.big = false; PH.shown = false; PH.el.hidden = true; phBuild(s);
+    if (!PH.ok[s.id]) { const im = new Image(); im.onload = () => { PH.ok[s.id] = true; }; im.onerror = () => { PH.bad[s.id] = true; }; im.src = PHDIR + s.id + '.jpg'; } }
+  if (!PH.ok[s.id]) return;
+  const mode = PH.big ? 'big' : G.state;
+  if (!PH.shown || PH.mode !== mode) { PH.mode = mode; PH.el.className = 'ph ' + mode; PH.el.hidden = false; PH.shown = true; PH.tr.scrollLeft = PH.i * PH.tr.clientWidth; phMark(); } }
+{ const scr = cv.parentNode, setU = () => { scr.style.setProperty('--u', (cv.clientWidth / 720) + 'px'); if (PH.shown) PH.tr.scrollLeft = PH.i * PH.tr.clientWidth; };
+  if (window.ResizeObserver) new ResizeObserver(setU).observe(cv); window.addEventListener('resize', setU); setU();
+  let tick = 0; PH.tr.addEventListener('scroll', () => { if (tick) return; tick = requestAnimationFrame(() => { tick = 0; const w = PH.tr.clientWidth, list = PHOTOS[PH.id]; if (!w || !list) return;
+    const i = Math.max(0, Math.min(list.length - 1, Math.round(PH.tr.scrollLeft / w))); if (i !== PH.i) { PH.i = i; phMark(); } }); });
+  $id('phPrev').addEventListener('click', () => { audioInit(); phStep(-1); cv.focus({preventScroll: true}); }); $id('phNext').addEventListener('click', () => { audioInit(); phStep(1); cv.focus({preventScroll: true}); });
+  PH.tr.addEventListener('click', () => { audioInit(); phBig(!PH.big); }); }
 function seenLine(s) { const a = []; if (G.dex[s.id]) a.push(L().seen + ' ×' + G.dex[s.id]); if (G.real[s.id]) a.push('arter.dk ×' + G.real[s.id]); return a.join('  ·  '); }
 function drawDex() { ctx.fillStyle = '#10152b'; ctx.fillRect(0, 0, 720, 624);
   txt(L().diary.toUpperCase(), 24, 14, 40, '#f1ead2', FD, 'left', '700');
@@ -1048,20 +1223,22 @@ function drawDex() { ctx.fillStyle = '#10152b'; ctx.fillRect(0, 0, 720, 624);
     ctx.fillStyle = on ? '#f3c63f' : '#2f3a6e'; ctx.fillRect(x, 16, w, 38); if (!on) { ctx.fillStyle = '#141a36'; ctx.fillRect(x + 3, 19, w - 6, 32); } txt(s, x + w / 2, 21, 26, on ? '#10152b' : '#a9aecb', FB, 'center'); });
   if (G.dexTab === 1) return drawReal();
   const gx = 24, gy = 70, cs = 50;
-  SPECIES.forEach((s, i) => { const x = gx + (i % 7) * cs, y = gy + ((i / 7) | 0) * cs, on = i === G.dexCur, got = inDiary(s);
+  const pg = Math.floor(G.dexCur / 35), pgs = Math.ceil(SPECIES.length / 35);
+  if (pgs > 1) txt('◀  ' + (pg + 1) + ' / ' + pgs + '  ▶', 196, 326, 24, '#a9aecb', FB, 'center');
+  SPECIES.slice(pg * 35, pg * 35 + 35).forEach((s, j) => { const i = pg * 35 + j, x = gx + (j % 7) * cs, y = gy + ((j / 7) | 0) * cs, on = i === G.dexCur, got = inDiary(s);
     ctx.fillStyle = on ? '#f3c63f' : '#2f3a6e'; ctx.fillRect(x, y, cs - 6, cs - 6); ctx.fillStyle = got ? '#232e58' : '#141a36'; ctx.fillRect(x + 3, y + 3, cs - 12, cs - 12);
     const sp = got ? SP[s.id] : SIL[s.id]; ctx.save(); ctx.beginPath(); ctx.rect(x + 3, y + 3, cs - 12, cs - 12); ctx.clip();
     if (tall(sp)) big(sp, x + (cs - 6) / 2, y + 5 + sp.height, 2); else big(sp, x + (cs - 6) / 2, y + (cs - 6) / 2, sp.width <= 12 && sp.height <= 12 ? 3 : 2); ctx.restore();
     if (G.real[s.id]) { ctx.fillStyle = '#10152b'; ctx.fillRect(x + cs - 17, y + 2, 9, 9); ctx.fillStyle = '#8fc45a'; ctx.fillRect(x + cs - 16, y + 3, 7, 7); } });
   const s = SPECIES[G.dexCur], got = inDiary(s); const px = 384, pw = 312; panel(px, 66, pw, 292);
-  ctx.save(); ctx.beginPath(); ctx.rect(px + 12, 78, pw - 24, 268); ctx.clip(); if (got) habitat(s, px + pw / 2, 212, 150); const sp = got ? SP[s.id] : SIL[s.id];
+  if (!phOn(s)) { ctx.save(); ctx.beginPath(); ctx.rect(px + 12, 78, pw - 24, 268); ctx.clip(); if (got) habitat(s, px + pw / 2, 212, 150); const sp = got ? SP[s.id] : SIL[s.id];
   if (tall(sp)) big(sp, px + pw / 2, 216, 8); else big(sp, px + pw / 2, 222, sp.height > 13 ? 10 : 12); ctx.restore();
-  txt('No. ' + String(s.n + 1).padStart(2, '0'), px + 20, 82, 24, got ? '#10152b' : '#a9aecb');
-  if (got) { entryText(s, 24, 372, 672); txt(seenLine(s), 696, 376, 24, '#a9aecb', FB, 'right'); }
+  txt('Nr. ' + String(s.n + 1).padStart(2, '0'), px + 20, 82, 24, got ? '#10152b' : '#a9aecb'); }
+  if (got) { entryText(s, 24, 372, 672); txt(seenLine(s), 696, 376, 24, '#a9aecb', FB, 'right'); if (s.g) txt(L().gbifN(s.g), 696, 418, 22, '#a9aecb', FB, 'right'); }
   else { txt('? ? ?', 24, 372, 34, '#a9aecb', FD, 'left', '700'); txt(L().unknown + '  ·  ' + L().kind[s.kind], 24, 416, 26, '#a9aecb');
     const where = L().lookIn + ': ' + s.z.map(z => L().zone[z]).join(', ') + (s.when === 'dusk' ? ', ' + L().dusk : s.when === 'day' ? ', ' + L().day : '');
     wrap(where, 672, 26).forEach((l, i) => txt(l, 24, 452 + i * 28, 26, '#f1ead2')); }
-  txt('▲▼◀▶ ' + L().move + '  ·  A: arter.dk  ·  ' + L().back, 360, 590, 22, '#a9aecb', FB, 'center'); }
+  txt('▲▼◀▶ ' + L().move + (phOn(s) ? '  ·  Q E: ' + L().photo : '') + '  ·  A: arter.dk  ·  ' + L().back, 360, 590, 22, '#a9aecb', FB, 'center'); }
 function drawReal() {
   if (!AR) { wrap(L().arIntro, 620, 30).forEach((l, i) => txt(l, 360, 140 + i * 34, 30, '#f1ead2', FB, 'center')); wrap(L().arHow, 600, 26).forEach((l, i) => txt(l, 360, 330 + i * 30, 26, '#f3c63f', FB, 'center'));
     txt(L().arCredit, 360, 552, 20, '#a9aecb', FB, 'center'); txt('A: ' + L().tabGame + '  ·  ' + L().back, 360, 590, 22, '#a9aecb', FB, 'center'); return; }
@@ -1109,7 +1286,7 @@ function drawTitle() { ctx.fillStyle = 'rgba(16,21,43,.72)'; ctx.fillRect(0, 0, 
   txt(SPECIES.length + ' ' + (lang === 'en' ? 'real species to find' : 'rigtige arter at finde'), 360, 540, 24, '#a9aecb', FB, 'center');
   txt(L().teaseTitle, 360, 578, 24, '#f3c63f', FB, 'center'); }
 function render() {
-  arPanel();
+  arPanel(); phSync();
   drawWorld(); ctx.imageSmoothingEnabled = false; ctx.drawImage(buf, 0, 0, VW, VH, 0, 0, 720, 624);
   if (G.state === 'title') return drawTitle();
   if (G.state === 'map') return drawMap(); if (G.state === 'enc') return drawEnc(); if (G.state === 'quiz') return drawQuiz(); if (G.state === 'dex') return drawDex();
