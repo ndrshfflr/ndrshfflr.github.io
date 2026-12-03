@@ -216,8 +216,8 @@
         "da": "En 8-bit tur gennem det gamle Sydhavn"
       },
       "description": {
-        "en": "An 8-bit game: wander old Sydhavn and log the species you meet. This teaser is the very first prototype, on a made-up map. The full version is in the works.",
-        "da": "Et 8-bit spil: gå rundt i det gamle Sydhavn og notér de arter, du møder. Denne teaser er den allerførste prototype, på et opdigtet kort. Den fulde version er på vej."
+        "en": "An 8-bit game: wander old Sydhavn and log the species you meet. Identify birds, plants, fungi and trees, visit the wizard's shop, and add your own arter.dk finds to the field diary. This teaser is an early version on a made-up map. The full version is in the works.",
+        "da": "Et 8-bit spil: gå rundt i det gamle Sydhavn og notér de arter, du møder. Bestem fugle, planter, svampe og træer, besøg troldmandens butik, og føj dine egne fund fra arter.dk til feltdagbogen. Denne teaser er en tidlig version på et opdigtet kort. Den fulde version er på vej."
       },
       "cover": "images/workshop/sydhavn-artsdex.png",
       "languages": "DA · EN",
@@ -228,8 +228,8 @@
             "da": "Arter"
           },
           "value": {
-            "en": "30",
-            "da": "30"
+            "en": "35",
+            "da": "35"
           }
         },
         {
@@ -248,8 +248,8 @@
             "da": "Version"
           },
           "value": {
-            "en": "teaser · first prototype",
-            "da": "teaser · første prototype"
+            "en": "teaser · early version",
+            "da": "teaser · tidlig version"
           }
         }
       ]
