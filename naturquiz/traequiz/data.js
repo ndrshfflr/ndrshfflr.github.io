@@ -12,26 +12,26 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Fagus_sylvatica_leaves_bottom.jpg/960px-Fagus_sylvatica_leaves_bottom.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Playing_with_water%2C_light_and_leaves.jpg/960px-Playing_with_water%2C_light_and_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Fagus_sylvatica_TK_2021-05-22_1.jpg/960px-Fagus_sylvatica_TK_2021-05-22_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/f0370f4934b4.jpg",
+    "img/15f972e9d438.jpg",
+    "img/7c82861beb9b.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Bark_of_Fagus_sylvatica_with_white_spots.jpg/960px-Bark_of_Fagus_sylvatica_with_white_spots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Fagus_sylvatica_%28bark%291.JPG/960px-Fagus_sylvatica_%28bark%291.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Bark_of_Fagus_sylvatica_%281%29.jpg/960px-Bark_of_Fagus_sylvatica_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Old_tree_bark_patterns%2C_Beech_%28Fagus_sylvatica%29%2C_Anderson%27s_Mount%2C_Stewarton.jpg/960px-Old_tree_bark_patterns%2C_Beech_%28Fagus_sylvatica%29%2C_Anderson%27s_Mount%2C_Stewarton.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/2021-03-03_17_31_09_Purple_European_Beech_bark_along_Scotsmore_Way_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/960px-2021-03-03_17_31_09_Purple_European_Beech_bark_along_Scotsmore_Way_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/16366317270c.jpg",
+    "img/486d8e4a0e81.jpg",
+    "img/6d909d6eb72d.jpg",
+    "img/c307be9509d5.jpg",
+    "img/5fa367d1b90a.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Fagus_sylvatica_flower_kz1.jpg/960px-Fagus_sylvatica_flower_kz1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Fagus_flower.JPG/960px-Fagus_flower.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/d99edfa3d20e.jpg",
+    "img/329682f5de71.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Vrucht_van_een_beuk_%28Fagus_sylvatica%29_20-06-2023_%28d.j.b.%29.jpg/960px-Vrucht_van_een_beuk_%28Fagus_sylvatica%29_20-06-2023_%28d.j.b.%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Vrucht_van_een_beuk_%28Fagus_sylvatica%29_21-07-2023_%28d.j.b.%29.jpg/960px-Vrucht_van_een_beuk_%28Fagus_sylvatica%29_21-07-2023_%28d.j.b.%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Zaaddozen_van_een_beuk_%28Fagus_sylvatica%29_13-09-2024_%28d.j.b.%29.jpg/960px-Zaaddozen_van_een_beuk_%28Fagus_sylvatica%29_13-09-2024_%28d.j.b.%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Opengebarsten_lege_vrucht_%28nap%29_van_beuk_%28Fagus_sylvatica%29_18-12-2020_%28d.j.b.%29_01.jpg/960px-Opengebarsten_lege_vrucht_%28nap%29_van_beuk_%28Fagus_sylvatica%29_18-12-2020_%28d.j.b.%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/b338901c6a6f.jpg",
+    "img/ed43ce4c89d7.jpg",
+    "img/cbcb57f1ac0e.jpg",
+    "img/48066362389b.jpg"
    ]
   },
   "status": "LC",
@@ -59,27 +59,27 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Quercus_robur_-_leaves_%28cropped%29.jpg/960px-Quercus_robur_-_leaves_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Upright_English_Oak_Quercus_robur_cv._Fastigiata_Leaves_2600px.jpg/960px-Upright_English_Oak_Quercus_robur_cv._Fastigiata_Leaves_2600px.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Quercus_robur_foliage_open_forest_near_Navarre_St_7th_Brigade_Park_Chermside_IMGP1080.jpg/960px-Quercus_robur_foliage_open_forest_near_Navarre_St_7th_Brigade_Park_Chermside_IMGP1080.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Quercus_robur_foliage_open_forest_near_Navarre_St_7th_Brigade_Park_Chermside_L1010976.jpg/960px-Quercus_robur_foliage_open_forest_near_Navarre_St_7th_Brigade_Park_Chermside_L1010976.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Quercus_robur_foliage_open_forest_near_Navarre_St_7th_Brigade_Park_Chermside_L1010975.jpg/960px-Quercus_robur_foliage_open_forest_near_Navarre_St_7th_Brigade_Park_Chermside_L1010975.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/131542a79105.jpg",
+    "img/da06cd4f974f.jpg",
+    "img/22b15bc6552e.jpg",
+    "img/9269b573a827.jpg",
+    "img/cf501b93a195.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Upright_English_Oak_Quercus_robur_cv._Fastigiata_Bark_2000px.jpg/960px-Upright_English_Oak_Quercus_robur_cv._Fastigiata_Bark_2000px.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Oak_tree_Quercus_robur_bark_at_High_Beach%2C_Essex%2C_England.jpg/960px-Oak_tree_Quercus_robur_bark_at_High_Beach%2C_Essex%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Bark_of_a_pedunculate_oak_in_Muttental.jpg/960px-Bark_of_a_pedunculate_oak_in_Muttental.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Quercus_robur_in_Araches-la-Frasse_%281%29.jpg/960px-Quercus_robur_in_Araches-la-Frasse_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/f7bd1a9848da.jpg",
+    "img/ff4ef03a5451.jpg",
+    "img/b7919d39d51d.jpg",
+    "img/2d888534c5d4.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Quercus_robur_flowers_kz01.jpg/960px-Quercus_robur_flowers_kz01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Quercus_robur_flowers_kz03.jpg/960px-Quercus_robur_flowers_kz03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Quercus_robur_flowers_kz04.jpg/960px-Quercus_robur_flowers_kz04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/a4bf7597910c.jpg",
+    "img/ecceb6a49cd6.jpg",
+    "img/cd1eaaea7c26.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Quercus_robur_acorn_-_Keila.jpg/960px-Quercus_robur_acorn_-_Keila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Quercus_robur_acorns_in_Tuntorp_1.jpg/960px-Quercus_robur_acorns_in_Tuntorp_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Quercus_robur_3_RF.jpg/960px-Quercus_robur_3_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/bc15ce4bc17f.jpg",
+    "img/cca1f62fd135.jpg",
+    "img/9ade1b2d9ff2.jpg"
    ]
   },
   "status": "LC",
@@ -107,28 +107,28 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Betula_pendula_scanned_leaves.png/960px-Betula_pendula_scanned_leaves.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Betula_pendula_leaves_TK_2021-05-15_2.jpg/960px-Betula_pendula_leaves_TK_2021-05-15_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Betula_pendula_leaves_TK_2021-05-15_1.jpg/960px-Betula_pendula_leaves_TK_2021-05-15_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/f113ee713d11.jpg",
+    "img/0400628bf4e3.jpg",
+    "img/93d63af3ff0f.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Betula_pendula_bark_TK_2023-04-16_1.jpg/960px-Betula_pendula_bark_TK_2023-04-16_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/7/7a/Betula_pendula_Bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Betula_pendula_bark.jpg/960px-Betula_pendula_bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/2021-06-06_10_13_51_Birch_bark_on_a_tree_growing_along_Bridge_Plaza_North_in_Fort_Lee%2C_Bergen_County%2C_New_Jersey.jpg/960px-2021-06-06_10_13_51_Birch_bark_on_a_tree_growing_along_Bridge_Plaza_North_in_Fort_Lee%2C_Bergen_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/2021-06-06_10_13_58_Birch_bark_on_a_tree_growing_along_Bridge_Plaza_North_in_Fort_Lee%2C_Bergen_County%2C_New_Jersey.jpg/960px-2021-06-06_10_13_58_Birch_bark_on_a_tree_growing_along_Bridge_Plaza_North_in_Fort_Lee%2C_Bergen_County%2C_New_Jersey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/0bee0d463d2c.jpg",
+    "img/6bc6aadb3363.jpg",
+    "img/91b7e162733b.jpg",
+    "img/1fb5af12772e.jpg",
+    "img/c86a33f33409.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Silver_birch_%28Betula_pendula%29_female_catkin_%2833926811091%29.jpg/960px-Silver_birch_%28Betula_pendula%29_female_catkin_%2833926811091%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Betula_pendula_male_catkins_2.jpg/960px-Betula_pendula_male_catkins_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Betula_pendula_catkin.jpg/960px-Betula_pendula_catkin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Betula_male_catkins.jpg/960px-Betula_male_catkins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/953dece9c00f.jpg",
+    "img/5cb25a726d38.jpg",
+    "img/ef7257601c3c.jpg",
+    "img/89114c1115bf.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Betula_pendula_in_Sedovo_1.jpg/960px-Betula_pendula_in_Sedovo_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Betula_pendula_fruits.jpg/960px-Betula_pendula_fruits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Betula_pendula_achene%28s%29_TK_2023-05-07_6.jpg/960px-Betula_pendula_achene%28s%29_TK_2023-05-07_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Betula_pendula_achene%28s%29_TK_2023-05-07_1.jpg/960px-Betula_pendula_achene%28s%29_TK_2023-05-07_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/7acf5d55770e.jpg",
+    "img/45a806ac410a.jpg",
+    "img/8ce0daea7c90.jpg",
+    "img/14943d1788c2.jpg"
    ]
   },
   "status": "LC",
@@ -156,26 +156,26 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Alnus_glutinosa_Leaves_2009May10_SierraMadrona.jpg/960px-Alnus_glutinosa_Leaves_2009May10_SierraMadrona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Leaves_Alnus_glutinosa.jpg/960px-Leaves_Alnus_glutinosa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Alnus_glutinosa_foliage.jpg/960px-Alnus_glutinosa_foliage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Alnus_glutinosa.jpg/960px-Alnus_glutinosa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/3334e85c01a4.jpg",
+    "img/ff18de3b19c6.jpg",
+    "img/1608184f0594.jpg",
+    "img/83366343bf7b.jpg"
    ],
    "bark": [
-    "https://upload.wikimedia.org/wikipedia/commons/3/3b/Alnus-glutinosa-bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Alnus_glutinosa_005.jpg/960px-Alnus_glutinosa_005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Alnus_glutinosa_003.jpg/960px-Alnus_glutinosa_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/P%C3%B6rtschach_Hans_Pruscha-Weg_Park_Schwarzerle_Borke_17122021_1914.jpg/960px-P%C3%B6rtschach_Hans_Pruscha-Weg_Park_Schwarzerle_Borke_17122021_1914.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/662446ccab45.jpg",
+    "img/151ffdbf5e82.jpg",
+    "img/12be49244737.jpg",
+    "img/27c80176b869.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Mannelijke_katjes_van_een_els_%28Alnus%29_03-03-2026._%28actm.%29_01.jpg/960px-Mannelijke_katjes_van_een_els_%28Alnus%29_03-03-2026._%28actm.%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Alder_%28Alnus_glutinosa%29_Cones_and_Catkins_-_geograph.org.uk_-_7729216.jpg/960px-Alder_%28Alnus_glutinosa%29_Cones_and_Catkins_-_geograph.org.uk_-_7729216.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Alder_%28Alnus_glutinosa%29_-_geograph.org.uk_-_7654283.jpg/960px-Alder_%28Alnus_glutinosa%29_-_geograph.org.uk_-_7654283.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Alder_%28Alnus_glutinosa%29_-_geograph.org.uk_-_8259799.jpg/960px-Alder_%28Alnus_glutinosa%29_-_geograph.org.uk_-_8259799.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/bfc06d1345a4.jpg",
+    "img/39fe65b2f72d.jpg",
+    "img/f4e658e445a0.jpg",
+    "img/ffc5841e6d38.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Alnus_glutinosa_fruit_%26_catkins.jpg/960px-Alnus_glutinosa_fruit_%26_catkins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Alnus_glutinosa_MHNT.BOT.2004.0.10a.jpg/960px-Alnus_glutinosa_MHNT.BOT.2004.0.10a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/52bacd914ba9.jpg",
+    "img/a21c5d1771b0.jpg"
    ]
   },
   "status": "LC",
@@ -203,25 +203,25 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Fraxinus_excelsior_Lincolnshire_2026_Leaf.jpg/960px-Fraxinus_excelsior_Lincolnshire_2026_Leaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Fraxinus_Excelsior_JPG1.jpg/960px-Fraxinus_Excelsior_JPG1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/b735caffa485.jpg",
+    "img/77371b2c7473.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Ask_%28Fraxinus_excelsior%29%2C_bark%2C_V%C3%A4smestorps_naturreservat_2023-05-10_%282746%29.jpg/960px-Ask_%28Fraxinus_excelsior%29%2C_bark%2C_V%C3%A4smestorps_naturreservat_2023-05-10_%282746%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/2021-03-09_13_48_47_European_Ash_bark_along_Stone_Heather_Drive_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/960px-2021-03-09_13_48_47_European_Ash_bark_along_Stone_Heather_Drive_in_the_Chantilly_Highlands_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/1/13/Ash_Bark_-_geograph.org.uk_-_645097.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Wortels_van_een_es_%28Fraxinus_excelsior%29_om_voet_van_een_wilg_%28Salix%29._Locatie%2C_Natuurterrein_De_Famberhorst_01.jpg/960px-Wortels_van_een_es_%28Fraxinus_excelsior%29_om_voet_van_een_wilg_%28Salix%29._Locatie%2C_Natuurterrein_De_Famberhorst_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Warts_on_Fraxinus_excelsior_bark%2C_Dalgarven_Mill%2C_North_Ayrshire_-_detail.jpg/960px-Warts_on_Fraxinus_excelsior_bark%2C_Dalgarven_Mill%2C_North_Ayrshire_-_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/3cf9187f19fb.jpg",
+    "img/26e1431d8367.jpg",
+    "img/7cb93d766d05.jpg",
+    "img/8f813af932dc.jpg",
+    "img/c8643421826c.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/%28MHNT%29_Fraxinus_Excelsior_-_inflorescences_immatures.jpg/960px-%28MHNT%29_Fraxinus_Excelsior_-_inflorescences_immatures.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Fraxinus_excelsior_%28Ash%29_flowers_developing%2C_East_Ayrshire%2C_Scotland.jpg/960px-Fraxinus_excelsior_%28Ash%29_flowers_developing%2C_East_Ayrshire%2C_Scotland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/4d9a0562d0e8.jpg",
+    "img/15db5a506b0b.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Fraxinus_excelsior_Lincolnshire_2026_Samara.jpg/960px-Fraxinus_excelsior_Lincolnshire_2026_Samara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Leaves_and_fruit_of_the_European_ash_%28lat._Fraxinus_excelsior%29.jpg/960px-Leaves_and_fruit_of_the_European_ash_%28lat._Fraxinus_excelsior%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Moscow%2C_Zapovedny_Lug_park%2C_Fraxinus_excelsior_fruiting%2C_Oct_2026_02.jpg/960px-Moscow%2C_Zapovedny_Lug_park%2C_Fraxinus_excelsior_fruiting%2C_Oct_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Moscow%2C_Zapovedny_Lug_park%2C_Fraxinus_excelsior_fruiting%2C_Oct_2026_01.jpg/960px-Moscow%2C_Zapovedny_Lug_park%2C_Fraxinus_excelsior_fruiting%2C_Oct_2026_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/02aa90eb6013.jpg",
+    "img/bf5b316e4f90.jpg",
+    "img/c6c7e40374ee.jpg",
+    "img/32ebea8902b3.jpg"
    ]
   },
   "status": "LC",
@@ -247,26 +247,26 @@ const SPECIES = [
   "lookalikes": [],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Tilia_cordata_-_leaves_01.jpg/960px-Tilia_cordata_-_leaves_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Tilia_cordata_-_leaves_02.jpg/960px-Tilia_cordata_-_leaves_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Tilia_cordata_-_leaves.jpg/960px-Tilia_cordata_-_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/3f3e42e587ae.jpg",
+    "img/4184a3e805b7.jpg",
+    "img/87997fa9e384.jpg"
    ],
    "bark": [
-    "https://upload.wikimedia.org/wikipedia/commons/7/74/Tilia-cordata-bark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tilia_cordata_bark_beentree.jpg/960px-Tilia_cordata_bark_beentree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/2021-03-04_11_15_31_Little-leaf_Linden_bark_along_Virginia_Willow_Drive_in_the_Franklin_Glen_section_of_Chantilly%2C_Fairfax_County%2C_Virginia.jpg/960px-2021-03-04_11_15_31_Little-leaf_Linden_bark_along_Virginia_Willow_Drive_in_the_Franklin_Glen_section_of_Chantilly%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Tilia_cordata_bark_2_beentree.jpg/960px-Tilia_cordata_bark_2_beentree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Tilia_cordata_-_P1040864.jpg/960px-Tilia_cordata_-_P1040864.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/64821d23b914.jpg",
+    "img/5924095f27bd.jpg",
+    "img/d8a13ca14f22.jpg",
+    "img/629476b81661.jpg",
+    "img/182fe6b8f261.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Bombus_hypnorum_-_Tilia_cordata_-_Keila.jpg/960px-Bombus_hypnorum_-_Tilia_cordata_-_Keila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Bombus_terrestris_queen_-_Tilia_cordata_-_Keila.jpg/960px-Bombus_terrestris_queen_-_Tilia_cordata_-_Keila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/20240611_small-leaved_lime_Lipa_drobnolistna_Tilia_cordata_Katowice_Powsta%C5%84c%C3%B3w_02.jpg/960px-20240611_small-leaved_lime_Lipa_drobnolistna_Tilia_cordata_Katowice_Powsta%C5%84c%C3%B3w_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/543bc8e50047.jpg",
+    "img/dedbd7be3ec3.jpg",
+    "img/cb65d2d6d133.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/2026.07.27_Tilia_cordata%2C_fruit._Nature_Reserve_Park_Dubaje_Duboj_Pinsk_District_Brest_Region_Belarus.jpg/960px-2026.07.27_Tilia_cordata%2C_fruit._Nature_Reserve_Park_Dubaje_Duboj_Pinsk_District_Brest_Region_Belarus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Tilia_cordata_MHNT.BOT.2004.0.780.jpg/960px-Tilia_cordata_MHNT.BOT.2004.0.780.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Daniel_Fuchs.CC-BY-SA.Tilia_cordata.Fruits.jpg/960px-Daniel_Fuchs.CC-BY-SA.Tilia_cordata.Fruits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/0d36831e3be3.jpg",
+    "img/e740607e331d.jpg",
+    "img/58bcc73d2224.jpg"
    ]
   },
   "status": "LC",
@@ -292,28 +292,28 @@ const SPECIES = [
   "lookalikes": [],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Scots_Pine_Nisbet%27s_Gold%E2%80%99_Pinus_sylvestris_%E2%80%98Nisbet%E2%80%99s_Gold%E2%80%99_leaves_summer_%28near_center%29.jpg/960px-Scots_Pine_Nisbet%27s_Gold%E2%80%99_Pinus_sylvestris_%E2%80%98Nisbet%E2%80%99s_Gold%E2%80%99_leaves_summer_%28near_center%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/1/1e/Pinus_sylvestris_-_UK_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Jard%C3%ADn_Bot%C3%A1nico_Olarizu_-_Pinus_nigra_-_Hojas_y_pi%C3%B1a_01.jpg/960px-Jard%C3%ADn_Bot%C3%A1nico_Olarizu_-_Pinus_nigra_-_Hojas_y_pi%C3%B1a_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Pinus_sylvestris_foliage_illustration.jpg/960px-Pinus_sylvestris_foliage_illustration.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pinus_sylvestris_2020_G1.jpg/960px-Pinus_sylvestris_2020_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/b8b54bdf304b.jpg",
+    "img/d63c23aab060.jpg",
+    "img/b592a2a65495.jpg",
+    "img/fad179c3e3af.jpg",
+    "img/cd089b3c9b55.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Pinus_sylvestris_bark_2025.jpg/960px-Pinus_sylvestris_bark_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/6/65/Pinus_sylvestris_bark_2012-05-18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Pinus_sylvestris_bark_Gr%C3%BCtweg.jpg/960px-Pinus_sylvestris_bark_Gr%C3%BCtweg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Bark_of_Grimberg_natural_monument_Scots_pine_%28Pinus_sylvestris%29.jpg/960px-Bark_of_Grimberg_natural_monument_Scots_pine_%28Pinus_sylvestris%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Bark_of_pine.jpg/960px-Bark_of_pine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/7f52661405ad.jpg",
+    "img/bf383d9f9c58.jpg",
+    "img/0e7c69d5f94d.jpg",
+    "img/b9a711a7e72e.jpg",
+    "img/70d367df2963.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Scots_Pine_%28Pinus_sylvestris%29_-_geograph.org.uk_-_8070696.jpg/731px-Scots_Pine_%28Pinus_sylvestris%29_-_geograph.org.uk_-_8070696.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Pinus_sylvestris_pollen_cone.jpg/960px-Pinus_sylvestris_pollen_cone.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/f2ed7184f9a0.jpg",
+    "img/b821f162ccf0.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Pinus_sylvestris_young_female_cone_-_Keila.jpg/960px-Pinus_sylvestris_young_female_cone_-_Keila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Pinus-sylvestris-cone-2.jpg/960px-Pinus-sylvestris-cone-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Pinus-sylvestris-cone-1.jpg/960px-Pinus-sylvestris-cone-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Pinus_sylvestris_cone%2C_Lochailort%2C_Highland_Council%2C_Scotland.jpg/806px-Pinus_sylvestris_cone%2C_Lochailort%2C_Highland_Council%2C_Scotland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/48a540a0ce8a.jpg",
+    "img/7a8c4fb1d039.jpg",
+    "img/ad30bbfbc2de.jpg",
+    "img/1d737dc5bf10.jpg"
    ]
   },
   "status": "LC",
@@ -342,24 +342,24 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://upload.wikimedia.org/wikipedia/commons/c/c5/Prunus_avium_leaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Prunus_avium_scanned_leaves_%28front%2C_rear_side%29.png/960px-Prunus_avium_scanned_leaves_%28front%2C_rear_side%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Ruhland%2C_Grenzstr._3%2C_S%C3%BC%C3%9Fkirsche%2C_Bl%C3%A4tter_in_Herbstf%C3%A4rbung%2C_02.jpg/960px-Ruhland%2C_Grenzstr._3%2C_S%C3%BC%C3%9Fkirsche%2C_Bl%C3%A4tter_in_Herbstf%C3%A4rbung%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Ruhland%2C_Bernsdorfer_Str._25%2C_S%C3%BC%C3%9Fkirsche%2C_Bl%C3%A4tter%2C_besondere_Herbstf%C3%A4rbung%2C_05.jpg/960px-Ruhland%2C_Bernsdorfer_Str._25%2C_S%C3%BC%C3%9Fkirsche%2C_Bl%C3%A4tter%2C_besondere_Herbstf%C3%A4rbung%2C_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Ruhland%2C_Grenzstr._3%2C_S%C3%BC%C3%9Fkirsche%2C_Bl%C3%A4tter_in_Herbstf%C3%A4rbung%2C_01.jpg/960px-Ruhland%2C_Grenzstr._3%2C_S%C3%BC%C3%9Fkirsche%2C_Bl%C3%A4tter_in_Herbstf%C3%A4rbung%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/1fbb7ef16339.jpg",
+    "img/2cdf7699d404.jpg",
+    "img/cf289b4bbd3c.jpg",
+    "img/149d2fb38b5a.jpg",
+    "img/c05712241ef4.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Typisch_silber-graue_Borke_der_Vogel-Kirsche_%28Prunus_avium%29_mit_rot-braunen_Lentizellen-hms%281%29.jpg/960px-Typisch_silber-graue_Borke_der_Vogel-Kirsche_%28Prunus_avium%29_mit_rot-braunen_Lentizellen-hms%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Torn_wild_cherry_bark%2C_%28Prunus_avium%29%2C_Gaisberg%2C_Heidelberg%2C_D.jpg/960px-Torn_wild_cherry_bark%2C_%28Prunus_avium%29%2C_Gaisberg%2C_Heidelberg%2C_D.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Prunus_avium_-_Kirschbaum_Rinde.jpg/960px-Prunus_avium_-_Kirschbaum_Rinde.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Prunus_avium._gereziondoa._Enborra.jpg/960px-Prunus_avium._gereziondoa._Enborra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/1ad9bb986471.jpg",
+    "img/d964756e4775.jpg",
+    "img/e5e0f94b0884.jpg",
+    "img/1c3032552d91.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Prunus_avium_duracina_-_flowers_-_Sasbach.jpg/960px-Prunus_avium_duracina_-_flowers_-_Sasbach.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/20260420_Prunus_avium_czere%C5%9Bnia_Panewniki.jpg/960px-20260420_Prunus_avium_czere%C5%9Bnia_Panewniki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/409f779183b4.jpg",
+    "img/bd4f1b59039b.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Prunus_avium_fruit.jpg/960px-Prunus_avium_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/558caacb7f1d.jpg"
    ]
   },
   "status": "LC",
@@ -387,23 +387,23 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Sorbus_aucuparia_kz15.jpg/960px-Sorbus_aucuparia_kz15.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Sorbus_aucuparia_kz14.jpg/960px-Sorbus_aucuparia_kz14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Ruhland%2C_Karl-Marx-Str._6%2C_Eberesche%2C_Bl%C3%A4tter_an_der_Zweigspitze_entfaltend%2C_Fr%C3%BChling%2C_01.jpg/960px-Ruhland%2C_Karl-Marx-Str._6%2C_Eberesche%2C_Bl%C3%A4tter_an_der_Zweigspitze_entfaltend%2C_Fr%C3%BChling%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/10056eb098ff.jpg",
+    "img/08b5a8cca46d.jpg",
+    "img/76da123f2e80.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Lenticels_on_Rowan_bark%2C_Chapeltoun%2C_North_Ayrshire.jpg/960px-Lenticels_on_Rowan_bark%2C_Chapeltoun%2C_North_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Sorbus_aucuparia_in_Araches-la-Frasse_%284%29.jpg/960px-Sorbus_aucuparia_in_Araches-la-Frasse_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Sorbus_aucuparia_1.jpg/960px-Sorbus_aucuparia_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/f3f5f418f4a9.jpg",
+    "img/093e0a0723d6.jpg",
+    "img/68f770bf7b21.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%28ms%29_Sorbus_aucuparia_2.jpg/960px-%28ms%29_Sorbus_aucuparia_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/%28ms%29_Sorbus_aucuparia_1.jpg/960px-%28ms%29_Sorbus_aucuparia_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Sorbus_aucuparia_15-p.bot-sorbu.aucu-42.jpg/960px-Sorbus_aucuparia_15-p.bot-sorbu.aucu-42.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/02c909e398ac.jpg",
+    "img/e4d37839bd2d.jpg",
+    "img/51d102a2b66c.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Sorbus_aucuparia_2022_G1.jpg/960px-Sorbus_aucuparia_2022_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/20250823_Sorbus_aucuparia_rowan_jarz%C4%99bina_Katowice.jpg/960px-20250823_Sorbus_aucuparia_rowan_jarz%C4%99bina_Katowice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/54dbc1fd01d3.jpg",
+    "img/f7b7da6f4726.jpg"
    ]
   },
   "status": "LC",
@@ -432,25 +432,25 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Acer_platanoides_leaf.jpg/960px-Acer_platanoides_leaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Acer_platanoides_2_RF.jpg/960px-Acer_platanoides_2_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/SpitzAhorn_Acer_platanoides_1.JPG/960px-SpitzAhorn_Acer_platanoides_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/790a08f4c548.jpg",
+    "img/13e7ee3a6987.jpg",
+    "img/5e100a995398.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Acer_platanoides_bark_Bgd.jpg/960px-Acer_platanoides_bark_Bgd.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Acero_%28Acer_Platanoides%29_corteccia_%2C_Milano_Italia_scuola_Manara.jpg/960px-Acero_%28Acer_Platanoides%29_corteccia_%2C_Milano_Italia_scuola_Manara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Acer_platanoides_bark.JPG/960px-Acer_platanoides_bark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/20150318Acer_platanoides1.jpg/960px-20150318Acer_platanoides1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/36bebe3b57bd.jpg",
+    "img/6a8175b3f07d.jpg",
+    "img/b1ce070bc3f6.jpg",
+    "img/e9d8206dfad6.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Acer_platanoides_flower_kz.jpg/960px-Acer_platanoides_flower_kz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Acer_platanoides_flower-001.jpg/960px-Acer_platanoides_flower-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/37f1d8e6dd20.jpg",
+    "img/b23c99d0be31.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/20250816_Acer_platanoides_fruit_August.jpg/960px-20250816_Acer_platanoides_fruit_August.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Acer_platanoides_fruit_%28Ab_plant_146%29.jpg/960px-Acer_platanoides_fruit_%28Ab_plant_146%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Acer_platanoides_fruit_kz.jpg/960px-Acer_platanoides_fruit_kz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Acer_platanoides_scanned_fruit_cropped.jpg/960px-Acer_platanoides_scanned_fruit_cropped.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/e7cdecac2995.jpg",
+    "img/e5d22e93da0a.jpg",
+    "img/3e4f3700fd21.jpg",
+    "img/47ca8a238140.jpg"
    ]
   },
   "status": "LC",
@@ -478,26 +478,26 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Quercus_petraea._Carbayu_albar.jpg/960px-Quercus_petraea._Carbayu_albar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Quercus_petraea_-_Leaves.jpg/960px-Quercus_petraea_-_Leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/e/e5/Quercus_petraea_-freigestellt-%2C_Blatt%2C_remixed.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Bl%C3%A4tter_einer_Traubeneiche_in_Neuendettelsau_20250626_130311.jpg/960px-Bl%C3%A4tter_einer_Traubeneiche_in_Neuendettelsau_20250626_130311.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Quercus_petraea%2C_Knospen%2C_freigestellt%2C_remixed.png/960px-Quercus_petraea%2C_Knospen%2C_freigestellt%2C_remixed.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/53a2b38bfa92.jpg",
+    "img/fb1c263a8f95.jpg",
+    "img/28906076cfd4.jpg",
+    "img/01f3ff025965.jpg",
+    "img/fd56e8c1c2a9.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Quercus_petraea_bark.jpg/960px-Quercus_petraea_bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Quercus_petraea_subsp._iberica_%284%29.jpg/960px-Quercus_petraea_subsp._iberica_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Atlas_roslin_pl_D%C4%85b_bezszypu%C5%82kowy_1259_7712.jpg/960px-Atlas_roslin_pl_D%C4%85b_bezszypu%C5%82kowy_1259_7712.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Quercus_petraea_tronc.jpg/960px-Quercus_petraea_tronc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Quercus_petraea_%28s._lat.%29_sl16.jpg/960px-Quercus_petraea_%28s._lat.%29_sl16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/168dc8785f42.jpg",
+    "img/bfa0d7004ddc.jpg",
+    "img/abfb6fc503ba.jpg",
+    "img/074ce0197258.jpg",
+    "img/fe060dd74b70.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Quercus_petraea_04.jpg/960px-Quercus_petraea_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/6b5a41108dba.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Quercus_petraea_02.jpg/960px-Quercus_petraea_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Quercus_petraea_foliage_acorns_Bulgaria.jpg/960px-Quercus_petraea_foliage_acorns_Bulgaria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Quercus_petraea_05.jpg/960px-Quercus_petraea_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/42c4b10e941a.jpg",
+    "img/7bf96bcaefb6.jpg",
+    "img/910f1fa27c07.jpg"
    ]
   },
   "status": "LC",
@@ -525,23 +525,23 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Betula_pubescens_var._pubescens_2023-05-05_02.jpg/960px-Betula_pubescens_var._pubescens_2023-05-05_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Betula-pubescens-downy-leaves.JPG/960px-Betula-pubescens-downy-leaves.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/e/e2/Betula_pubescens_var._pumila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "img/3b0f29e59800.jpg",
+    "img/7f999ec3e8b8.jpg",
+    "img/937b051d761a.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Betula_pubescens_bark_and_lenticels._Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg/960px-Betula_pubescens_bark_and_lenticels._Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Betula_pubescens_tree_bark_and_lenticels._Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg/960px-Betula_pubescens_tree_bark_and_lenticels._Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Betula_pubescens_var._pubescens_2023-05-05_05.jpg/960px-Betula_pubescens_var._pubescens_2023-05-05_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Fagales_-_Betula_pubescens_-_4.jpg/960px-Fagales_-_Betula_pubescens_-_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/01e996357443.jpg",
+    "img/9f5a6fddaaf0.jpg",
+    "img/6bcad1c0fb5f.jpg",
+    "img/dae8e30e4845.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Betula_pubescens_ssp_glutinosa_bluete.jpeg/800px-Betula_pubescens_ssp_glutinosa_bluete.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Betula_pubescens_RF.jpg/960px-Betula_pubescens_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Abisko_naturvetenskapliga_station_Betula_pubescens_1.jpg/960px-Abisko_naturvetenskapliga_station_Betula_pubescens_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/0b6376fc31fb.jpg",
+    "img/7ae6860d1142.jpg",
+    "img/e9c7c4701454.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Betula_pubescens_var._pumila.jpg/944px-Betula_pubescens_var._pumila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/29e75c4fe7ad.jpg"
    ]
   },
   "status": "LC",
@@ -569,24 +569,24 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Carpinus_betulus_leaves_02.05.2011_p.jpg/960px-Carpinus_betulus_leaves_02.05.2011_p.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/b/b2/Carpinus-betulus.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/P%C3%B6rtschach_Johannes-Brahms-Promenade_Buchenhecke_Bl%C3%A4tter_24112020_8485.jpg/960px-P%C3%B6rtschach_Johannes-Brahms-Promenade_Buchenhecke_Bl%C3%A4tter_24112020_8485.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/6/69/Carpinus_foliage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "img/83c933d4c4e4.jpg",
+    "img/66319e428cdb.jpg",
+    "img/039bdcce6f9f.jpg",
+    "img/b0d0804a5d58.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Carpinus_betulus_bark_K%C5%99ivokl%C3%A1tsko.jpg/960px-Carpinus_betulus_bark_K%C5%99ivokl%C3%A1tsko.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Carpinus_betulus_bark.jpg/960px-Carpinus_betulus_bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Hornbeam_bark._Carpinus_betulus_at_Chapeltoun%2C_North_Ayrshire.jpg/960px-Hornbeam_bark._Carpinus_betulus_at_Chapeltoun%2C_North_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Carpinus_betulus_trunk_01_by_Line1.jpg/960px-Carpinus_betulus_trunk_01_by_Line1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/7ae4c8ae3730.jpg",
+    "img/d687dc58f60a.jpg",
+    "img/1e8c6ec53939.jpg",
+    "img/ff5e2c19b52c.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Carpinus_betulus_flower-002.jpg/960px-Carpinus_betulus_flower-002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Carpinus_betulus_flower-001.jpg/960px-Carpinus_betulus_flower-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Carpinus_betulus_-_flowers.jpg/960px-Carpinus_betulus_-_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/dcb15937e22d.jpg",
+    "img/19e5a72653fd.jpg",
+    "img/a7c126091c15.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Carpinus-betulus-fruits.jpg/908px-Carpinus-betulus-fruits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/cc8363f45d78.jpg"
    ]
   },
   "status": "LC",
@@ -614,24 +614,24 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Summer._Leaves_-_populus_tremula._Adaxial_side.jpg/960px-Summer._Leaves_-_populus_tremula._Adaxial_side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Summer._Leaves_-_populus_tremula.jpg/960px-Summer._Leaves_-_populus_tremula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Populus_tremula_leaves_TK_2021-05-15_1.jpg/960px-Populus_tremula_leaves_TK_2021-05-15_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/b2ed92f2c6a3.jpg",
+    "img/e123b5835786.jpg",
+    "img/5b1595308399.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/An_Aspen_or_Populus_tremula_bark_Lenticels_at_Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg/960px-An_Aspen_or_Populus_tremula_bark_Lenticels_at_Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Aspen_or_Populus_tremula_bark_Lenticels_at_Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg/960px-Aspen_or_Populus_tremula_bark_Lenticels_at_Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Populus_tremula_bark_Siemianowice.jpg/960px-Populus_tremula_bark_Siemianowice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Aspen_Trunk_-_geograph.org.uk_-_3222025.jpg/960px-Aspen_Trunk_-_geograph.org.uk_-_3222025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/0e2a16bc9baf.jpg",
+    "img/9132c5ba905a.jpg",
+    "img/202aed9bad7f.jpg",
+    "img/94c95f9d6395.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Populus_tremula%28male%2920150407_2846.jpg/960px-Populus_tremula%28male%2920150407_2846.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Populus_tremula_female_catkins_TK_2023-03-18_3.jpg/960px-Populus_tremula_female_catkins_TK_2023-03-18_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Populus_tremula_catkins_W.jpg/960px-Populus_tremula_catkins_W.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Populus_tremula_male_catkins_TK_2023-03-18_1.jpg/960px-Populus_tremula_male_catkins_TK_2023-03-18_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/b61a58eb2e9f.jpg",
+    "img/2db7ed1e1fd8.jpg",
+    "img/17b11ad783f0.jpg",
+    "img/cd6cdd9d8e30.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Populus_tremula_IP0605001.jpg/960px-Populus_tremula_IP0605001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/fbb9130c73d7.jpg"
    ]
   },
   "status": "LC",
@@ -659,28 +659,28 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%28ms%29_Salix_caprea_8.jpg/960px-%28ms%29_Salix_caprea_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Salix_caprea_leaves_TK_2021-05-15_1.jpg/960px-Salix_caprea_leaves_TK_2021-05-15_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/20171016Salix_caprea2.jpg/960px-20171016Salix_caprea2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/20171016Salix_caprea4.jpg/960px-20171016Salix_caprea4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/20171016Salix_caprea1.jpg/960px-20171016Salix_caprea1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/3f2d9fa1cc96.jpg",
+    "img/7d667b74dfa9.jpg",
+    "img/a69757a74853.jpg",
+    "img/f75fdbdd0bb4.jpg",
+    "img/51fcac1c5ceb.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/%28ms%29_Salix_caprea_14.jpg/960px-%28ms%29_Salix_caprea_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Salix_caprea_008.jpg/960px-Salix_caprea_008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Salix_caprea_goat_pussy_willow_trunk_at_Easton_Lodge_Gardens%2C_Little_Easton%2C_Essex%2C_England.jpg/960px-Salix_caprea_goat_pussy_willow_trunk_at_Easton_Lodge_Gardens%2C_Little_Easton%2C_Essex%2C_England.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/20140207Salix_caprea3.jpg/960px-20140207Salix_caprea3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/49b46e979323.jpg",
+    "img/d14e267d4d07.jpg",
+    "img/a8ad53037bb8.jpg",
+    "img/75a975308da6.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Salix_caprea_02.jpg/960px-Salix_caprea_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Salix_caprea_Male.jpg/960px-Salix_caprea_Male.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Inachis_io_on_Salix_caprea.jpg/960px-Inachis_io_on_Salix_caprea.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Salix_caprea_-_geograph.org.uk_-_6792609.jpg/960px-Salix_caprea_-_geograph.org.uk_-_6792609.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/e98f0d9d6083.jpg",
+    "img/c881fde9f2b7.jpg",
+    "img/2867c824f37e.jpg",
+    "img/9a356261afde.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Salix_caprea_seed_kz.jpg/960px-Salix_caprea_seed_kz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/%28ms%29_Salix_caprea_6.jpg/960px-%28ms%29_Salix_caprea_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Salix_caprea_infructescence_TK_2021-05-15_1.jpg/960px-Salix_caprea_infructescence_TK_2021-05-15_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/1c4f67162527.jpg",
+    "img/eecfacec9f1a.jpg",
+    "img/9e30b9f97a13.jpg"
    ]
   },
   "status": "LC",
@@ -709,23 +709,23 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/2020_year._Herbarium._Malus_sylvestris._img-010.jpg/960px-2020_year._Herbarium._Malus_sylvestris._img-010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/2020_year._Herbarium._Malus_sylvestris._img-019.jpg/960px-2020_year._Herbarium._Malus_sylvestris._img-019.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/2020_year._Herbarium._Malus_sylvestris._img-036.jpg/960px-2020_year._Herbarium._Malus_sylvestris._img-036.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/2020_year._Herbarium._Malus_sylvestris._img-055.jpg/960px-2020_year._Herbarium._Malus_sylvestris._img-055.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/2020_year._Herbarium._Malus_sylvestris._img-037.jpg/960px-2020_year._Herbarium._Malus_sylvestris._img-037.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/e6429a0647b2.jpg",
+    "img/5928ad67f965.jpg",
+    "img/5db52558b1ce.jpg",
+    "img/37f627c4e857.jpg",
+    "img/2873b8878a4e.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/GT_Crab_Apple_bark.jpg/960px-GT_Crab_Apple_bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/199b93ec93dc.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Malus_sylvestris_-_geograph.org.uk_-_6821178.jpg/960px-Malus_sylvestris_-_geograph.org.uk_-_6821178.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Flower_from_a_Malus_sylvestris_%28Crab_apple%29_tree.jpg/960px-Flower_from_a_Malus_sylvestris_%28Crab_apple%29_tree.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/519bc71ac42f.jpg",
+    "img/b753adaf6c2f.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Malus_sylvestris_fruit%2C_Vosseslag.jpg/960px-Malus_sylvestris_fruit%2C_Vosseslag.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Starr-160605-0517-Malus_pumila-Dorsett_Golden_fruit-Hawea_Pl_Olinda-Maui_%2828066437735%29.jpg/960px-Starr-160605-0517-Malus_pumila-Dorsett_Golden_fruit-Hawea_Pl_Olinda-Maui_%2828066437735%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Egyptian_grasshopper_%28Anacridium_aegyptium%29_on_crab_apple_%28Malus_sylvestris%29_Corfu.jpg/960px-Egyptian_grasshopper_%28Anacridium_aegyptium%29_on_crab_apple_%28Malus_sylvestris%29_Corfu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/ccc264714342.jpg",
+    "img/8f0b79294e75.jpg",
+    "img/e406cbe022c1.jpg"
    ]
   },
   "status": "LC",
@@ -753,25 +753,25 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/%28MHNT%29_Crataegus_monogyna_-_Leaves_and_stipules.jpg/960px-%28MHNT%29_Crataegus_monogyna_-_Leaves_and_stipules.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Crataegus_monogyna_leaves.jpg/960px-Crataegus_monogyna_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Crataegus_monogyna_StemandLeaves_2009April26_SierraMadrona.jpg/960px-Crataegus_monogyna_StemandLeaves_2009April26_SierraMadrona.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/e5996fc444b8.jpg",
+    "img/a3ccfe77db7d.jpg",
+    "img/94f900b52994.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Crataegus_laevigata_%27Punicea%27_%28Rosaceae%29_bark.JPG/960px-Crataegus_laevigata_%27Punicea%27_%28Rosaceae%29_bark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Crataegus_monogyna_JPG2Ab.jpg/960px-Crataegus_monogyna_JPG2Ab.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/GT_Hawthorn.jpg/960px-GT_Hawthorn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/64fdaf1dc6a7.jpg",
+    "img/beb04db6ee67.jpg",
+    "img/b2b724db416d.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Wei%C3%9Fdornbl%C3%BCte_Crataegus_monogyna_-20220509-RM-104145.jpg/960px-Wei%C3%9Fdornbl%C3%BCte_Crataegus_monogyna_-20220509-RM-104145.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Bloemen_van_een_meidoorn_%28Crataegus%29_08-05-2022._%28d.j.b%29.jpg/960px-Bloemen_van_een_meidoorn_%28Crataegus%29_08-05-2022._%28d.j.b%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/%28MHNT%29_Crataegus_monogyna_-_flowers_and_buds.jpg/960px-%28MHNT%29_Crataegus_monogyna_-_flowers_and_buds.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/ec1c9709c05e.jpg",
+    "img/7cde3947eed4.jpg",
+    "img/039a8b6eae35.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Crataegus_monogyna_-_geograph.org.uk_-_4154877.jpg/960px-Crataegus_monogyna_-_geograph.org.uk_-_4154877.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Crataegus_monogyna_fruit_J1.jpg/960px-Crataegus_monogyna_fruit_J1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Fruit_Crataegus_monogyna_4195.jpg/960px-Fruit_Crataegus_monogyna_4195.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Crataegus_fruit_TK_2021-09-04_1.jpg/960px-Crataegus_fruit_TK_2021-09-04_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/4bd1b941aa10.jpg",
+    "img/cfae1f731fc3.jpg",
+    "img/8175754209ef.jpg",
+    "img/c90e12be14b0.jpg"
    ]
   },
   "status": "LC",
@@ -800,23 +800,23 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Prunus_spinosa_%28Sleedoorn%29_-_Noordwijk%2C_South_Holland%2C_NL_v2.jpg/960px-Prunus_spinosa_%28Sleedoorn%29_-_Noordwijk%2C_South_Holland%2C_NL_v2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/2020_year._Herbarium._Prunus_spinosa._img-044.jpg/960px-2020_year._Herbarium._Prunus_spinosa._img-044.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/2020_year._Herbarium._Prunus_spinosa._img-043.jpg/960px-2020_year._Herbarium._Prunus_spinosa._img-043.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/2020_year._Herbarium._Prunus_spinosa._img-015.jpg/960px-2020_year._Herbarium._Prunus_spinosa._img-015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/ed960662abb5.jpg",
+    "img/1435b43ff055.jpg",
+    "img/be0fe4fe4a25.jpg",
+    "img/348d5287a9fd.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Prunus_spinosa_or_Hawthorn_bark_at_Chapeltoun%2C_North_Ayrshire.jpg/960px-Prunus_spinosa_or_Hawthorn_bark_at_Chapeltoun%2C_North_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/20150204Prunus_spinosa2.jpg/960px-20150204Prunus_spinosa2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/20150203Prunus_spinosa1.jpg/960px-20150203Prunus_spinosa1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Prunus_spinosa_-_DSC_4565.jpg/960px-Prunus_spinosa_-_DSC_4565.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/6ff2be2aa005.jpg",
+    "img/9ad4edf58e68.jpg",
+    "img/3ed9d659b6b6.jpg",
+    "img/f2af368034e5.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Prunus_spinosa_006.jpg/960px-Prunus_spinosa_006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/9a8cbd7932fa.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Prunus_spinosa_in_Georgia.jpg/960px-Prunus_spinosa_in_Georgia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Prunus_spinosa_-_Schlehdorn.jpg/960px-Prunus_spinosa_-_Schlehdorn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/7a5e7f527cf3.jpg",
+    "img/7ea809ec0bb2.jpg"
    ]
   },
   "status": "LC",
@@ -842,26 +842,26 @@ const SPECIES = [
   "lookalikes": [],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/%28ms%29_Corylus_avellana_9.jpg/960px-%28ms%29_Corylus_avellana_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/%28ms%29_Corylus_avellana_8.jpg/960px-%28ms%29_Corylus_avellana_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/%28ms%29_Corylus_avellana_1.jpg/960px-%28ms%29_Corylus_avellana_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/8181dfbf0c1b.jpg",
+    "img/d129a9f31003.jpg",
+    "img/15702c0c26c2.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Corylus_avellana_bark_Siemianowice.jpg/960px-Corylus_avellana_bark_Siemianowice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/f/fc/Corylus-avellana-bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Corylus_avellana_bark.jpg/960px-Corylus_avellana_bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/d1f4e0ea5220.jpg",
+    "img/6ee10cdd27e2.jpg",
+    "img/b3359dc242a3.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Corylus_avellana_flower_hoarfrost_02-20200102-RM-112558.jpg/960px-Corylus_avellana_flower_hoarfrost_02-20200102-RM-112558.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Corylus_avellana_female_flower_-_Keila.jpg/960px-Corylus_avellana_female_flower_-_Keila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Corylus_avellana_female_flower_in_Konz.jpg/960px-Corylus_avellana_female_flower_in_Konz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Katjes_van_een_hazelaar_%28Corylus_avellana%29._26-01-2021._%28actm.%29_02.jpg/960px-Katjes_van_een_hazelaar_%28Corylus_avellana%29._26-01-2021._%28actm.%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/3d68d37fb391.jpg",
+    "img/3be509743a55.jpg",
+    "img/635598931e7a.jpg",
+    "img/8722733a6020.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Hazelnuts_%28Corylus_avellana%29.jpg/960px-Hazelnuts_%28Corylus_avellana%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Hazelnuts_%28Corylus_avellana%29_-_whole_with_kernels.jpg/960px-Hazelnuts_%28Corylus_avellana%29_-_whole_with_kernels.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Corylus_avellana_%28Betulaceae%29_-_%28fruit-bearing%29%2C_Elst_%28Gld%29%2C_the_Netherlands.jpg/960px-Corylus_avellana_%28Betulaceae%29_-_%28fruit-bearing%29%2C_Elst_%28Gld%29%2C_the_Netherlands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Common_Hazel%2C_Corylus_avellana_-_geograph.org.uk_-_4077016.jpg/800px-Common_Hazel%2C_Corylus_avellana_-_geograph.org.uk_-_4077016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/a352a02d9563.jpg",
+    "img/99d8e6e8422f.jpg",
+    "img/91caf27e5c74.jpg",
+    "img/11eaf9dcddba.jpg"
    ]
   },
   "status": "LC",
@@ -889,25 +889,25 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Katajan_%28Juniperus_communis%29_marjoja.jpg/960px-Katajan_%28Juniperus_communis%29_marjoja.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Juniperus_communis_subsp._phoenicia_Berries_and_Leaves_SierraNevada.jpg/960px-Juniperus_communis_subsp._phoenicia_Berries_and_Leaves_SierraNevada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Juniperus_communis_foliage_illustration.jpg/960px-Juniperus_communis_foliage_illustration.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/2013-08-02_16_10_15_Closeup_of_Juniperus_communis_foliage_in_the_Jarbidge_Wilderness_on_the_western_slopes_of_the_main_Jarbidge_Mountain_crest_in_Nevada.jpg/960px-2013-08-02_16_10_15_Closeup_of_Juniperus_communis_foliage_in_the_Jarbidge_Wilderness_on_the_western_slopes_of_the_main_Jarbidge_Mountain_crest_in_Nevada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Handbook_of_the_trees_of_the_northern_states_and_Canada_east_of_the_Rocky_mountains._Photo-descriptive_%281907%29_%2814598396357%29.jpg/960px-Handbook_of_the_trees_of_the_northern_states_and_Canada_east_of_the_Rocky_mountains._Photo-descriptive_%281907%29_%2814598396357%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/6c3fe9fddf59.jpg",
+    "img/795b383c53cb.jpg",
+    "img/8fe440e91d3c.jpg",
+    "img/e75e5e5c15e3.jpg",
+    "img/0812efe5d30b.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Ruhland%2C_Grenzstr._3%2C_Gemeiner_Wacholder%2C_Rinde%2C_01.jpg/960px-Ruhland%2C_Grenzstr._3%2C_Gemeiner_Wacholder%2C_Rinde%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Ruhland%2C_Rosa-Luxemburg-Str._19%2C_Gew%C3%B6hnlicher_Wacholder%2C_Stamm_und_Rinde%2C_01.jpg/960px-Ruhland%2C_Rosa-Luxemburg-Str._19%2C_Gew%C3%B6hnlicher_Wacholder%2C_Stamm_und_Rinde%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Ruhland%2C_Grenzstr._3%2C_Gemeiner_Wacholder%2C_Rinde%2C_02.jpg/960px-Ruhland%2C_Grenzstr._3%2C_Gemeiner_Wacholder%2C_Rinde%2C_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/84f1b649d0fb.jpg",
+    "img/c41af32334e0.jpg",
+    "img/01a3f7614788.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Juniperus_oxycedrus_2601.jpg/960px-Juniperus_oxycedrus_2601.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/8cffed67f042.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Juniperus_communis_Finland_2006.jpg/960px-Juniperus_communis_Finland_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Juniperus_communis_subsp._phoenicia_Berries_and_Leaves_SierraNevada.jpg/960px-Juniperus_communis_subsp._phoenicia_Berries_and_Leaves_SierraNevada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Juniperus_communis_subsp_alpina_Fountain_Indian_Reserve_12_BC.jpg/960px-Juniperus_communis_subsp_alpina_Fountain_Indian_Reserve_12_BC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Juniperus_communis200509_059.jpg/960px-Juniperus_communis200509_059.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/5b375b983c11.jpg",
+    "img/795b383c53cb.jpg",
+    "img/f096ef16ad52.jpg",
+    "img/693a82b095d2.jpg"
    ]
   },
   "status": "LC",
@@ -935,26 +935,26 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Taxus_baccata_brown_leaves.jpg/960px-Taxus_baccata_brown_leaves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Taxus_baccata_foliage_illustration.jpg/960px-Taxus_baccata_foliage_illustration.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Pinales_-_Taxus_baccata_-_10.jpg/960px-Pinales_-_Taxus_baccata_-_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/df391213847a.jpg",
+    "img/dff0a330ac5d.jpg",
+    "img/b796c09faf28.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Taxus_baccata_bark_Siemianowice.jpg/960px-Taxus_baccata_bark_Siemianowice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Taxus_baccata_bark_Siemianowice_2.jpg/960px-Taxus_baccata_bark_Siemianowice_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Schuppenborke_einer_Eibe.JPG/960px-Schuppenborke_einer_Eibe.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/d/d6/Yew_tree_trunk%2C_St_Martin%27s_Churchyard_-_geograph.org.uk_-_757568.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "img/235ec91a4fda.jpg",
+    "img/fe1b0131c27e.jpg",
+    "img/607d502683d7.jpg",
+    "img/8fb3ed02401a.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Yew_%28Taxus_baccata%29_-_geograph.org.uk_-_7421466.jpg/960px-Yew_%28Taxus_baccata%29_-_geograph.org.uk_-_7421466.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Taxus_baccata_MHNT_flowers_male.jpg/960px-Taxus_baccata_MHNT_flowers_male.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Taxus_baccata_flowers.jpg/960px-Taxus_baccata_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/7364564e1e12.jpg",
+    "img/6a0b7cb34862.jpg",
+    "img/d2377b73b6c0.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Taxus_yew_fruit_1430733_Nevit.jpg/960px-Taxus_yew_fruit_1430733_Nevit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Fruit_of_common_yew_%28Taxus_baccata%29.jpg/960px-Fruit_of_common_yew_%28Taxus_baccata%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Taxus_baccata_-_geograph.org.uk_-_4221026.jpg/960px-Taxus_baccata_-_geograph.org.uk_-_4221026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Europaeische_Eibe_European_Yew_rot_red_arillus_fruit_frucht_Taxus_Baccata.jpg/960px-Europaeische_Eibe_European_Yew_rot_red_arillus_fruit_frucht_Taxus_Baccata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/251f3ce698c0.jpg",
+    "img/bf5c2609280f.jpg",
+    "img/08ad67baf9ff.jpg",
+    "img/5f14bd09c10c.jpg"
    ]
   },
   "status": "EN",
@@ -982,21 +982,21 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Acer_pseudoplatanus_leaf_illustration.jpg/960px-Acer_pseudoplatanus_leaf_illustration.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Acer_pseudoplatanus_leaf_Weinsberg_20070506.jpg/960px-Acer_pseudoplatanus_leaf_Weinsberg_20070506.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/f827c4d1a3af.jpg",
+    "img/ac76fbc27981.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Excessive_bark_scales%2C_Acer_pseudoplatanus%2C_Dumbarton%2C_Scotland.jpg/960px-Excessive_bark_scales%2C_Acer_pseudoplatanus%2C_Dumbarton%2C_Scotland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Bark_of_Acer_pseudoplatanus.jpg/960px-Bark_of_Acer_pseudoplatanus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/60b05645ebe7.jpg",
+    "img/f656cb89c31e.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Acer_pseudoplatanus_kz05.jpg/960px-Acer_pseudoplatanus_kz05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Acer_pseudoplatanus_kz06.jpg/960px-Acer_pseudoplatanus_kz06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Acer_pseudoplatanus_kz04.jpg/960px-Acer_pseudoplatanus_kz04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Acer_pseudoplatanus_120493895.jpg/960px-Acer_pseudoplatanus_120493895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/b47d99fe78e9.jpg",
+    "img/d4a083e11213.jpg",
+    "img/876a81b069f7.jpg",
+    "img/13fc641f7851.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Acer_pseudoplatanus_fruit_TK_2023-09-28_1.jpg/960px-Acer_pseudoplatanus_fruit_TK_2023-09-28_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/3b40d866797d.jpg"
    ]
   },
   "status": "LC",
@@ -1024,22 +1024,22 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Prunus_padus_190119739.jpg/960px-Prunus_padus_190119739.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Prunus_padus_leaf_fall_colour.jpg/960px-Prunus_padus_leaf_fall_colour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/62d83dde88ff.jpg",
+    "img/247ff26dc92b.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Prunus_padus_subsp._padus_sl20.jpg/960px-Prunus_padus_subsp._padus_sl20.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Prunus_padus_subsp._padus_sl19.jpg/960px-Prunus_padus_subsp._padus_sl19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/b2de8212b6b2.jpg",
+    "img/38d204bf9a0e.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Prunus_padus_-_Cerisier_%C3%A0_grappes_02.jpg/960px-Prunus_padus_-_Cerisier_%C3%A0_grappes_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Bird_Cherry_%28Prunus_padus%29_-_geograph.org.uk_-_1875108.jpg/960px-Bird_Cherry_%28Prunus_padus%29_-_geograph.org.uk_-_1875108.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/44ed39280aba.jpg",
+    "img/756c2b081f25.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Prunus_padus_-_cerise_m%C3%BBre.jpg/960px-Prunus_padus_-_cerise_m%C3%BBre.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Prunus_padus_Tuomi_marjoja_VII_04_2989_C.JPG/960px-Prunus_padus_Tuomi_marjoja_VII_04_2989_C.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Prunus_padus_Tuomi_marjoja_VII_04_2989_C_cropped.JPG/703px-Prunus_padus_Tuomi_marjoja_VII_04_2989_C_cropped.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Prunus_padus_-_Tuomi_-_Marjoja_H9255_C.jpg/960px-Prunus_padus_-_Tuomi_-_Marjoja_H9255_C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/226da32d8557.jpg",
+    "img/a6ff172c140e.jpg",
+    "img/0d267a485835.jpg",
+    "img/75b6ece5e6bf.jpg"
    ]
   },
   "status": "LC",
@@ -1067,23 +1067,23 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/%28ms%29_Viburnum_opulus_2.jpg/960px-%28ms%29_Viburnum_opulus_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Viburnum_opulus_qtl1.jpg/960px-Viburnum_opulus_qtl1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/5aaebbd35ef6.jpg",
+    "img/e034261bca76.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/%28ms%29_Viburnum_opulus_10.jpg/960px-%28ms%29_Viburnum_opulus_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Viburnum_young_bark_kz.jpg/960px-Viburnum_young_bark_kz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Viburnum_bark_01.jpg/960px-Viburnum_bark_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/f6c5afee8dd1.jpg",
+    "img/edaf6ab9ef16.jpg",
+    "img/a6eb00b48fd2.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Viburnum_opulus_flower%2C_Guelder-rose_with_sterile_flowers.jpg/960px-Viburnum_opulus_flower%2C_Guelder-rose_with_sterile_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/A_white_bunch_of_hanging_inflorescence_of_the_guelder-rose_%28Viburnum_opulus%29.jpg/960px-A_white_bunch_of_hanging_inflorescence_of_the_guelder-rose_%28Viburnum_opulus%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Viburnum_opulus_sterile_in_bloom_-_geograph.org.uk_-_3536169.jpg/786px-Viburnum_opulus_sterile_in_bloom_-_geograph.org.uk_-_3536169.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/dd61625e2ca4.jpg",
+    "img/adbca9bd244f.jpg",
+    "img/9caf50e63d08.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Viburnum_opulus_fruits_close-up_-_Keila.jpg/960px-Viburnum_opulus_fruits_close-up_-_Keila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Viburnum_opulus_fruit_TK_2021-09-12_3.jpg/960px-Viburnum_opulus_fruit_TK_2021-09-12_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/20181004Viburnum_opulus.jpg/960px-20181004Viburnum_opulus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/9f6b4772a431.jpg",
+    "img/4533b8a7bb39.jpg",
+    "img/1c082f23ee3d.jpg"
    ]
   },
   "status": "LC",
@@ -1111,22 +1111,22 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Crataegus_laevigata_kz09.jpg/960px-Crataegus_laevigata_kz09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%28ms%29_Crataegus_laevigata_3.jpg/960px-%28ms%29_Crataegus_laevigata_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/0f57e954e8b2.jpg",
+    "img/df7d9edcb873.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Crataegus_laevigata_%27Punicea%27_%28Rosaceae%29_bark.JPG/960px-Crataegus_laevigata_%27Punicea%27_%28Rosaceae%29_bark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/64fdaf1dc6a7.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/20240513_Midland_hawthorn_Crataegus_laevigata_Franciszka%C5%84ska_Katowice.jpg/960px-20240513_Midland_hawthorn_Crataegus_laevigata_Franciszka%C5%84ska_Katowice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/20240513_Midland_hawthorn_Crataegus_laevigata_Franciszka%C5%84ska_Katowice_PL.jpg/960px-20240513_Midland_hawthorn_Crataegus_laevigata_Franciszka%C5%84ska_Katowice_PL.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Crataegus_laevigata-flowers.jpg/960px-Crataegus_laevigata-flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/da1fdc04ea90.jpg",
+    "img/81ae9393e2e8.jpg",
+    "img/fd235013578c.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/%28ms%29_Crataegus_laevigata_4.jpg/960px-%28ms%29_Crataegus_laevigata_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/%28ms%29_Crataegus_laevigata_5.jpg/960px-%28ms%29_Crataegus_laevigata_5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Crataegus_laevigata_03_ies.jpg/960px-Crataegus_laevigata_03_ies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Crataegus_laevigata_02_ies.jpg/800px-Crataegus_laevigata_02_ies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/2893e36f7f83.jpg",
+    "img/9aefa03c631e.jpg",
+    "img/ad293544efbb.jpg",
+    "img/7f2445e3a69e.jpg"
    ]
   },
   "status": "LC",
@@ -1154,23 +1154,23 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Leaves_of_Acer_campestre_04.jpg/960px-Leaves_of_Acer_campestre_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Leaves_of_Acer_campestre_02.jpg/960px-Leaves_of_Acer_campestre_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Leaves_of_Acer_campestre_03.jpg/960px-Leaves_of_Acer_campestre_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/de3c71a31a07.jpg",
+    "img/5602d43f9aad.jpg",
+    "img/74f32cfd2932.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Acer_campestre_bark_1.jpg/960px-Acer_campestre_bark_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Acer_campestre_bark_2.jpg/960px-Acer_campestre_bark_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Acer_campestre_bark_3.jpg/960px-Acer_campestre_bark_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/7c2936d68da7.jpg",
+    "img/3b3312e9f96c.jpg",
+    "img/75512406074c.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Acer-campestre-flowers.JPG/960px-Acer-campestre-flowers.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Acer_campestre_2_RF.jpg/960px-Acer_campestre_2_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Acer_campestre_TK_2023-05-03_1.jpg/960px-Acer_campestre_TK_2023-05-03_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/0ef56b26ba57.jpg",
+    "img/bd063bf43ae2.jpg",
+    "img/c6b43c02b184.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Beijzelde_vruchten_van_een_Esdoorn_%28Acer%29._Locatie%2C_Natuurterrein_De_Famberhorst.jpg/960px-Beijzelde_vruchten_van_een_Esdoorn_%28Acer%29._Locatie%2C_Natuurterrein_De_Famberhorst.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Acer_campestre_02_by-dpc.jpg/960px-Acer_campestre_02_by-dpc.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/6f5f6e2edeb5.jpg",
+    "img/fc49a3d88cac.jpg"
    ]
   },
   "status": "LC",
@@ -1198,23 +1198,23 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Ilex_aquifolium_scanned_leaves.png/960px-Ilex_aquifolium_scanned_leaves.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Starr-090514-7787-Ilex_aquifolium-leaves-Kula-Maui_%2824861859521%29.jpg/960px-Starr-090514-7787-Ilex_aquifolium-leaves-Kula-Maui_%2824861859521%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/9728df2151cb.jpg",
+    "img/3814ee7cf6bf.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Ilex_aquifolium_bark_detail_and_sphaeroblasts%2C_Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg/960px-Ilex_aquifolium_bark_detail_and_sphaeroblasts%2C_Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Ilex_aquifolium_bark_Hochr%C3%BCti.jpg/960px-Ilex_aquifolium_bark_Hochr%C3%BCti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ilex_aquifolium_bark_and_sphaeroblasts%2C_Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg/960px-Ilex_aquifolium_bark_and_sphaeroblasts%2C_Spier%27s_Old_School_Grounds%2C_Beith%2C_North_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Lenticels_and_sphaeroblast_on_Ilex_aquifolium_bark._Spier%27s_School%2C_Beith%2C_North_Ayrshire.jpg/960px-Lenticels_and_sphaeroblast_on_Ilex_aquifolium_bark._Spier%27s_School%2C_Beith%2C_North_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/1e3e37377563.jpg",
+    "img/14dcf94c3df3.jpg",
+    "img/2b0713e54a5d.jpg",
+    "img/b2dc8878c63a.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Flors_d%27agreu_-_Ilex_aquifolium_-_Fleurs_de_houx.jpg/960px-Flors_d%27agreu_-_Ilex_aquifolium_-_Fleurs_de_houx.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Ilex_aquifolium_male_flowers.JPG/960px-Ilex_aquifolium_male_flowers.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/0b8422423d6e.jpg",
+    "img/9c0dc62b9a3b.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Starr-090514-7853-Ilex_aquifolium-fruit_and_leaves-Kula-Maui_%2824587685619%29.jpg/960px-Starr-090514-7853-Ilex_aquifolium-fruit_and_leaves-Kula-Maui_%2824587685619%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Starr-090514-7852-Ilex_aquifolium-fruit_and_leaves-Kula-Maui_%2824929009066%29.jpg/960px-Starr-090514-7852-Ilex_aquifolium-fruit_and_leaves-Kula-Maui_%2824929009066%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Ilex_aquifolium_berries_rime.jpg/960px-Ilex_aquifolium_berries_rime.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/3eaa15a35f7c.jpg",
+    "img/5420f7d6b9c6.jpg",
+    "img/0d3897225cde.jpg"
    ]
   },
   "status": "LC",
@@ -1243,26 +1243,26 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Leaves_of_Ulmus_glabra_var._montana.jpg/960px-Leaves_of_Ulmus_glabra_var._montana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Ulmus_glabra_%28smooth_dark_green_very_asymmetrical_leaves%29._North_Merchiston_Cemetery%2C_Edinburgh_%282%29.jpg/960px-Ulmus_glabra_%28smooth_dark_green_very_asymmetrical_leaves%29._North_Merchiston_Cemetery%2C_Edinburgh_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Ulmus_glabra_leaf.jpg/960px-Ulmus_glabra_leaf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Ulmus_glabra_%27Cornuta%27_leaf.JPG/960px-Ulmus_glabra_%27Cornuta%27_leaf.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Wych_Elm_leaf%2C_ex_Fontley.jpg/960px-Wych_Elm_leaf%2C_ex_Fontley.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/d7cfdae869b8.jpg",
+    "img/3a5bfea2f375.jpg",
+    "img/7e9d1baaa470.jpg",
+    "img/a55bc1e80fe9.jpg",
+    "img/d92d96e29096.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Ulmus_glabra_Wych_Elm_bark.jpg/960px-Ulmus_glabra_Wych_Elm_bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/1/10/Wych_elm_bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "img/867cf3ab1a60.jpg",
+    "img/238b9ba210e3.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Ulmus_glabra_flowers_-_Keila.jpg/960px-Ulmus_glabra_flowers_-_Keila.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ulmus-glabra-flowers.JPG/960px-Ulmus-glabra-flowers.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Ulmus_glabra_inflorescence.jpg/960px-Ulmus_glabra_inflorescence.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/11e613a78fa8.jpg",
+    "img/1f62caaff82d.jpg",
+    "img/892be4389d0e.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Ulmus_glabra_-_geograph.org.uk_-_6845628.jpg/960px-Ulmus_glabra_-_geograph.org.uk_-_6845628.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Fruits_of_the_Wych_Elm_-_Ulmus_glabra_-_geograph.org.uk_-_6822111.jpg/960px-Fruits_of_the_Wych_Elm_-_Ulmus_glabra_-_geograph.org.uk_-_6822111.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Ulmus_glabra_fruit.JPG/960px-Ulmus_glabra_fruit.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Ulmus_glabra_Wi%C4%85z_g%C3%B3rski_2024-05-01_Wle%C5%84_04.jpg/960px-Ulmus_glabra_Wi%C4%85z_g%C3%B3rski_2024-05-01_Wle%C5%84_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/00f63a24ccd5.jpg",
+    "img/d9b0856460c5.jpg",
+    "img/938e47bcc402.jpg",
+    "img/8677affc2b91.jpg"
    ]
   },
   "status": "LC",
@@ -1290,23 +1290,23 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/%28ms%29_Pyrus_pyraster_2.jpg/960px-%28ms%29_Pyrus_pyraster_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ruhland%2C_Abzweig_Ortrander_Str._zur_Autobahnbr%C3%BCcke%2C_Birnbaum%2C_Bl%C3%A4tter_am_Zweig%2C_Fr%C3%BChling%2C_01.jpg/960px-Ruhland%2C_Abzweig_Ortrander_Str._zur_Autobahnbr%C3%BCcke%2C_Birnbaum%2C_Bl%C3%A4tter_am_Zweig%2C_Fr%C3%BChling%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Ruhland%2C_Abzweig_Ortrander_Str._zur_Autobahnbr%C3%BCcke%2C_Birnbaum%2C_Blattaustrieb%2C_Fr%C3%BChling%2C_01.jpg/960px-Ruhland%2C_Abzweig_Ortrander_Str._zur_Autobahnbr%C3%BCcke%2C_Birnbaum%2C_Blattaustrieb%2C_Fr%C3%BChling%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/20240602_Pyrus_communis_Garden_Franciscan_monastery_Katowice_Panewniki_04.jpg/960px-20240602_Pyrus_communis_Garden_Franciscan_monastery_Katowice_Panewniki_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/5755cee4f0f7.jpg",
+    "img/03dc5d5f5db7.jpg",
+    "img/af897ee991cd.jpg",
+    "img/e66443f86182.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Wild_Pear_Tree_Bark.JPG/960px-Wild_Pear_Tree_Bark.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/%28ms%29_Pyrus_pyraster_12.jpg/960px-%28ms%29_Pyrus_pyraster_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/f273b5ed53df.jpg",
+    "img/7fe8b54bc6da.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Vitoria_-_Huertas_de_Ol%C3%A1rizu_-_Pyrus_communis_-BT-_02.jpg/960px-Vitoria_-_Huertas_de_Ol%C3%A1rizu_-_Pyrus_communis_-BT-_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/b1b3239bd4d7.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Pyrus_pyraster_fruit_TK_2023-09-16_3.jpg/960px-Pyrus_pyraster_fruit_TK_2023-09-16_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Pyrus_pyraster_fruit_TK_2023-09-16_1.jpg/960px-Pyrus_pyraster_fruit_TK_2023-09-16_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Pyrus_pyraster_fruit_TK_2023-09-16_2.jpg/960px-Pyrus_pyraster_fruit_TK_2023-09-16_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Pyrus_pyraster_fruit_TK_2023-09-16_4.jpg/960px-Pyrus_pyraster_fruit_TK_2023-09-16_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/45d1330aacff.jpg",
+    "img/84e94068c35c.jpg",
+    "img/d2675a49d2fa.jpg",
+    "img/e8ae1930adda.jpg"
    ]
   },
   "status": "NE",
@@ -1332,24 +1332,24 @@ const SPECIES = [
   "lookalikes": [],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/2020_year._Herbarium._Frangula_alnus._img-028.jpg/960px-2020_year._Herbarium._Frangula_alnus._img-028.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/2020_year._Herbarium._Frangula_alnus._img-011.jpg/960px-2020_year._Herbarium._Frangula_alnus._img-011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/e864357180f8.jpg",
+    "img/5d057a76b2ce.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/FrangulaAlnus7.jpg/960px-FrangulaAlnus7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Atlas_roslin_pl_Kruszyna_pospolita_4477_7007.jpg/960px-Atlas_roslin_pl_Kruszyna_pospolita_4477_7007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Atlas_roslin_pl_Kruszyna_pospolita_4479_7007.jpg/960px-Atlas_roslin_pl_Kruszyna_pospolita_4479_7007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/4d3f20d0228d.jpg",
+    "img/321c2fb09697.jpg",
+    "img/9f192f7df092.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Frangula_alnus_%28flowers%29.jpg/960px-Frangula_alnus_%28flowers%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/FrangulaAlnus4.jpg/960px-FrangulaAlnus4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/FrangulaAlnus5.jpg/960px-FrangulaAlnus5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/32b533207633.jpg",
+    "img/0876f7b97de6.jpg",
+    "img/5c1d0e284638.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Frangula_alnus_20150710a.jpg/960px-Frangula_alnus_20150710a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Frangula_alnus_in_the_Teufelsbruch.jpg/960px-Frangula_alnus_in_the_Teufelsbruch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Frangula_OM11.JPG/960px-Frangula_OM11.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Frangula_alnus_2140826a.jpg/960px-Frangula_alnus_2140826a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/9c62d7e9a168.jpg",
+    "img/71fe4714e5c5.jpg",
+    "img/81fbbad3a7ef.jpg",
+    "img/eb9529f1e1ff.jpg"
    ]
   },
   "status": "LC",
@@ -1377,20 +1377,20 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Rhamnus_cathartica_in_botanical_garden_of_UKW_Bydgoszcz_%285%29.jpg/960px-Rhamnus_cathartica_in_botanical_garden_of_UKW_Bydgoszcz_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Rhamnus_cathartica_-_leaves_%2818442152103%29.jpg/960px-Rhamnus_cathartica_-_leaves_%2818442152103%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/abdd695e5039.jpg",
+    "img/338b7cf9d5d6.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Rhamnus_cathartica_5456186.jpg/960px-Rhamnus_cathartica_5456186.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Rhamnus_cathartica_R0015175.jpg/960px-Rhamnus_cathartica_R0015175.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/b16663465c9d.jpg",
+    "img/042f39ec5a58.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Rhamnus_cathartica_kz.jpg/960px-Rhamnus_cathartica_kz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/aae8cb6a82f5.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Buckthorn_%28Rhamnus_cathartica%29%2C_fruit_%2819860624419%29.jpg/960px-Buckthorn_%28Rhamnus_cathartica%29%2C_fruit_%2819860624419%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Buckthorn_%28Rhamnus_cathartica%29%2C_fruit_%2819860624419%29_%28cropped%29.jpg/960px-Buckthorn_%28Rhamnus_cathartica%29%2C_fruit_%2819860624419%29_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/%D0%AF%D0%B3%D0%BE%D0%B4%D0%B8_%D0%B6%D0%BE%D1%81%D1%82%D0%B5%D1%80%D1%83_%D0%BF%D1%80%D0%BE%D0%BD%D0%BE%D1%81%D0%BD%D0%BE%D0%B3%D0%BE_%28Rhamnus_cathartica%29%2C2.jpg/960px-%D0%AF%D0%B3%D0%BE%D0%B4%D0%B8_%D0%B6%D0%BE%D1%81%D1%82%D0%B5%D1%80%D1%83_%D0%BF%D1%80%D0%BE%D0%BD%D0%BE%D1%81%D0%BD%D0%BE%D0%B3%D0%BE_%28Rhamnus_cathartica%29%2C2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/a32b5d84f7d8.jpg",
+    "img/673a8eed541a.jpg",
+    "img/dff0ab0401f5.jpg"
    ]
   },
   "status": "LC",
@@ -1416,23 +1416,23 @@ const SPECIES = [
   "lookalikes": [],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Euonymus_europaeus_leaf_above_0013.jpg/960px-Euonymus_europaeus_leaf_above_0013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Euonymus_europaeus_leaf_beneath_0012.jpg/960px-Euonymus_europaeus_leaf_beneath_0012.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Magenta_leaves_on_a_Common_Spindle_bush_in_Tuntorp_2.jpg/960px-Magenta_leaves_on_a_Common_Spindle_bush_in_Tuntorp_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/78b0dbc61d7a.jpg",
+    "img/41b1290c0bed.jpg",
+    "img/41dc679dbab5.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Euonymus_europaeus_bark1.jpg/960px-Euonymus_europaeus_bark1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Euonymus_europaeus_bark2.jpg/960px-Euonymus_europaeus_bark2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/acf57cca3aa0.jpg",
+    "img/d9bae7e908e7.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Euonymus_europaeus_4_RF.jpg/960px-Euonymus_europaeus_4_RF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Euonymus_europaeus_-_flowers.jpg/960px-Euonymus_europaeus_-_flowers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Euonymus_europaeus_flower.jpg/960px-Euonymus_europaeus_flower.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Euonymus_europaeus_-_flowers_01.jpg/960px-Euonymus_europaeus_-_flowers_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/cc196563b729.jpg",
+    "img/29a8c206b312.jpg",
+    "img/d5ac1336b8bf.jpg",
+    "img/9a07b0095965.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Fruit_of_The_Spindle_Tree%2C_Euonymus_europaeus_-_geograph.org.uk_-_5217955.jpg/960px-Fruit_of_The_Spindle_Tree%2C_Euonymus_europaeus_-_geograph.org.uk_-_5217955.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Euonymus_europaeus_berries_-_geograph.org.uk_-_2144680.jpg/960px-Euonymus_europaeus_berries_-_geograph.org.uk_-_2144680.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/4930540662f6.jpg",
+    "img/d42e13ed47c5.jpg"
    ]
   },
   "status": "LC",
@@ -1460,26 +1460,26 @@ const SPECIES = [
   ],
   "imgs": {
    "blade": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/SHHG_Ulmus_minor_from_Iran.jpg/960px-SHHG_Ulmus_minor_from_Iran.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Ulmus-minor-foliage-mosaic.JPG/960px-Ulmus-minor-foliage-mosaic.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Ulmus_minor_%27Plotii%27_foliage_in_may._Caythorpe%2C_Nottinghamshire.jpg/960px-Ulmus_minor_%27Plotii%27_foliage_in_may._Caythorpe%2C_Nottinghamshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/ffa5dde6ce36.jpg",
+    "img/ea3c11285765.jpg",
+    "img/dec6e9b7f4d9.jpg"
    ],
    "bark": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Bark_of_Ulmus_minor_%27Procera%27.jpg/960px-Bark_of_Ulmus_minor_%27Procera%27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Ulmus_minor_Stapleford_bark.jpg/960px-Ulmus_minor_Stapleford_bark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Ulmus-minor-suberosa-bark-2010-02-11.jpg/960px-Ulmus-minor-suberosa-bark-2010-02-11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ulmus_minor_IP1104014.jpg/960px-Ulmus_minor_IP1104014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/57d0d69591e4.jpg",
+    "img/26529ac02858.jpg",
+    "img/9926af368e49.jpg",
+    "img/18151c6e3e79.jpg"
    ],
    "blomst": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Elm_flower_%28Ulmus_procera%29._Spiers_School%2C_Beith%2C_Ayrshire.jpg/960px-Elm_flower_%28Ulmus_procera%29._Spiers_School%2C_Beith%2C_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/An_Elm_flower_%28Ulmus_procera%29._Spier%27s_School%2C_Beith%2C_Ayrshire.jpg/960px-An_Elm_flower_%28Ulmus_procera%29._Spier%27s_School%2C_Beith%2C_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/An_Elm_flower_%28Ulmus_procera%29_at_Spier%27s_School%2C_Beith%2C_Ayrshire.jpg/960px-An_Elm_flower_%28Ulmus_procera%29_at_Spier%27s_School%2C_Beith%2C_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/b00dd472bef5.jpg",
+    "img/ae44223c031e.jpg",
+    "img/bf2f92d3da33.jpg"
    ],
    "frugt": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Ulmus_minor_MHNT.BOT.2010.12.3.jpg/960px-Ulmus_minor_MHNT.BOT.2010.12.3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Ulmus_minor_kz06.jpg/960px-Ulmus_minor_kz06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Ulmus_minor_kz07.jpg/960px-Ulmus_minor_kz07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Elm_%28Ulmus_minor_%27Atinia%27%29_with_samara_seeds%2C_Perceton%2C_North_Ayrshire.jpg/960px-Elm_%28Ulmus_minor_%27Atinia%27%29_with_samara_seeds%2C_Perceton%2C_North_Ayrshire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "img/7aeef0ff8d2e.jpg",
+    "img/bbe8f99ea0f1.jpg",
+    "img/ec35c51ebbac.jpg",
+    "img/492e8fb8b412.jpg"
    ]
   },
   "status": "LC",
