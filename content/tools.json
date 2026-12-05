@@ -220,7 +220,7 @@
         "da": "Et 8-bit spil: gå rundt i det gamle Sydhavn og notér de arter, du møder. Bestem fugle, planter, svampe og træer, besøg troldmandens butik, og føj dine egne fund fra arter.dk til feltdagbogen. Denne teaser er en tidlig version på et opdigtet kort. Den fulde version er på vej."
       },
       "cover": "images/workshop/sydhavn-artsdex.png",
-      "languages": "DA · EN",
+      "languages": "DA",
       "specs": [
         {
           "label": {
@@ -228,8 +228,8 @@
             "da": "Arter"
           },
           "value": {
-            "en": "35",
-            "da": "35"
+            "en": "67",
+            "da": "67"
           }
         },
         {
