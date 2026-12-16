@@ -134,7 +134,7 @@ Every change becomes a real commit to your GitHub repo once published — so not
 The Cloudflare Web Analytics tag has been taken out of the pages until you have a real token, so the site doesn't load outside code that collects nothing. It's free, doesn't use cookies, and doesn't need a cookie-consent banner. To turn it on:
 
 1. In the [Cloudflare dashboard](https://dash.cloudflare.com), go to **Analytics & Logs → Web Analytics** in the left sidebar.
-2. Click **Add a site**, enter `me.alkemisten.dk`, and follow the prompt to add it as a **JavaScript snippet** (not a DNS-based site, since GitHub Pages doesn't run through Cloudflare's DNS).
+2. Click **Add a site**, enter `shiffler.dk`, and follow the prompt to add it as a **JavaScript snippet** (not a DNS-based site, since GitHub Pages doesn't run through Cloudflare's DNS).
 3. Cloudflare will show you a snippet that includes a `data-cf-beacon='{"token": "..."}'` value — copy just that token (a long string of letters and numbers).
 4. Back in your repo (same web-editor approach as Step 4), open `src/templates/world.html.j2` and add this line just above `</head>`, with your real token in place of `YOUR-TOKEN`:
    ```html

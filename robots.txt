@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /upload
 
-Sitemap: https://me.alkemisten.dk/sitemap.xml
+Sitemap: https://shiffler.dk/sitemap.xml
