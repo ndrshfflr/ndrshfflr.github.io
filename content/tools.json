@@ -205,10 +205,10 @@
       ]
     },
     {
-      "name": "Sydhavn Artsdex",
+      "name": "Sydhavnsjagten",
       "genre": "game",
       "status": "teaser",
-      "link": "sydhavn-artsdex/",
+      "link": "sydhavnsjagten/",
       "icon": "pixel",
       "model": "SAD-8",
       "tagline": {
