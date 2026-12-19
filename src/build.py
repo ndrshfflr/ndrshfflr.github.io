@@ -301,12 +301,41 @@ def clean_link(link):
     return (path or "./") + (m.group(3) or "")
 
 # The moon and the sun (moon.html, sun.html + .da.html): the disc in the sky is a link that
-# lands you there — the moon at dusk and night, the sun by day.
+# lands you there — the moon at dusk and night, the sun by day. What they show is worked
+# out in the browser (assets/sky.js); these are its words.
+SKY_DAYS = {"en": {"today": "today", "tomorrow": "tomorrow", "inDays": "in {n} days"},
+            "da": {"today": "i dag", "tomorrow": "i morgen", "inDays": "om {n} dage"}}
 SKY_UI = {
-    "moon": {"en": {"heading": "The Moon", "comingSoon": "This world is still being built"},
-             "da": {"heading": "Månen", "comingSoon": "Denne verden er stadig under opbygning"}},
-    "sun": {"en": {"heading": "The Sun", "comingSoon": "This world is still being built"},
-            "da": {"heading": "Solen", "comingSoon": "Denne verden er stadig under opbygning"}},
+    "moon": {"en": dict(SKY_DAYS["en"], heading="The Moon", intro="Tonight's moon and the phases to come",
+                        tonight="Moon tonight", lit="{p}% lit", month="The month's eight phases", phaseOf="Tonight is phase {n} of 8",
+                        nextPhases="Next phases", moonlight="Moonlight, next 30 days", in30="in 30 days",
+                        phases=["New moon", "Waxing crescent", "First quarter", "Waxing gibbous",
+                                "Full moon", "Waning gibbous", "Last quarter", "Waning crescent"]),
+             "da": dict(SKY_DAYS["da"], heading="Månen", intro="Månen i nat og de næste faser",
+                        tonight="Månen i nat", lit="{p} % oplyst", month="Månedens otte faser", phaseOf="I nat er fase {n} af 8",
+                        nextPhases="Næste faser", moonlight="Månelys de næste 30 dage", in30="om 30 dage",
+                        phases=["Nymåne", "Tiltagende månesegl", "Første kvarter", "Tiltagende måne",
+                                "Fuldmåne", "Aftagende måne", "Sidste kvarter", "Aftagende månesegl"])},
+    "sun": {"en": dict(SKY_DAYS["en"], heading="The Sun", intro="Golden hour, blue hour and the length of the day",
+                       nextGolden="Next golden hour", goldenNow="Golden hour now", goldenTomorrow="Golden hour tomorrow",
+                       startsIn="starts in {t}", endsIn="ends in {t}", dur="{h} h {m} min", durMin="{m} min",
+                       todayTitle="Today", tomorrowTitle="Tomorrow",
+                       golden="Golden hour", blue="Blue hour", sunrise="Sunrise", sunset="Sunset", ribbon="Today's light",
+                       goldenTimes="Golden hour {t}", daylight="Daylight {h} h {m} min, {d} min tomorrow",
+                       cph="Copenhagen", here="Where you are", useHere="Use my location", useCph="Back to Copenhagen",
+                       finding="Finding you…", locError="Couldn't get your location",
+                       privacy="Worked out in your browser. Your location is never sent anywhere.",
+                       noSun="The sun doesn't rise or set here today"),
+            "da": dict(SKY_DAYS["da"], heading="Solen", intro="Gylden time, blå time og dagens længde",
+                       nextGolden="Næste gyldne time", goldenNow="Gylden time nu", goldenTomorrow="Gylden time i morgen",
+                       startsIn="begynder om {t}", endsIn="slutter om {t}", dur="{h} t {m} min", durMin="{m} min",
+                       todayTitle="I dag", tomorrowTitle="I morgen",
+                       golden="Gylden time", blue="Blå time", sunrise="Solopgang", sunset="Solnedgang", ribbon="Dagens lys",
+                       goldenTimes="Gylden time {t}", daylight="Dagslys {h} t {m} min, {d} min i morgen",
+                       cph="København", here="Der hvor du er", useHere="Brug min placering", useCph="Tilbage til København",
+                       finding="Finder dig …", locError="Kunne ikke finde din placering",
+                       privacy="Regnes ud i din browser. Din placering sendes ingen steder hen.",
+                       noSun="Solen står ikke op eller går ned her i dag")},
 }
 CV = {"en": "cv", "da": "cv.da"}
 
@@ -702,15 +731,16 @@ def render_pages(env, content, entry, posts, versions):
 
 
 def render_sky(env, versions):
-    """moon.html and sun.html (+ .da.html): the moon or the sun, landed on. Placeholders for now."""
+    """moon.html and sun.html (+ .da.html): the moon or the sun, landed on. The moon's phases
+    and the sun's golden hour are drawn by assets/sky.js."""
     for body, files in (("moon", MOON), ("sun", SUN)):
         ui = world_ui(SKY_UI[body])
         for lang in ("en", "da"):
             t = SKY_UI[body][lang]
             render_world_page(
                 env, "sky.html.j2", files, lang, body=body,
-                meta={"title": t["heading"] + " — Pieter Shiffler Carpentier", "description": t["comingSoon"],
-                      "ogDescription": t["comingSoon"], "canonical": site_url(files[lang]),
+                meta={"title": t["heading"] + " — Pieter Shiffler Carpentier", "description": t["intro"],
+                      "ogDescription": t["intro"], "canonical": site_url(files[lang]),
                       "alternates": [{"hreflang": l, "href": site_url(files[l])} for l in ("en", "da")]},
                 ui=ui[lang], jsonld=None, v=versions, world_class="sky-world " + body + "-world", world_data={"page": lang, "ui": ui})
 
@@ -935,7 +965,7 @@ def main():
                 "editcorejs": asset_version("assets/edit-core.js"),
                 "photoseditjs": asset_version("assets/photos-edit.js"), "photoseditcss": asset_version("assets/photos-edit.css"),
                 "pagescss": asset_version("assets/pages.css"), "pagesjs": asset_version("assets/pages.js"),
-                "skycss": asset_version("assets/sky.css"),
+                "skycss": asset_version("assets/sky.css"), "skyjs": asset_version("assets/sky.js"),
                 "cvcss": asset_version("assets/cv.css"), "cvjs": asset_version("assets/cv.js")}
     posts = load_posts()
     entry = {"en": load("entry.json"), "da": load("entry.da.json")}
