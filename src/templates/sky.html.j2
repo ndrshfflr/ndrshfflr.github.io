@@ -1,8 +1,9 @@
 {% extends "world.html.j2" %}
 {#- The moon and the sun (moon.html, sun.html + .da.html): you land here by clicking the
     disc in the sky — the moon at dusk and night, the sun by day (assets/world.js).
-    Placeholders for now; their own content comes later. Here the sky's disc is the
-    Earth, and clicking it flies back to the circle. -#}
+    The moon shows tonight's phase and the next ones, the sun the golden and blue hours;
+    assets/sky.js draws both into <main>. Here the sky's disc is the Earth, and clicking
+    it flies back to the circle. -#}
 {% block styles %}<link rel="stylesheet" href="assets/pages.css?v={{ v.pagescss }}">
 <link rel="stylesheet" href="assets/sky.css?v={{ v.skycss }}">{% endblock %}
 {% block content %}
@@ -51,11 +52,12 @@
 
   <div class="hero chrome pg-hero sky-hero">
     <h1 class="nm"><span class="rv" data-k="heading"><span class="rn" aria-hidden="true"></span><span class="lt">{{ ui.heading }}</span></span></h1>
-    <p class="title"><span class="rv" data-k="soon"><span class="rn" aria-hidden="true"></span><span class="lt">{{ ui.comingSoon }}</span></span></p>
+    <p class="title"><span class="rv" data-k="intro"><span class="rn" aria-hidden="true"></span><span class="lt">{{ ui.intro }}</span></span></p>
     <button class="aa" id="aa" type="button" aria-pressed="false" aria-label="{{ ui.aa }}">Aa</button>
   </div>
 
   <main class="pg-wrap sky-main" id="main" data-page="{{ body }}"></main>
 
 {% endblock %}
-{% block scripts %}<script src="assets/pages.js?v={{ v.pagesjs }}"></script>{% endblock %}
+{% block scripts %}<script src="assets/pages.js?v={{ v.pagesjs }}"></script>
+<script src="assets/sky.js?v={{ v.skyjs }}"></script>{% endblock %}
