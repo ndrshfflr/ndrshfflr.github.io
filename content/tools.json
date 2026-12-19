@@ -108,7 +108,7 @@
       "name": "Colony Catcher",
       "genre": "identification",
       "status": "live",
-      "link": "https://shiffler.dk/colonycatcher-web/",
+      "link": "mouldbuster/",
       "icon": "dish",
       "model": "CC-01",
       "tagline": {
@@ -116,8 +116,8 @@
         "da": "Tæl kolonierne på et foto af en plade"
       },
       "description": {
-        "en": "Counts fungal colonies on photos of agar plates and suggests a genus for each colony. The photo never leaves your browser.",
-        "da": "Tæller svampekolonier på fotos af agarplader og foreslår en slægt for hver koloni. Billedet forlader aldrig din browser."
+        "en": "Counts fungal colonies on photos of agar plates and suggests a genus for each colony. It is now the Plate tab in Mouldbuster. The photo never leaves your browser.",
+        "da": "Tæller svampekolonier på fotos af agarplader og foreslår en slægt for hver koloni. Den er nu fanen Plate i Mouldbuster. Billedet forlader aldrig din browser."
       },
       "cover": "",
       "languages": "EN",
@@ -250,6 +250,56 @@
           "value": {
             "en": "teaser · early version",
             "da": "teaser · tidlig version"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Skolli",
+      "genre": "other",
+      "status": "live",
+      "link": "https://find.shiffler.dk/",
+      "icon": "pin",
+      "model": "SK-250",
+      "tagline": {
+        "en": "The newest species finds in Denmark, on a map",
+        "da": "De nyeste artsfund i Danmark på et kort"
+      },
+      "description": {
+        "en": "The newest finds reported to arter.dk on a map of Denmark, with the red-listed ones on top. Filter by red-list status, species group and distance, save finds, follow your favourite species and get a route to any find. Made for the phone's home screen.",
+        "da": "De nyeste fund fra arter.dk på et Danmarkskort, med de rødlistede øverst. Filtrér på rødlistestatus, artsgruppe og afstand, gem fund, følg dine favoritarter, og få en rute hen til et fund. Lavet til telefonens hjemmeskærm."
+      },
+      "cover": "",
+      "languages": "DA",
+      "specs": [
+        {
+          "label": {
+            "en": "Source",
+            "da": "Kilde"
+          },
+          "value": {
+            "en": "arter.dk, live",
+            "da": "arter.dk, live"
+          }
+        },
+        {
+          "label": {
+            "en": "Sorted by",
+            "da": "Sortering"
+          },
+          "value": {
+            "en": "Danish Red List status",
+            "da": "rødlistestatus"
+          }
+        },
+        {
+          "label": {
+            "en": "Alerts",
+            "da": "Besked"
+          },
+          "value": {
+            "en": "new red-listed finds near you",
+            "da": "nye rødlistede fund nær dig"
           }
         }
       ]
