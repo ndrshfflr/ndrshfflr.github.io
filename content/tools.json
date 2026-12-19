@@ -255,8 +255,58 @@
       ]
     },
     {
+      "name": "Huginn",
+      "genre": "quiz",
+      "status": "coming",
+      "link": "",
+      "icon": "lens",
+      "model": "HU-01",
+      "tagline": {
+        "en": "Search nature, in Danish",
+        "da": "Søg i naturen, på dansk"
+      },
+      "description": {
+        "en": "A nature search engine: type a Danish or Latin name and get a species card with photos, names, red-list status and threats, when and where it is seen, look-alikes and folklore, next to Wikipedia, maps and research papers. Every fact and photo comes from an open source and is credited.",
+        "da": "En søgemaskine for naturen: skriv et dansk eller latinsk navn, og få et artskort med fotos, navne, rødlistestatus og trusler, hvornår og hvor arten ses, forvekslingsarter og folketro, sammen med Wikipedia, kort og forskningsartikler. Alle fakta og fotos kommer fra åbne kilder og er krediteret."
+      },
+      "cover": "",
+      "languages": "DA",
+      "specs": [
+        {
+          "label": {
+            "en": "Sources",
+            "da": "Kilder"
+          },
+          "value": {
+            "en": "arter.dk · GBIF · iNaturalist · Wikipedia",
+            "da": "arter.dk · GBIF · iNaturalist · Wikipedia"
+          }
+        },
+        {
+          "label": {
+            "en": "Species card",
+            "da": "Artskort"
+          },
+          "value": {
+            "en": "photos, red list, threats, look-alikes, folklore",
+            "da": "fotos, rødliste, trusler, forvekslingsarter, folketro"
+          }
+        },
+        {
+          "label": {
+            "en": "Papers",
+            "da": "Artikler"
+          },
+          "value": {
+            "en": "PubMed · Europe PMC · arXiv",
+            "da": "PubMed · Europe PMC · arXiv"
+          }
+        }
+      ]
+    },
+    {
       "name": "Skolli",
-      "genre": "other",
+      "genre": "field",
       "status": "live",
       "link": "https://find.shiffler.dk/",
       "icon": "pin",
@@ -300,6 +350,156 @@
           "value": {
             "en": "new red-listed finds near you",
             "da": "nye rødlistede fund nær dig"
+          }
+        }
+      ]
+    },
+    {
+      "name": "In Season",
+      "genre": "field",
+      "status": "coming",
+      "link": "",
+      "icon": "season",
+      "model": "IS-12",
+      "tagline": {
+        "en": "What to forage in Denmark right now",
+        "da": "Hvad du kan samle i Danmark lige nu"
+      },
+      "description": {
+        "en": "What is in season in Denmark this month: edible mushrooms, wild plants and seaweed, with Danish and Latin names and a link to each species on arter.dk. A foray forecast scores the week for mushroom hunting from the last ten days of rain and the temperature where you are.",
+        "da": "Hvad der er i sæson i Danmark denne måned: spiselige svampe, vilde planter og tang, med danske og latinske navne og et link til hver art på arter.dk. En svampeprognose giver ugen en karakter for svampejagt ud fra de sidste ti dages regn og temperaturen, der hvor du er."
+      },
+      "cover": "",
+      "languages": "",
+      "specs": [
+        {
+          "label": {
+            "en": "Groups",
+            "da": "Grupper"
+          },
+          "value": {
+            "en": "mushrooms · wild plants · seaweed",
+            "da": "svampe · vilde planter · tang"
+          }
+        },
+        {
+          "label": {
+            "en": "Forecast",
+            "da": "Prognose"
+          },
+          "value": {
+            "en": "foray score out of 10",
+            "da": "svampekarakter ud af 10"
+          }
+        },
+        {
+          "label": {
+            "en": "Data",
+            "da": "Data"
+          },
+          "value": {
+            "en": "GBIF · Open-Meteo · arter.dk",
+            "da": "GBIF · Open-Meteo · arter.dk"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Muninn",
+      "genre": "field",
+      "status": "coming",
+      "link": "",
+      "icon": "map",
+      "model": "MU-01",
+      "tagline": {
+        "en": "Your own places on a map",
+        "da": "Dine egne steder på et kort"
+      },
+      "description": {
+        "en": "Keep your favourite places on a map: save the spot where you stand, find it again offline and hand off a route to CoMaps, Organic Maps or OsmAnd. Today it runs on my own server with my own places. The next version lets anyone keep their own favourites.",
+        "da": "Gem dine yndlingssteder på et kort: gem stedet, hvor du står, find det igen offline, og send en rute videre til CoMaps, Organic Maps eller OsmAnd. I dag kører den på min egen server med mine egne steder. Næste version lader alle gemme deres egne favoritter."
+      },
+      "cover": "",
+      "languages": "DA",
+      "specs": [
+        {
+          "label": {
+            "en": "Save",
+            "da": "Gem"
+          },
+          "value": {
+            "en": "where you stand, or by search",
+            "da": "hvor du står, eller via søgning"
+          }
+        },
+        {
+          "label": {
+            "en": "Routes",
+            "da": "Ruter"
+          },
+          "value": {
+            "en": "CoMaps · Organic Maps · OsmAnd",
+            "da": "CoMaps · Organic Maps · OsmAnd"
+          }
+        },
+        {
+          "label": {
+            "en": "Offline",
+            "da": "Offline"
+          },
+          "value": {
+            "en": "your places stay on the phone",
+            "da": "dine steder ligger på telefonen"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mould Watch",
+      "genre": "other",
+      "status": "coming",
+      "link": "",
+      "icon": "house",
+      "model": "MW-01",
+      "tagline": {
+        "en": "Report mould in your home, for science",
+        "da": "Meld skimmel i dit hjem til forskningen"
+      },
+      "description": {
+        "en": "A citizen science app for indoor mould: register where you found it, add photos and its size, and tell a little about the building. An expert checks every report from the photos before it joins an open dataset that researchers can explore. Only your postcode is stored, not your address, and health questions are optional.",
+        "da": "En borgervidenskabs-app til skimmel indendørs: registrér, hvor du fandt den, tilføj fotos og størrelse, og fortæl lidt om bygningen. En ekspert tjekker hver indberetning ud fra fotoene, før den kommer med i et åbent datasæt, som forskere kan udforske. Kun dit postnummer gemmes, ikke din adresse, og helbredsspørgsmål er frivillige."
+      },
+      "cover": "",
+      "languages": "",
+      "specs": [
+        {
+          "label": {
+            "en": "Input",
+            "da": "Input"
+          },
+          "value": {
+            "en": "photos, size, building",
+            "da": "fotos, størrelse, bygning"
+          }
+        },
+        {
+          "label": {
+            "en": "Check",
+            "da": "Kontrol"
+          },
+          "value": {
+            "en": "every report seen by an expert",
+            "da": "hver indberetning ses af en ekspert"
+          }
+        },
+        {
+          "label": {
+            "en": "Privacy",
+            "da": "Privatliv"
+          },
+          "value": {
+            "en": "postcode only",
+            "da": "kun postnummer"
           }
         }
       ]

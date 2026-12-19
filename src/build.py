@@ -204,7 +204,7 @@ FIELDLOG_UI = {
 # Labdiary (blog), its posts, the CV and other extra pages, and the Bioinformatics
 # world — all standing in the circle's world. Wording of the Labdiary comes from
 # the "Blog" texts in content/home*.json; the tools from content/tools.json.
-GENRES = ("identification", "quiz", "game", "other")  # order of the Workshop's sections
+GENRES = ("identification", "quiz", "field", "game", "other")  # order of the Workshop's sections
 PAGES_UI = {
     "en": {
         "allPosts": "All posts", "readMore": "Read more", "loading": "Loading…", "filterTags": "Filter posts by topic",
@@ -212,7 +212,7 @@ PAGES_UI = {
         "postPhotos": "Photos", "photoFieldlog": "In the field log", "downloadPdf": "Download as PDF",
         "toLabdiary": "Back to the labdiary", "openTool": "Open", "coming": "Coming", "toolsLabel": "Tools",
         "noTools": "No tools yet.",
-        "genres": {"identification": "Identification", "quiz": "Learning tools", "game": "Games", "other": "Other"},
+        "genres": {"identification": "Identification", "quiz": "Learning tools", "field": "In the field", "game": "Games", "other": "Other"},
         "genresLabel": "Show apps by genre", "all": "All", "featured": "Featured", "free": "Free", "inBrowser": "In the browser",
         "factsLabel": "About the app",
         "bench": "Bench 01 · instruments for naturalists", "benchStatus": "Bench status", "online": "Online", "inPrep": "In prep",
@@ -225,7 +225,7 @@ PAGES_UI = {
         "postPhotos": "Fotos", "photoFieldlog": "I fundbogen", "downloadPdf": "Download som PDF",
         "toLabdiary": "Tilbage til labdagbogen", "openTool": "Åbn", "coming": "På vej", "toolsLabel": "Værktøjer",
         "noTools": "Ingen værktøjer endnu.",
-        "genres": {"identification": "Artsbestemmelse", "quiz": "Læringsværktøjer", "game": "Spil", "other": "Andet"},
+        "genres": {"identification": "Artsbestemmelse", "quiz": "Læringsværktøjer", "field": "I felten", "game": "Spil", "other": "Andet"},
         "genresLabel": "Vis apps efter genre", "all": "Alle", "featured": "Udvalgt", "free": "Gratis", "inBrowser": "I browseren",
         "factsLabel": "Om appen",
         "bench": "Bord 01 · instrumenter til naturfolk", "benchStatus": "Status for bordet", "online": "Online", "inPrep": "På vej",
