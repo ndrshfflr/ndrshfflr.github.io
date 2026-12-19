@@ -160,14 +160,15 @@ window.addEventListener('pagereveal', function (e) {
     <div class="ws-bench">
       <p class="ws-bench-name">Bord 01 · instrumenter til naturfolk</p>
       <dl class="ws-readout" aria-label="Status for bordet">
-        <div><dt>Online</dt><dd class="is-on">05</dd></div><div><dt>På vej</dt><dd class="is-prep">01</dd></div>
+        <div><dt>Online</dt><dd class="is-on">06</dd></div><div><dt>På vej</dt><dd class="is-prep">01</dd></div>
       </dl>
     </div>
     <nav class="ws-tabs" id="ws-tabs" aria-label="Vis apps efter genre">
-      <button type="button" class="ws-tab" data-genre="" aria-pressed="true"><span class="ws-ch" aria-hidden="true">CH·0</span>Alle <span class="ws-count">5</span></button>
+      <button type="button" class="ws-tab" data-genre="" aria-pressed="true"><span class="ws-ch" aria-hidden="true">CH·0</span>Alle <span class="ws-count">6</span></button>
       <button type="button" class="ws-tab" data-genre="identification" aria-pressed="false"><span class="ws-ch" aria-hidden="true">CH·1</span>Artsbestemmelse <span class="ws-count">3</span></button>
       <button type="button" class="ws-tab" data-genre="quiz" aria-pressed="false"><span class="ws-ch" aria-hidden="true">CH·2</span>Læringsværktøjer <span class="ws-count">1</span></button>
       <button type="button" class="ws-tab" data-genre="game" aria-pressed="false"><span class="ws-ch" aria-hidden="true">CH·3</span>Spil <span class="ws-count">1</span></button>
+      <button type="button" class="ws-tab" data-genre="other" aria-pressed="false"><span class="ws-ch" aria-hidden="true">CH·4</span>Andet <span class="ws-count">1</span></button>
     </nav>
 
     <section class="ws-shelf" data-genre="identification" aria-labelledby="genre-identification">
@@ -232,13 +233,13 @@ window.addEventListener('pagereveal', function (e) {
                   <p class="ws-tag">Tæl kolonierne på et foto af en plade</p>
                 </div>
               </div>
-              <p class="ws-text">Tæller svampekolonier på fotos af agarplader og foreslår en slægt for hver koloni. Billedet forlader aldrig din browser.</p>
+              <p class="ws-text">Tæller svampekolonier på fotos af agarplader og foreslår en slægt for hver koloni. Den er nu fanen Plate i Mouldbuster. Billedet forlader aldrig din browser.</p>
               <dl class="ws-specs" aria-label="Om appen"><dt>Input</dt><dd>foto af en agarplade</dd><dt>Output</dt><dd>kolonital · slægtsbud</dd><dt>Privatliv</dt><dd>billedet bliver på din enhed</dd><dt>Sprog</dt><dd>EN</dd>
               </dl>
             </div>
           </div>
           <div class="ws-mod-foot">
-            <a class="ws-power" href="https://shiffler.dk/colonycatcher-web/" aria-label="Tænd: Colony Catcher"><svg class="ws-pw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Tænd</a>
+            <a class="ws-power" href="mouldbuster/" aria-label="Tænd: Colony Catcher"><svg class="ws-pw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Tænd</a>
           </div>
         </article>
       </div>
@@ -295,6 +296,33 @@ window.addEventListener('pagereveal', function (e) {
           </div>
           <div class="ws-mod-foot">
             <a class="ws-power" href="sydhavnsjagten/" aria-label="Tænd: Sydhavnsjagten"><svg class="ws-pw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Tænd</a>
+          </div>
+        </article>
+      </div>
+    </section><section class="ws-shelf" data-genre="other" aria-labelledby="genre-other">
+      <h2 class="ws-rack-name" id="genre-other"><span aria-hidden="true">Rack D · </span>Andet</h2>
+      <div class="ws-rack">
+        <article class="ws-mod">
+          <div class="ws-mod-top">
+            <span>Model SK-250</span>
+            <span class="ws-led">Live</span>
+          </div>
+          <div class="ws-mod-body">
+            <div class="ws-mod-main">
+              <div class="ws-head">
+                <span class="ws-icon"><svg class="ws-glyph" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 50S18 35.5 18 24a14 14 0 0 1 28 0c0 11.5-14 26-14 26z"/><circle cx="32" cy="24" r="5"/><ellipse cx="32" cy="55" rx="13" ry="3" opacity=".5"/><g fill="currentColor" stroke="none"><circle cx="11" cy="40" r="2.2"/><circle cx="53" cy="35" r="2.8"/><circle cx="49" cy="47" r="1.6"/><circle cx="15" cy="50" r="1.4"/></g></svg></span>
+                <div class="ws-id">
+                  <h3 class="ws-name">Skolli</h3>
+                  <p class="ws-tag">De nyeste artsfund i Danmark på et kort</p>
+                </div>
+              </div>
+              <p class="ws-text">De nyeste fund fra arter.dk på et Danmarkskort, med de rødlistede øverst. Filtrér på rødlistestatus, artsgruppe og afstand, gem fund, følg dine favoritarter, og få en rute hen til et fund. Lavet til telefonens hjemmeskærm.</p>
+              <dl class="ws-specs" aria-label="Om appen"><dt>Kilde</dt><dd>arter.dk, live</dd><dt>Sortering</dt><dd>rødlistestatus</dd><dt>Besked</dt><dd>nye rødlistede fund nær dig</dd><dt>Sprog</dt><dd>DA</dd>
+              </dl>
+            </div>
+          </div>
+          <div class="ws-mod-foot">
+            <a class="ws-power" href="https://find.shiffler.dk/" aria-label="Tænd: Skolli"><svg class="ws-pw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>Tænd</a>
           </div>
         </article>
       </div>
